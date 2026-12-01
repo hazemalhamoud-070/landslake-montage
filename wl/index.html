@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eef1f2" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141a1c" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Landslake">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>LANDSLAKE Window Library</title>
+<style>
+/* View-only phone copy of Window Library. All project data is encrypted; it opens only with the password. */
+:root{--bg:#eef1f2;--card:#fff;--ink:#1d2528;--muted:#5d6a6f;--line:#d3dadc;--glass:#1f6f86;--glass-soft:#d8ecf1;--frame:#2b3438;--in:#c00000;--in-soft:#fde8e8;--warn:#8f5407;--warn-bg:#fdf1dc;--onacc:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141a1c;--card:#1c2427;--ink:#e4eaec;--muted:#97a5aa;--line:#2f3a3e;--glass:#5fb4cc;--glass-soft:#1d3a43;--frame:#c9d3d6;--in:#ff8b8b;--in-soft:#452222;--warn:#f0b357;--warn-bg:#3a2d16;--onacc:#10181a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Arabic",Tahoma,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--glass);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:10px}
+.brand b{color:var(--ink);letter-spacing:.04em}
+.tools{display:flex;gap:6px;flex:none}
+.tools button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-size:.8rem}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:1.5rem;line-height:1}
+h1{font-size:1.35rem;line-height:1.2;margin:0;overflow-wrap:anywhere}
+h2{font-size:1rem;margin:0 0 8px}
+.sub{color:var(--muted);font-size:.85rem}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-height:64px}
+.row .t{font-size:1.2rem;font-weight:800;overflow-wrap:anywhere}
+.row .q{font-size:1.15rem;font-weight:800;text-align:end;font-variant-numeric:tabular-nums}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px;position:sticky;top:env(safe-area-inset-top);z-index:2}
+.tabs a{min-height:44px;display:grid;place-items:center;border-radius:10px;font-size:.85rem;font-weight:700;text-align:center}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--card)}
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.filters input{grid-column:1/-1}
+input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px}
+.main{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--glass);color:var(--onacc);font-weight:800;margin-top:10px}
+.main:disabled{opacity:.6}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
+.code{font-size:2.4rem;font-weight:800;line-height:1;overflow-wrap:anywhere}
+.badge{display:inline-block;background:var(--ink);color:var(--card);border-radius:8px;padding:2px 10px;font-weight:700}
+.meta{color:var(--muted);font-size:.88rem;margin-top:8px}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:.88rem;font-weight:600;margin:0 0 12px}
+.view{display:grid;justify-items:center;text-align:center}
+.view svg{width:100%;max-width:340px;height:auto;direction:ltr}
+.view img{max-width:100%;max-height:300px;background:#fff;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+.view .dim{font-weight:800}
+.face{font-weight:800;font-size:.92rem;border-radius:8px;padding:4px 10px;margin:0 0 6px;background:var(--in-soft);color:var(--in)}
+.face.out{background:var(--glass-soft);color:var(--ink)}
+.part{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.face+.part{border-top:0}
+.let{width:48px;height:48px;border-radius:12px;background:var(--in);color:var(--onacc);display:grid;place-items:center;font-size:1.45rem;font-weight:800}
+.let.out{background:var(--glass)}
+.pn{font-weight:700;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:.78rem;border-radius:99px;padding:1px 9px;background:var(--glass-soft);font-weight:600;margin-top:3px}
+.end{text-align:end}
+.len{font-size:1.3rem;font-weight:800}
+.li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.li>:first-child{min-width:0;overflow-wrap:anywhere}
+.li>:last-child{flex:none;text-align:end;font-weight:700}
+h2+.li,h3+.li{border-top:0}
+h3{font-size:.85rem;color:var(--muted);margin:12px 0 2px}
+.locs{display:flex;flex-wrap:wrap;gap:6px}
+.locs a{min-width:44px;min-height:44px;padding:0 10px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;font-weight:700}
+.locs a.diff{border:2px solid var(--warn)}
+summary{min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-weight:800}
+summary .sub{font-weight:400}
+.empty{text-align:center;padding:32px 10px;color:var(--muted)}
+.login{text-align:center}
+.login img{width:150px;height:auto;background:#fff;border-radius:14px;padding:8px}
+.login label{display:block;text-align:start;margin-top:14px;font-weight:700}
+.err{color:var(--in);font-weight:700;min-height:1.5em;margin-top:8px}
+.foot{text-align:center;font-size:.72rem;color:var(--muted);margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="top"></div><main id="app" aria-live="off"></main><div class="foot" id="foot"></div></div>
+<script>
+'use strict';
+// Words that are not in the program; everything else (labels, terms) comes from the program itself with the data.
+const T={
+ nl:{pw:'Wachtwoord',open:'Openen',busy:'Bezig met openen…',wrong:'Het wachtwoord klopt niet.',first:'De eerste keer is internet nodig.',once:'Je vult het wachtwoord één keer in op deze telefoon.',nodata:'Er is nog niets gepubliceerd.',
+  lock:'Vergrendelen',lockAsk:'De opgeslagen gegevens van deze telefoon verwijderen? Daarna heb je het wachtwoord weer nodig.',back:'Terug',projects:'Projecten',upd:'Bijgewerkt',offline:'Geen verbinding: je ziet de opgeslagen versie.',missing:'Dit project staat nog niet op deze telefoon. Maak verbinding met internet.',saving:'Opslaan voor offline gebruik…',saved:'Ook offline beschikbaar',
+  merks:'Merken',houses:'Woningen',cut:'Zaaglijst',mats:'Materiaal',search:'Zoek op merk, maat of woning',allTypes:'Alle types',allFacades:'Alle gevels',allFloors:'Alle verdiepingen',allBlocks:'Alle blokken',none:'Niets gevonden.',bar:'staaflengte',drawings:'Tekeningen van het project',loose:'Los',tooLong:'Let op: stukken die langer zijn dan de staaf:',where:'Waar',std:'Standaardpakket; deze woning is niet anders.',noList:'Nog geen gegevens.',vents:'Roosters'},
+ ar:{pw:'كلمة السر',open:'افتح',busy:'عم يفتح…',wrong:'كلمة السر غلط.',first:'أول مرة لازم يكون في نت.',once:'بتكتب كلمة السر مرة وحدة على هالموبايل.',nodata:'لسا ما انتشر شي.',
+  lock:'قفل',lockAsk:'بدك تمحي البيانات المحفوظة على هالموبايل؟ بعدها لازم تكتب كلمة السر من جديد.',back:'رجوع',projects:'المشاريع',upd:'آخر تحديث',offline:'ما في نت: هي النسخة المحفوظة.',missing:'هالمشروع لسا مو محفوظ على الموبايل. شغّل النت.',saving:'عم ينحفظ ليشتغل بدون نت…',saved:'بيشتغل بدون نت كمان',
+  merks:'العناصر',houses:'البيوت',cut:'القص',mats:'المواد',search:'دوّر بالمرك أو المقاس أو البيت',allTypes:'كل الأنواع',allFacades:'كل الواجهات',allFloors:'كل الطوابق',allBlocks:'كل البلوكات',none:'ما لقينا شي.',bar:'طول العود',drawings:'رسومات المشروع',loose:'بدون جهة',tooLong:'انتبه: في قطع أطول من العود:',where:'وين',std:'البكج العادي، هالبيت ما بيختلف.',noList:'لسا ما في بيانات.',vents:'التهوية'}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>`<span class="num">${esc(s)}</span>`;
+let lang=(navigator.language||'').startsWith('ar')?'ar':'nl';
+try{ const l=localStorage.getItem('wlw-lang'); if(T[l]) lang=l; }catch(e){}
+const t=k=>T[lang][k];
+let META=null, KEY=null, IX=null, offline=false, saved=0, loginMsg='';   // IX = decrypted index
+const PRJ=new Map();                                        // file → decrypted project
+const F={q:'',type:'',facade:'',floor:'',block:'',p:null};  // filters of the open project
+const L=k=>IX.shared.labels[k]?.[lang]??'';
+const V=v=>IX.shared.values[v]?.[lang]??v;
+const side=s=>IX.shared.sides[lang][s]||'';
+const unit=u=>IX.shared.units[u]?.[lang]??u??'';
+const pack=p=>IX.shared.packs[String(p||'').toLowerCase()]?.[lang]??p??'';
+const qty=(n,u)=>Number(n||0).toLocaleString(lang==='ar'?'ar-u-nu-latn':'nl-NL',{maximumFractionDigits:u==='m'?1:0});
+const half=n=>n===0.5?'½':Number.isInteger(n)?String(n):String(+n.toFixed(2));
+const size=w=>w.w&&w.h?num(`${w.w} × ${w.h} mm`):esc(L('noSize'));
+// number + word in the right form: [one, two, 3-10, 11+]
+const WORD={nl:{merk:['merk','merken'],house:['woning','woningen'],pcs:['stuk','stuks'],bars:['staaf','staven'],elem:['element','elementen']},
+ ar:{merk:['عنصر','عنصرين','عناصر','عنصر'],house:['بيت','بيتين','بيوت','بيت'],pcs:['قطعة','قطعتين','قطع','قطعة'],bars:['عود','عودين','عيدان','عود'],elem:['عنصر','عنصرين','عناصر','عنصر']}};
+const word=(k,n)=>{ const w=WORD[lang][k]; if(lang==='nl') return w[n===1?0:1]; const m=n%100; return n===1?w[0]:n===2?w[1]:m>=3&&m<=10?w[2]:w[3]; };
+const cnt=(k,n)=>`${num(n)} ${esc(word(k,n))}`;
+const natural=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
+
+// ---------- key kept on this phone (non-exportable), so the password is typed once ----------
+const idb=(mode,fn)=>new Promise((ok,no)=>{ const o=indexedDB.open('wl-web',1);
+  o.onupgradeneeded=()=>o.result.createObjectStore('kv'); o.onerror=()=>no(o.error);
+  o.onsuccess=()=>{ const db=o.result, tx=db.transaction('kv',mode), r=fn(tx.objectStore('kv')); tx.oncomplete=()=>{ db.close(); ok(r.result); }; tx.onerror=()=>{ db.close(); no(tx.error); }; }; });
+const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+async function derive(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:bytes(META.salt),iterations:META.iter},base,{name:'AES-GCM',length:256},false,['decrypt']);
+}
+async function unseal(key,buf,name){
+  const u=new Uint8Array(buf);
+  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12),additionalData:new TextEncoder().encode(name)},key,u.slice(12));
+  return JSON.parse(new TextDecoder().decode(d));
+}
+
+// ---------- files: meta.json newest first, data files never change (new name with every publish) ----------
+const store=async()=>{ try{ return await caches.open('wl-data'); }catch(e){ return null; } };
+async function loadMeta(){
+  const c=await store(), ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),5000);
+  try{
+    const r=await fetch('data/meta.json',{cache:'no-store',signal:ctl.signal});
+    if(r.status===404){ offline=false; return null; }
+    if(!r.ok) throw new Error('http '+r.status);
+    const copy=r.clone(), m=await r.json(); offline=false;
+    if(c) await c.put('data/meta.json',copy).catch(()=>{});
+    return m;
+  }catch(e){ offline=true; const hit=c&&await c.match('data/meta.json'); return hit?hit.json():null; }
+  finally{ clearTimeout(tm); }
+}
+async function loadBin(f){
+  const c=await store(), url='data/'+f, hit=c&&await c.match(url);
+  if(hit) return hit.arrayBuffer();
+  const r=await fetch(url); if(!r.ok) throw new Error('http '+r.status);
+  if(c) await c.put(url,r.clone()).catch(()=>{});
+  return r.arrayBuffer();
+}
+async function project(e){
+  if(!PRJ.has(e.f)) PRJ.set(e.f,await unseal(KEY,await loadBin(e.f),e.f));
+  return PRJ.get(e.f);
+}
+async function saveAll(){ // keep every project on the phone, then drop the files of older versions
+  const ix=IX, c=await store(); if(!c) return;
+  try{
+    saved=0; for(const p of ix.projects){ await loadBin(p.f); if(IX!==ix) return; saved++; }
+    const keep=new Set(['meta.json',...ix.projects.map(p=>p.f)]);
+    for(const r of await c.keys()) if(!keep.has(r.url.split('/').pop())) await c.delete(r);
+  }catch(e){}
+  if(IX===ix) foot();
+}
+
+// ---------- start, refresh, lock ----------
+async function openIndex(key){ IX=await unseal(key,bytes(META.index),'index'); KEY=key; loginMsg=''; saveAll(); }
+async function start(){
+  META=await loadMeta();
+  if(META){ try{ const k=await idb('readonly',s=>s.get('key')); if(k&&k.salt===META.salt) await openIndex(k.key); }catch(e){} }
+  render();
+}
+async function refresh(){ // back to the app: look for a newer publish
+  if(!META){ if(!$('pw')) start(); return; }
+  const was=offline, m=await loadMeta(); if(!m){ return; }
+  if(m.index===META.index){ if(was!==offline){ if(IX){ if(!offline) saveAll(); foot(); } else if(!$('pw')?.value) render(); } return; }
+  META=m;
+  if(KEY){ try{ await openIndex(KEY); }catch(e){ KEY=IX=null; } PRJ.clear(); render(); }
+}
+async function login(ev){
+  ev.preventDefault(); const pw=$('pw').value; if(!pw) return;
+  $('go').disabled=true; $('go').textContent=t('busy'); $('err').textContent='';
+  try{
+    const k=await derive(pw); await openIndex(k);
+    try{ await idb('readwrite',s=>s.put({salt:META.salt,key:k},'key')); navigator.storage?.persist?.(); }catch(e){}
+    render();
+  }catch(e){ loginMsg='wrong'; $('go').disabled=false; $('go').textContent=t('open'); $('err').textContent=t('wrong'); $('pw').select(); }
+}
+async function lock(){
+  if(!confirm(t('lockAsk'))) return;
+  KEY=IX=null; PRJ.clear(); loginMsg='';
+  try{ await idb('readwrite',s=>s.delete('key')); }catch(e){}
+  try{ await caches.delete('wl-data'); }catch(e){}
+  history.replaceState(null,'',location.pathname); render();
+}
+
+// ---------- screens ----------
+const route=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(x=>{ try{ return decodeURIComponent(x); }catch(e){ return x; } });
+// links use fixed ids (project, element, block|house), never list positions: after a new publish a link can never show another window
+const hkey=h=>h.b+'|'+h.h;
+const link=(...a)=>'#/'+a.map(encodeURIComponent).join('/');
+const header=(title,sub,up)=>`<div class="bar">${up?`<a class="back" href="${up}" aria-label="${esc(t('back'))}"><span>‹</span></a>`:''}<div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
+function foot(){
+  $('foot').innerHTML=(IX?`${offline?`<p class="warn" role="status">${esc(t('offline'))}</p>`:''}<p>${esc(t('upd'))}: ${num(new Date(IX.updated).toLocaleString(lang==='ar'?'ar-u-nu-latn':'nl-NL',{dateStyle:'medium',timeStyle:'short'}))}<br>${esc(saved===IX.projects.length?'✔ '+t('saved'):offline?'':t('saving'))}</p>`:'')
+    +`LANDSLAKE Kozijnen &amp; Gevelbouw · ${lang==='ar'?'المعماري':'Architect'}: <bdi>HAZEM ALHAMOUD</bdi>`;
+}
+function shellTop(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('top').innerHTML=`<div class="brand"><span><b>LANDSLAKE</b> Window Library</span><div class="tools">${['nl','ar'].map(l=>`<button data-l="${l}" aria-pressed="${l===lang}">${l==='ar'?'عربي':'NL'}</button>`).join('')}${IX?`<button id="lock" aria-label="${esc(t('lock'))}" title="${esc(t('lock'))}">🔒</button>`:''}</div></div>`;
+}
+let turn=0;
+async function render(){
+  const me=++turn, app=$('app'); shellTop(); foot();
+  if(!IX){
+    app.innerHTML=META?`<form class="card login" id="login"><img src="logo.png" alt="LANDSLAKE"><label for="pw">${esc(t('pw'))}</label><input id="pw" type="password" autocomplete="current-password" dir="ltr" required><div class="sub">${esc(t('once'))}</div><div class="err" id="err" role="alert">${loginMsg?esc(t(loginMsg)):''}</div><button class="main" id="go">${esc(t('open'))}</button></form>`
+      :`<div class="card empty">${esc(offline?t('first'):t('nodata'))}</div>`;
+    return;
+  }
+  const r=route();
+  const ent=r[0]==='p'?IX.projects.find(p=>p.id===r[1]):null;
+  if(!ent){ app.innerHTML=home(); return; }
+  const i=ent.id; let P;
+  try{ P=await project(ent); }
+  catch(e){ if(me===turn) app.innerHTML=header(esc(ent.name),'','#/')+`<div class="card empty">${esc(t('missing'))}</div>`; return; }
+  if(me!==turn) return;
+  if(F.p!==P.name) Object.assign(F,{q:'',type:'',facade:'',floor:'',block:'',p:P.name});
+  const tab=r[2]||'m';
+  const wi=tab==='e'?P.wins.findIndex(w=>w.id===r[3]):-1, hs=tab==='e'?r[4]:tab==='h'?r[3]:null, hh=hs!=null?P.houses.find(h=>hkey(h)===hs):null;
+  if(wi>=0&&(hs==null||hh?.items.some(x=>x[0]===wi))){ app.innerHTML=element(P,i,wi,hh); return; }
+  if(tab==='h'&&hh){ app.innerHTML=house(P,i,hh); return; }
+  const tabs=[['m',t('merks')],...(P.houses.length?[['h',t('houses')]]:[]),['c',t('cut')],['l',t('mats')]];
+  const cur=tabs.some(x=>x[0]===tab)?tab:'m';
+  app.innerHTML=header(esc(P.name),`${cnt('merk',P.wins.length)} · ${cnt('pcs',P.qty)}`,'#/')
+    +`<nav class="tabs">${tabs.map(([k,l])=>`<a href="${link('p',i,k)}" data-tab${k===cur?' aria-current="page"':''}>${esc(l)}</a>`).join('')}</nav><div id="pane"></div><div id="drw"></div>`;
+  $('pane').innerHTML={m:()=>filters(P)+'<div id="list"></div>',h:()=>blockSel(P)+'<div id="list"></div>',c:()=>cutList(P),l:()=>matList(P)}[cur]();
+  if($('list')) fillList(P,i,cur);
+  drawings(P.name);
+}
+const home=()=>header(esc(t('projects')))+IX.projects.map(p=>`<a class="card row" href="${link('p',p.id)}"><div><div class="t">${esc(p.name)}</div><div class="sub">${cnt('merk',p.merks)}${p.houses?` · ${cnt('house',p.houses)}`:''}</div></div><div class="q">${num(p.qty)} <span class="sub">${esc(word('pcs',p.qty))}</span></div></a>`).join('');
+const sel=(k,all,vals,show=x=>x)=>vals.length>1?`<select data-f="${k}" aria-label="${esc(all)}"><option value="">${esc(all)}</option>${vals.map(v=>`<option value="${esc(v)}"${F[k]===v?' selected':''}>${esc(show(v))}</option>`).join('')}</select>`:'';
+const uniq=a=>[...new Set(a.filter(Boolean))].sort(natural);
+const blocks=P=>uniq(P.houses.map(h=>String(h.b??'')));
+const search=()=>`<input type="search" data-f="q" value="${esc(F.q)}" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}" autocomplete="off">`;
+const filters=P=>`<div class="filters">${search()}${sel('type',t('allTypes'),uniq(P.wins.map(w=>w.type)),V)}${sel('facade',t('allFacades'),uniq(P.wins.map(w=>w.facade)))}${sel('floor',t('allFloors'),uniq(P.wins.map(w=>w.floor)))}${sel('block',t('allBlocks'),blocks(P))}</div>`;
+const blockSel=P=>`<div class="filters">${search()}${sel('block',t('allBlocks'),blocks(P))}</div>`;
+function fillList(P,i,tab){
+  const q=F.q.trim().toLowerCase().replace(/\s*[x×*]\s*(?=\d)/g,'x');
+  const hTxt=h=>`${h.b} ${h.h}`.toLowerCase();
+  if(tab==='h'){
+    const hs=P.houses.filter(h=>(!F.block||String(h.b)===F.block)&&(!q||hTxt(h).includes(q)||h.items.some(([w])=>P.wins[w].code.toLowerCase()===q)));
+    $('list').innerHTML=hs.map(h=>`<a class="card row" href="${link('p',i,'h',hkey(h))}"><div class="t">${esc(h.b)}${h.h!==''?' · '+num(h.h):''}</div><div class="q">${num(h.items.length)} <span class="sub">${esc(word('elem',h.items.length))}</span></div></a>`).join('')||`<div class="card empty">${esc(t('none'))}</div>`;
+    return;
+  }
+  // with a block chosen the count is the number in that block
+  const inBlock=new Map(); if(F.block) for(const h of P.houses) if(String(h.b)===F.block) for(const [w] of h.items) inBlock.set(w,(inBlock.get(w)||0)+1);
+  const inHouse=new Set(); if(q) for(const h of P.houses) if((!F.block||String(h.b)===F.block)&&hTxt(h).includes(q)) for(const [w] of h.items) inHouse.add(w);
+  const ws=P.wins.map((w,n)=>[w,n]).filter(([w,n])=>(!F.type||w.type===F.type)&&(!F.facade||w.facade===F.facade)&&(!F.floor||w.floor===F.floor)&&(!F.block||inBlock.has(n))
+    &&(!q||w.code.toLowerCase().includes(q)||`${w.w}x${w.h}`.includes(q)||inHouse.has(n)));
+  $('list').innerHTML=ws.map(([w,n])=>`<a class="card row" href="${link('p',i,'e',w.id)}"><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)} · ${esc(V(w.type))}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}</div></div><div class="q">${num('× '+(F.block?inBlock.get(n):w.q))}</div></a>`).join('')||`<div class="card empty">${esc(t('none'))}</div>`;
+}
+function house(P,i,h){
+  const hk=hkey(h);
+  return header(`${esc(h.b)}${h.h!==''?' · '+num(h.h):''}`,`${esc(P.name)} · ${cnt('elem',h.items.length)}`,link('p',i,'h'))
+    +h.items.map(([x,pos])=>{ const w=P.wins[x]; return `<a class="card row" href="${link('p',i,'e',w.id,hk)}"><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)} · ${esc(V(w.type))}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}</div>${w.house?.[hk]?`<span class="chip">${esc(L('varTitle'))}</span>`:''}</div><div class="end"><span class="badge">${esc(L('posShort'))} ${num(pos)}</span></div></a>`; }).join('');
+}
+function viewSVG(w,parts,out){ // same drawing as the program: frame to scale with the letters on their side
+  const W=w.w||1000,H=w.h||1000,s=120/Math.max(W,H),rw=W*s,rh=H*s,x=(230-rw)/2,y=(230-rh)/2-(out?0:14),C=out?'var(--glass)':'var(--in)';
+  const lets=k=>esc([...new Set(parts.filter(p=>!!p.o===out&&p.s===k).map(p=>p.l))].join(' '));
+  const ln=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${C}" stroke-width="4" stroke-linecap="round"/>`;
+  const tx=(a,b,an,v)=>`<text x="${a}" y="${b}" text-anchor="${an}" font-size="14" font-weight="800" fill="${C}">${v}</text>`;
+  const a=lets('T'),b=lets('L'),c=lets('R'),d=lets('B');
+  return `<svg viewBox="0 0 230 230" role="img" aria-label="${esc(L(out?'viewOut':'viewIn'))}"><rect x="${x}" y="${y}" width="${rw}" height="${rh}" fill="var(--glass-soft)" stroke="var(--frame)" stroke-width="4"/>
+    ${w.vent?`<rect x="${x+rw*.15}" y="${y+4}" width="${rw*.7}" height="5" rx="1" fill="var(--frame)"/>`:''}
+    ${a?ln(x,y-7,x+rw,y-7)+tx(x+rw/2,y-15,'middle',a):''}${d?ln(x,y+rh+7,x+rw,y+rh+7)+tx(x+rw/2,y+rh+26,'middle',d):''}
+    ${b?ln(x-7,y,x-7,y+rh)+tx(x-14,y+rh/2+4,'end',b):''}${c?ln(x+rw+7,y,x+rw+7,y+rh)+tx(x+rw+14,y+rh/2+4,'start',c):''}
+    ${out?'':`<line x1="${x-6}" y1="${y+rh+33}" x2="${x+rw+6}" y2="${y+rh+33}" stroke="var(--frame)" stroke-width="2" stroke-dasharray="7 5"/>`+tx(x+rw/2,y+rh+49,'middle',lets('E')||'E')}</svg>`;
+}
+function element(P,i,n,h){
+  const w=P.wins[n], hk=h&&hkey(h), own=h&&w.house?.[hk], k=own||w;
+  const S=IX.shared, pos=h?h.items.filter(x=>x[0]===n).map(x=>x[1]).join(' · '):'';
+  const colors=[w.color[lang]&&`${L('kColorOut')}: ${w.color[lang]}`,w.colorIn[lang]&&`${L('kColorIn')}: ${w.colorIn[lang]}`].filter(Boolean).join(' · ');
+  const part=p=>`<div class="part"><div class="let${p.o?' out':''}">${esc(p.l)}</div><div><div class="pn"><bdi>${esc(p.p)}</bdi></div>${S.profiles[p.p]?.d[lang]?`<div class="sub">${esc(S.profiles[p.p].d[lang])}</div>`:''}<span class="chip">${esc(side(p.s)||(p.note?'':t('loose')))}${p.note?(side(p.s)?' · ':'')+esc(p.note[lang]):''}</span></div>
+    <div class="end"><div class="len">${p.len!=null?num(p.len+' mm'):`<span class="sub">${esc(L('lenTbd'))}</span>`}</div><b>${num('× '+half(p.n))}</b></div></div>`;
+  const view=out=>{ const ps=k.parts.filter(p=>!!p.o===out), src=out?(w.imgOut||w.img):w.img, flip=out&&!w.imgOut;
+    return `<section class="card"><div class="view">${viewSVG(w,k.parts,out)}<div class="dim">${esc(w.code)} · ${size(w)}</div>${src?`<img src="${esc(src)}" alt="${esc(L(out?'viewOut':'viewIn'))}"${flip?' style="transform:scaleX(-1)"':''}>`:''}</div>
+      <div class="face${out?' out':''}" style="margin-top:12px">${esc(L(out?'partsOut':'partsIn'))}</div>${ps.map(part).join('')||`<div class="sub">${esc(L('noCuts'))}</div>`}</section>`; };
+  const groups=uniq(k.mats.map(m=>S.mats[m[0]]?.g));
+  const mats=(w.vent?`<div class="li"><span>🌬 ${esc(w.vent.t||L('ventShort'))}${w.vent.len?' · '+num(w.vent.len+' mm'):''}</span><span>${num('× '+w.vent.q)}</span></div>`:'')
+    +groups.map(g=>`<h3>${esc(V(g))}</h3>`+k.mats.filter(m=>S.mats[m[0]]?.g===g).map(m=>`<div class="li"><span>${esc(S.mats[m[0]].n[lang])}</span><span>${num(qty(m[1],S.mats[m[0]].u))} ${esc(unit(S.mats[m[0]].u))}</span></div>`).join('')).join('');
+  const locs=P.houses.filter(x=>x.items.some(y=>y[0]===n));
+  return header(h?`${esc(h.b)}${h.h!==''?' · '+num(h.h):''}`:esc(P.name),h?esc(P.name):'',h?link('p',i,'h',hk):link('p',i,'m'))
+    +`<section class="card"><div class="head"><div><div class="code">${esc(w.code||'—')}</div><div>${size(w)}</div></div><span class="badge">${h?`${esc(L('posShort'))} ${num(pos)}`:num('× '+w.q)}</span></div>
+      <div class="meta">${esc(V(w.type))}${w.hinge?' · '+esc(V(w.hinge)):''}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}${colors?'<br>'+esc(colors):''}</div></section>`
+    +(own?`<p class="warn">${esc(L('houseEdited'))}</p>`:!h&&w.house?`<p class="warn">${esc(L('varTitle'))}</p>`:h&&w.house?`<p class="sub">${esc(t('std'))}</p>`:'')
+    +(w.kor?.iz?`<p class="warn">🪨 ${esc(L('izestonNote'))}</p>`:'')
+    +(w.kor&&(w.kor.w||w.kor.wo)?`<p class="sub">${esc(L('korWith'))}: ${num(w.kor.w)} · ${esc(L('korWithout'))}: ${num(w.kor.wo)}</p>`:'')
+    +view(true)+view(false)
+    +(mats?`<section class="card"><h2>${esc(L('kAccessories'))} <span class="sub">(${esc(L('perElement'))})</span></h2>${mats}</section>`:'')
+    +(!h&&locs.length?`<section class="card"><h2>${esc(t('where'))}</h2>${uniq(locs.map(x=>String(x.b))).map(b=>`<h3>${esc(b)}</h3><div class="locs">${locs.filter(x=>String(x.b)===b).map(x=>{ const c=x.items.filter(y=>y[0]===n).length; return `<a href="${link('p',i,'e',w.id,hkey(x))}"${w.house?.[hkey(x)]?' class="diff"':''}>${num((x.h===''?'•':x.h)+(c>1?' ×'+c:''))}</a>`; }).join('')}</div>`).join('')}</section>`:'');
+}
+const cutList=P=>(P.cut.map(c=>`<details class="card"><summary><span><bdi>${esc(c.p)}</bdi><br><span class="sub">${esc(IX.shared.profiles[c.p]?.d[lang]||'')}</span></span><span class="end">${cnt('bars',c.bars)}<br><span class="sub">${esc(t('bar'))} ${num(c.bar+' mm')}</span></span></summary>
+    <p class="sub">${cnt('pcs',c.n)} · ${num(qty(c.m,'m')+' m')}</p>${c.long?`<p class="warn">${esc(t('tooLong'))} ${num(c.long)}</p>`:''}
+    ${c.saw.map(([len,n,m])=>`<div class="li"><span><b class="len">${num(len+' mm')}</b><br><span class="sub"><bdi>${esc(m.join(', '))}</bdi></span></span><span>${num('× '+n)}</span></div>`).join('')}</details>`).join('')||`<div class="card empty">${esc(t('noList'))}</div>`)
+  +(P.vents.length?`<section class="card"><h2>🌬 ${esc(t('vents'))}</h2>${P.vents.map(v=>`<div class="li"><span>${esc(v.t)}${v.len?' · '+num(v.len+' mm'):''}<br><span class="sub"><bdi>${esc(v.merks.join(', '))}</bdi></span></span><span>${num('× '+v.n)}</span></div>`).join('')}</section>`:'');
+function matList(P){
+  if(!P.list.length) return `<div class="card empty">${esc(t('noList'))}</div>`;
+  const gs=[...new Set(P.list.map(x=>x.g))], title=g=>g==='extra'?L('collectManual'):g==='nl'?L('collectNl'):V(g);
+  return gs.map(g=>`<section class="card"><h2>${esc(title(g))}</h2>${P.list.filter(x=>x.g===g).map(x=>`<div class="li"><span>${esc(x.n[lang])}${x.code?` <span class="sub">${num(x.code)}</span>`:''}${x.scope?`<br><span class="sub">${esc(x.scope)}</span>`:''}</span><span>${num(qty(x.q,x.u))} ${esc(unit(x.u))}${x.packs!=null?`<br><span class="sub">= ${num(x.packs)} ${esc(pack(x.pu))}</span>`:''}</span></div>`).join('')}</section>`).join('');
+}
+// link to the drawings page (one level up) when this project has drawings online
+const pslug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const DRW=new Map();
+async function drawings(name){
+  const sl=pslug(name); if(!sl||offline) return;
+  if(!DRW.has(sl)) DRW.set(sl,fetch(`../drw/${sl}/index.json`).then(r=>r.ok).catch(()=>{ DRW.delete(sl); return false; }));
+  if(await DRW.get(sl)&&$('drw')&&F.p===name) $('drw').innerHTML=`<a class="card" style="text-align:center;font-weight:800;color:var(--glass)" href="../drw.html#${sl}" target="_blank" rel="noopener">📐 ${esc(t('drawings'))}</a>`;
+}
+
+// ---------- events ----------
+document.addEventListener('submit',e=>{ if(e.target.id==='login') login(e); });
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-l]'); if(b){ lang=b.dataset.l; try{ localStorage.setItem('wlw-lang',lang); }catch(x){} render(); return; }
+  if(e.target.closest('#lock')){ lock(); return; }
+  const tab=e.target.closest('[data-tab]'); if(tab){ e.preventDefault(); history.replaceState(null,'',tab.getAttribute('href')); here=location.hash; render(); } // tabs do not pile up behind the back button
+});
+const onFilter=e=>{ const k=e.target.dataset?.f; if(!k||!IX) return; F[k]=e.target.value; const r=route(), P=PRJ.get(IX.projects.find(p=>p.id===r[1])?.f); if(P&&$('list')) fillList(P,r[1],r[2]==='h'?'h':'m'); };
+document.addEventListener('input',onFilter);
+const scrolls=new Map(); let here=location.hash;
+addEventListener('scroll',()=>{ scrolls.set(here,scrollY); },{passive:true});
+addEventListener('hashchange',async()=>{ const y=scrolls.get(location.hash)||0, h=location.hash; here=null; await render(); if(location.hash===h){ here=h; scrollTo(0,h.split('/').length<5?y:0); } });
+addEventListener('online',refresh);
+addEventListener('offline',()=>{ offline=true; foot(); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') refresh(); });
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+start();
+</script>
+</body>
+</html>
