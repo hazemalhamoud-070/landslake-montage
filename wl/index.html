@@ -99,6 +99,10 @@ summary .sub{font-weight:400}
 .foot{text-align:center;font-size:.72rem;color:var(--muted);margin-top:16px}
 .prepfit svg{width:100%;max-width:360px;height:auto;direction:ltr;background:#fff;border-radius:8px}
 .let.prep{background:var(--prep)}
+.spf{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-weight:700}
+.spf>span{white-space:nowrap}
+.spf select{flex:1;min-width:0;font-weight:400}
+.spf select.on{border:2px solid var(--glass);font-weight:700}
 .lbl-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .lbl-ctl label{display:flex;align-items:center;gap:8px;min-height:46px}
 .lbl-ctl input[type=checkbox]{width:22px;min-height:22px}
@@ -220,8 +224,11 @@ let lang=navL.startsWith('ar')?'ar':navL.startsWith('tr')?'tr':'nl';
 try{ const l=localStorage.getItem('wlw-lang'); if(T[l]) lang=l; }catch(e){}
 Object.assign(T.nl,{updT:'Nieuwe update',updData:'Er zijn nieuwe gegevens gepubliceerd.',updCode:'Er is een nieuwe versie van de app.',updNow:'Nu bijwerken',updLater:'Later'});
 Object.assign(T.ar,{updT:'في تحديث جديد',updData:'في معلومات جديدة انتشرت.',updCode:'في نسخة جديدة من التطبيق.',updNow:'حدّث هلق',updLater:'بعدين'});
+Object.assign(T.nl,{spLbl:'Specials (H)',spAll:'Alle elementen',spNo:'Zonder specials',spOnly:'Alleen specials'});
+Object.assign(T.ar,{spLbl:'السبيشل (H)',spAll:'كل العناصر',spNo:'بدون السبيشل',spOnly:'السبيشل بس'});
+Object.assign(T.tr,{spLbl:'Özel (H)',spAll:'Tüm elemanlar',spNo:'Özel olmadan',spOnly:'Sadece özel (H)'});
 Object.assign(T.tr,{updT:'Yeni güncelleme',updData:'Yeni veriler yayınlandı.',updCode:'Uygulamanın yeni bir sürümü var.',updNow:'Şimdi güncelle',updLater:'Sonra'});
-const APPV='wl-shell-4'; // must equal SHELL in sw.js: a different SHELL online = new app version → ask to update
+const APPV='wl-shell-5'; // must equal SHELL in sw.js: a different SHELL online = new app version → ask to update
 const t=k=>T[lang][k]??T.nl[k]??'';
 const tf=(k,o)=>esc(t(k)).replace(/\{(\w+)\}/g,(_,a)=>num(o[a]));   // words with numbers: "{x} van {y}"
 let META=null, KEY=null, IX=null, offline=false, saved=0, loginMsg='';   // IX = decrypted index
@@ -363,6 +370,18 @@ let turn=0;
 const prepOn=P=>!(P.prepOn===false||P.prepOn===0);   // per project; absent (older publish) = on
 const prepOk=w=>!!w?.prep?.ok;
 const prepTotal=P=>P.prepSum?.total??P.wins.filter(w=>w.prep).length;
+// laptop filter "Specials (H)" = elements whose code starts with H. Remembered on this phone. Only for a publish that has
+// the split numbers (P.sp); an older publish shows no select and the whole project.
+let SP=''; try{ SP=localStorage.getItem('wlw-spec')||''; }catch(e){} if(!['','no','only'].includes(SP)) SP='';
+const isSp=w=>/^H/i.test(String(w?.code||'').trim());
+const hasSp=P=>!!P.sp&&P.wins.some(isSp);
+const spf=P=>hasSp(P)?SP:'';
+const spOk=(P,w)=>{ const f=spf(P); return f==='only'?isSp(w):f==='no'?!isSp(w):true; };
+const spD=P=>(spf(P)&&P.sp[spf(P)])||P;   // cut, vents, list, qty of the chosen part
+const spWins=P=>P.wins.filter(w=>spOk(P,w));
+const spIt=(P,h)=>h.items.filter(([x])=>spOk(P,P.wins[x]));
+const spSel=P=>hasSp(P)?`<label class="spf"><span>${esc(t('spLbl'))}</span><select data-sp${SP?' class="on"':''}>${[['','spAll'],['no','spNo'],['only','spOnly']].map(([v,k])=>`<option value="${v}"${SP===v?' selected':''}>${esc(t(k))}</option>`).join('')}</select></label>`:'';
+const spBar=P=>hasSp(P)?`<div class="filters">${spSel(P)}</div>`:'';
 async function render(){
   const me=++turn, app=$('app'); pgStop(); shellTop(); foot();
   if(!IX){
@@ -385,10 +404,11 @@ async function render(){
   if(tab==='h'&&hh){ app.innerHTML=house(P,i,hh); return; }
   const tabs=[['m','🪟',t('merks')],...(P.houses.length?[['h','🏠',t('houses')]]:[]),...(on?[['v','🧱',t('tPrep')]]:[]),['c','✂',t('tCut')],['l','📦',t('mats')],['k','🏷',t('lbl')]];
   const cur=tabs.some(x=>x[0]===tab)?tab:'m';
-  const ps=on&&P.prepSum?.total?` · 🧱 ${num(P.prepSum.ok+'/'+P.prepSum.total)}`:'';
-  app.innerHTML=header(esc(P.name),`${cnt('merk',P.wins.length)} · ${cnt('pcs',P.qty)}${ps}`,'#/')
+  const sw=spWins(P), pss=spf(P)?{ok:sw.filter(w=>prepOk(w)).length,total:sw.filter(w=>w.prep).length}:P.prepSum;
+  const ps=on&&pss?.total?` · 🧱 ${num(pss.ok+'/'+pss.total)}`:'';
+  app.innerHTML=header(esc(P.name),`${cnt('merk',sw.length)} · ${cnt('pcs',spD(P).qty)}${ps}`,'#/')
     +`<div class="tabw"><nav class="tabs" aria-label="${esc(t('tabs'))}">${tabs.map(([k,ic,l])=>`<a href="${link('p',i,k)}" data-tab${k===cur?' aria-current="page"':''}><span class="ic" aria-hidden="true">${ic}</span><span>${esc(l)}</span></a>`).join('')}</nav></div><div id="pane"></div><div id="drw"></div>`;
-  $('pane').innerHTML={m:()=>filters(P)+'<div id="shown" class="shown" aria-live="polite"></div><div id="list" class="lib"></div>',h:()=>blockSel(P)+'<div id="list"></div>',v:()=>prepTab(P,i),c:()=>cutList(P)+prepSaw(P),l:()=>matList(P),k:()=>labels(P)}[cur]();
+  $('pane').innerHTML={m:()=>filters(P)+'<div id="shown" class="shown" aria-live="polite"></div><div id="list" class="lib"></div>',h:()=>blockSel(P)+'<div id="list"></div>',v:()=>spBar(P)+prepTab(P,i),c:()=>spBar(P)+cutList(P)+prepSaw(P),l:()=>spBar(P)+matList(P),k:()=>spBar(P)+labels(P)}[cur]();
   if($('list')) fillList(P,i,cur);
   const ct=app.querySelector('.tabs [aria-current]'), tb=ct?.parentElement; if(tb&&tb.scrollWidth>tb.clientWidth) ct.scrollIntoView({inline:'nearest',block:'nearest'});
   if(tb){ tb.addEventListener('scroll',tabMore,{passive:true}); tabMore(); }
@@ -406,8 +426,8 @@ const sel=(k,all,vals,show=x=>x)=>vals.length>1?`<select data-f="${k}" aria-labe
 const uniq=a=>[...new Set(a.filter(Boolean))].sort(natural);
 const blocks=P=>uniq(P.houses.map(h=>String(h.b??'')));
 const search=()=>`<input type="search" data-f="q" value="${esc(F.q)}" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}" autocomplete="off">`;
-const filters=P=>`<div class="filters">${search()}${sel('type',t('allTypes'),uniq(P.wins.map(w=>w.type)),V)}${sel('facade',t('allFacades'),uniq(P.wins.map(w=>w.facade)))}${sel('floor',t('allFloors'),uniq(P.wins.map(w=>w.floor)))}${sel('block',t('allBlocks'),blocks(P))}</div>`;
-const blockSel=P=>`<div class="filters">${search()}${sel('block',t('allBlocks'),blocks(P))}</div>`;
+const filters=P=>`<div class="filters">${search()}${sel('type',t('allTypes'),uniq(P.wins.map(w=>w.type)),V)}${sel('facade',t('allFacades'),uniq(P.wins.map(w=>w.facade)))}${sel('floor',t('allFloors'),uniq(P.wins.map(w=>w.floor)))}${sel('block',t('allBlocks'),blocks(P))}${spSel(P)}</div>`;
+const blockSel=P=>`<div class="filters">${search()}${sel('block',t('allBlocks'),blocks(P))}${spSel(P)}</div>`;
 const fq=()=>F.q.trim().toLowerCase().replace(/\s*[x×*]\s*(?=\d)/g,'x');
 const hTxt=h=>`${h.b} ${h.h}`.toLowerCase();
 // the library list after the filters: the grid and the pager use the same list, so swiping walks exactly the cards you see
@@ -416,7 +436,7 @@ function libList(P){
   // with a block chosen the count is the number in that block
   const inBlock=new Map(); if(F.block) for(const h of P.houses) if(String(h.b)===F.block) for(const [w] of h.items) inBlock.set(w,(inBlock.get(w)||0)+1);
   const inHouse=new Set(); if(q) for(const h of P.houses) if((!F.block||String(h.b)===F.block)&&hTxt(h).includes(q)) for(const [w] of h.items) inHouse.add(w);
-  const ws=P.wins.map((w,n)=>[w,n]).filter(([w,n])=>(!F.type||w.type===F.type)&&(!F.facade||w.facade===F.facade)&&(!F.floor||w.floor===F.floor)&&(!F.block||inBlock.has(n))
+  const ws=P.wins.map((w,n)=>[w,n]).filter(([w,n])=>spOk(P,w)&&(!F.type||w.type===F.type)&&(!F.facade||w.facade===F.facade)&&(!F.floor||w.floor===F.floor)&&(!F.block||inBlock.has(n))
     &&(!q||String(w.code||'').toLowerCase().includes(q)||`${w.w}x${w.h}`.includes(q)||inHouse.has(n)));
   return {ws,inBlock};
 }
@@ -449,23 +469,24 @@ const wcard=(P,i,w,q,on)=>{
 function fillList(P,i,tab){
   const q=fq();
   if(tab==='h'){
-    const hs=P.houses.filter(h=>(!F.block||String(h.b)===F.block)&&(!q||hTxt(h).includes(q)||h.items.some(([w])=>String(P.wins[w].code||'').toLowerCase()===q)));
-    $('list').innerHTML=hs.map(h=>`<a class="card row" href="${link('p',i,'h',hkey(h))}"><div class="t">${esc(h.b)}${h.h!==''?' · '+num(h.h):''}</div><div class="q">${num(h.items.length)} <span class="sub">${esc(word('elem',h.items.length))}</span></div></a>`).join('')||`<div class="card empty">${esc(t('none'))}</div>`;
+    const hs=P.houses.filter(h=>spIt(P,h).length&&(!F.block||String(h.b)===F.block)&&(!q||hTxt(h).includes(q)||spIt(P,h).some(([w])=>String(P.wins[w].code||'').toLowerCase()===q)));
+    $('list').innerHTML=hs.map(h=>{ const c=spIt(P,h).length; return `<a class="card row" href="${link('p',i,'h',hkey(h))}"><div class="t">${esc(h.b)}${h.h!==''?' · '+num(h.h):''}</div><div class="q">${num(c)} <span class="sub">${esc(word('elem',c))}</span></div></a>`; }).join('')||`<div class="card empty">${esc(t('none'))}</div>`;
     return;
   }
   const {ws,inBlock}=libList(P), on=prepOn(P);
   $('list').innerHTML=ws.map(([w,n])=>wcard(P,i,w,F.block?inBlock.get(n):w.q,on)).join('')||`<div class="card empty">${esc(t('none'))}</div>`;
-  if($('shown')) $('shown').innerHTML=F.q||F.type||F.facade||F.floor||F.block?tf('shown',{x:ws.length,y:P.wins.length}):'';
+  if($('shown')) $('shown').innerHTML=F.q||F.type||F.facade||F.floor||F.block?tf('shown',{x:ws.length,y:spWins(P).length}):'';
 }
 function house(P,i,h){
-  const hk=hkey(h), seen=new Set();
-  return header(`${esc(h.b)}${h.h!==''?' · '+num(h.h):''}`,`${esc(P.name)} · ${cnt('elem',h.items.length)}`,link('p',i,'h'))
-    +h.items.map(([x,pos])=>{ const w=P.wins[x], first=!seen.has(x); seen.add(x); return `<a class="card row" ${first?`id="w-${esc(w.id)}" `:''}href="${link('p',i,'e',w.id,hk)}"><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)} · ${esc(V(w.type))}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}</div>${w.house?.[hk]?`<span class="chip">${esc(L('varTitle'))}</span>`:''}</div><div class="end"><span class="badge">${esc(L('posShort'))} ${num(pos)}</span></div></a>`; }).join('');
+  const hk=hkey(h), seen=new Set(), its=spIt(P,h);
+  return header(`${esc(h.b)}${h.h!==''?' · '+num(h.h):''}`,`${esc(P.name)} · ${cnt('elem',its.length)}`,link('p',i,'h'))
+    +(hasSp(P)?`<div class="filters" style="margin-top:10px">${spSel(P)}</div>`:'')
+    +its.map(([x,pos])=>{ const w=P.wins[x], first=!seen.has(x); seen.add(x); return `<a class="card row" ${first?`id="w-${esc(w.id)}" `:''}href="${link('p',i,'e',w.id,hk)}"><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)} · ${esc(V(w.type))}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}</div>${w.house?.[hk]?`<span class="chip">${esc(L('varTitle'))}</span>`:''}</div><div class="end"><span class="badge">${esc(L('posShort'))} ${num(pos)}</span></div></a>`; }).join('');
 }
 // ---------- 🧱 preparation before installation: project tab (only when the project uses it) ----------
 function prepRows(P){ // [w,n] with preparation rows in the chosen block (same count as prepSum.total), which are approved, and how many have none
   const inB=F.block?new Set(P.houses.filter(h=>String(h.b)===F.block).flatMap(h=>h.items.map(x=>x[0]))):null;
-  const blk=P.wins.map((w,n)=>[w,n]).filter(([,n])=>!inB||inB.has(n)), all=blk.filter(([w])=>w.prep);
+  const blk=P.wins.map((w,n)=>[w,n]).filter(([w,n])=>spOk(P,w)&&(!inB||inB.has(n))), all=blk.filter(([w])=>w.prep);
   return {all,ok:all.filter(([w])=>prepOk(w)),free:blk.length-all.length};
 }
 const prepShown=P=>{ const {all,ok}=prepRows(P); return F.pv==='ok'?ok:F.pv==='not'?all.filter(([w])=>!prepOk(w)):all; };
@@ -538,10 +559,10 @@ const prepSheet=(P,i,n)=>{ const w=P.wins[n]; return headCard(w,num('× '+w.q))+
 let PG=null, RET=null;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pgList(P,ctx,n,h){
-  if(ctx==='h'){ const seen=new Set(), out=[]; for(const [x] of [...h.items].sort((a,b)=>natural(a[1],b[1]))) if(!seen.has(x)){ seen.add(x); out.push(x); } return out; }
+  if(ctx==='h'){ const its=spIt(P,h).some(y=>y[0]===n)?spIt(P,h):h.items, seen=new Set(), out=[]; for(const [x] of [...its].sort((a,b)=>natural(a[1],b[1]))) if(!seen.has(x)){ seen.add(x); out.push(x); } return out; }
   if(ctx==='v'){ let l=prepShown(P).filter(([w])=>prepOk(w)).map(x=>x[1]); if(!l.includes(n)){ F.pv='all'; F.block=''; l=prepShown(P).filter(([w])=>prepOk(w)).map(x=>x[1]); } return l; }
   let l=libList(P).ws.map(x=>x[1]);
-  if(!l.includes(n)){ Object.assign(F,{q:'',type:'',facade:'',floor:'',block:''}); l=P.wins.map((w,k)=>k); }   // deep link with other filters
+  if(!l.includes(n)){ Object.assign(F,{q:'',type:'',facade:'',floor:'',block:''}); l=P.wins.map((w,k)=>k); if(spOk(P,P.wins[n])) l=l.filter(k=>spOk(P,P.wins[k])); }   // deep link with other filters
   return l;
 }
 function pager(P,i,ctx,n,h){
@@ -607,12 +628,13 @@ function prepSaw(P){
   return `<section class="card"><h2>✂ 🧱 ${esc(t('prepCutT'))}</h2>${part?`<p class="warn">${esc(t('prepCutW'))}</p>`:''}${P.prepMissing?`<p class="warn">${tf('prepMiss',{n:P.prepMissing})}</p>`:''}</section>`
     +P.prepCut.map(c=>sawCard(c.p,[tx(c.m),c.z].filter(Boolean).join(' · '),c,c.mm)).join('');
 }
-const cutList=P=>(P.cut.map(c=>sawCard(c.p,tx(IX.shared.profiles[c.p]?.d),c,c.m)).join('')||`<div class="card empty">${esc(t('noList'))}</div>`)
-  +(P.vents.length?`<section class="card"><h2>🌬 ${esc(t('vents'))}</h2>${P.vents.map(v=>`<div class="li"><span>${esc(v.t)}${v.len?' · '+num(v.len+' mm'):''}<br><span class="sub"><bdi>${esc(v.merks.join(', '))}</bdi></span></span><span>${num('× '+v.n)}</span></div>`).join('')}</section>`:'');
+const cutList=P=>{ const D=spD(P); return (D.cut.map(c=>sawCard(c.p,tx(IX.shared.profiles[c.p]?.d),c,c.m)).join('')||`<div class="card empty">${esc(t('noList'))}</div>`)
+  +(D.vents.length?`<section class="card"><h2>🌬 ${esc(t('vents'))}</h2>${D.vents.map(v=>`<div class="li"><span>${esc(v.t)}${v.len?' · '+num(v.len+' mm'):''}<br><span class="sub"><bdi>${esc(v.merks.join(', '))}</bdi></span></span><span>${num('× '+v.n)}</span></div>`).join('')}</section>`:''); };
 function matList(P){
-  if(!P.list.length) return `<div class="card empty">${esc(t('noList'))}</div>`;
-  const gs=[...new Set(P.list.map(x=>x.g))], title=g=>g==='extra'?L('collectManual'):g==='nl'?L('collectNl'):V(g);
-  return gs.map(g=>`<section class="card"><h2>${esc(title(g))}</h2>${P.list.filter(x=>x.g===g).map(x=>`<div class="li"><span>${esc(tx(x.n))}${x.code?` <span class="sub">${num(x.code)}</span>`:''}${x.scope?`<br><span class="sub">${esc(x.scope)}</span>`:''}</span><span>${num(qty(x.q,x.u))} ${esc(unit(x.u))}${x.packs!=null?`<br><span class="sub">= ${num(x.packs)} ${esc(pack(x.pu))}</span>`:''}</span></div>`).join('')}</section>`).join('');
+  const LS=spD(P).list;
+  if(!LS.length) return `<div class="card empty">${esc(t('noList'))}</div>`;
+  const gs=[...new Set(LS.map(x=>x.g))], title=g=>g==='extra'?L('collectManual'):g==='nl'?L('collectNl'):V(g);
+  return gs.map(g=>`<section class="card"><h2>${esc(title(g))}</h2>${LS.filter(x=>x.g===g).map(x=>`<div class="li"><span>${esc(tx(x.n))}${x.code?` <span class="sub">${num(x.code)}</span>`:''}${x.scope?`<br><span class="sub">${esc(x.scope)}</span>`:''}</span><span>${num(qty(x.q,x.u))} ${esc(unit(x.u))}${x.packs!=null?`<br><span class="sub">= ${num(x.packs)} ${esc(pack(x.pu))}</span>`:''}</span></div>`).join('')}</section>`).join('');
 }
 // ---------- stickers: merk names + letters, on Avery 3653 (A4, 2 x 7, 105 x 42.3 mm) ----------
 const LB={copy:'one',lets:true,start:1};
@@ -620,7 +642,7 @@ try{ const o=JSON.parse(localStorage.getItem('wlw-lbl')||'null'); if(o) Object.a
 function lblData(P){
   const inBlock=new Map(); if(F.block) for(const h of P.houses) if(String(h.b)===F.block) for(const [w] of h.items) inBlock.set(w,(inBlock.get(w)||0)+1);
   const names=[], lets=[];
-  P.wins.forEach((w,n)=>{ if(F.block&&!inBlock.has(n)) return; const q=LB.copy==='qty'?(F.block?inBlock.get(n):w.q):1;
+  P.wins.forEach((w,n)=>{ if(F.block&&!inBlock.has(n)||!spOk(P,w)) return; const q=LB.copy==='qty'?(F.block?inBlock.get(n):w.q):1;
     for(let i=1;i<=q;i++) names.push(`<div class="avl"><b class="av-big">${esc(w.code)}</b><div><div class="av-proj">${esc(P.name)}</div>${w.w&&w.h?`<div class="av-num">${esc(w.w+' × '+w.h+' mm')}</div>`:''}<div class="av-sub">${esc(V(w.type))}${q>1?' · '+i+'/'+q:''}</div></div></div>`);
     if(LB.lets) for(const p of w.parts) for(let j=0,m=LB.copy==='qty'?Math.ceil(p.n||1)*q:1;j<m;j++)
       lets.push(`<div class="avl av-let"><b class="av-big">${esc(p.l)}</b><div><div class="av-num">${p.len!=null?esc(p.len+' mm'):'—'}</div><div><bdi>${esc(p.p)}</bdi></div><div class="av-sub"><b>${esc(w.code)}</b> · ${esc(P.name)}</div></div></div>`); });
@@ -690,6 +712,7 @@ document.addEventListener('change',e=>{ const k=e.target.dataset?.lb; if(!k) ret
   try{ localStorage.setItem('wlw-lbl',JSON.stringify(LB)); }catch(x){} render(); });
 const onFilter=e=>{ if(e.target.dataset?.f&&(route()[2]==='k'||route()[2]==='v')){ if(e.type==='input') return; F[e.target.dataset.f]=e.target.value; render(); return; } const k=e.target.dataset?.f; if(!k||!IX) return; F[k]=e.target.value; const r=route(), P=PRJ.get(IX.projects.find(p=>p.id===r[1])?.f); if(P&&$('list')) fillList(P,r[1],r[2]==='h'?'h':'m'); };
 document.addEventListener('input',onFilter); document.addEventListener('change',onFilter);
+document.addEventListener('change',e=>{ if(!e.target.matches?.('[data-sp]')) return; SP=e.target.value; try{ localStorage.setItem('wlw-spec',SP); }catch(x){} render(); });
 const scrolls=new Map(); let here=location.hash;
 addEventListener('scroll',()=>{ scrolls.set(here,scrollY); },{passive:true});
 addEventListener('hashchange',async()=>{ const y=scrolls.get(location.hash)||0, h=location.hash; here=null; await render();
