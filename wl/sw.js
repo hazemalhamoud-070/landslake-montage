@@ -1,6 +1,6 @@
 // Only the app shell. The encrypted data files (data/) are kept by the page itself, in the cache "wl-data".
 // Scope is wl/ only: the montage QR pages one level up are never touched.
-const SHELL='wl-shell-3', FILES=['./','manifest.webmanifest','icon-192.png','icon-180.png','logo.png'];
+const SHELL='wl-shell-4', FILES=['./','manifest.webmanifest','icon-192.png','icon-180.png','logo.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('wl-shell-')&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

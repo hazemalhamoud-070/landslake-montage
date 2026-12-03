@@ -61,6 +61,11 @@ input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radi
 .code{font-size:2.4rem;font-weight:800;line-height:1;overflow-wrap:anywhere}
 .badge{display:inline-block;background:var(--ink);color:var(--card);border-radius:8px;padding:2px 10px;font-weight:700}
 .meta{color:var(--muted);font-size:.88rem;margin-top:8px}
+.upd{position:fixed;inset-inline:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:12px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.upd-box{width:min(560px,100%);background:var(--card);color:var(--ink);border:2px solid var(--glass);border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.upd-box b{font-size:1.08rem}.upd-box p{margin:6px 0 12px;color:var(--muted)}
+.upd-b{display:flex;gap:8px}.upd-b button{flex:1 1 0;min-height:48px;border-radius:12px;font-weight:700;font-size:1rem;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.upd-b button.go{background:var(--glass);color:var(--onacc);border-color:var(--glass)}
 .warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:.88rem;font-weight:600;margin:0 0 12px}
 .view{display:grid;justify-items:center;text-align:center}
 .view svg{width:100%;max-width:340px;height:auto;direction:ltr}
@@ -213,6 +218,10 @@ const LANGS=['nl','ar','tr'], LNAME={nl:'NL',ar:'عربي',tr:'TR'}, LOC={nl:'nl
 const navL=(navigator.language||'').toLowerCase();
 let lang=navL.startsWith('ar')?'ar':navL.startsWith('tr')?'tr':'nl';
 try{ const l=localStorage.getItem('wlw-lang'); if(T[l]) lang=l; }catch(e){}
+Object.assign(T.nl,{updT:'Nieuwe update',updData:'Er zijn nieuwe gegevens gepubliceerd.',updCode:'Er is een nieuwe versie van de app.',updNow:'Nu bijwerken',updLater:'Later'});
+Object.assign(T.ar,{updT:'في تحديث جديد',updData:'في معلومات جديدة انتشرت.',updCode:'في نسخة جديدة من التطبيق.',updNow:'حدّث هلق',updLater:'بعدين'});
+Object.assign(T.tr,{updT:'Yeni güncelleme',updData:'Yeni veriler yayınlandı.',updCode:'Uygulamanın yeni bir sürümü var.',updNow:'Şimdi güncelle',updLater:'Sonra'});
+const APPV='wl-shell-4'; // must equal SHELL in sw.js: a different SHELL online = new app version → ask to update
 const t=k=>T[lang][k]??T.nl[k]??'';
 const tf=(k,o)=>esc(t(k)).replace(/\{(\w+)\}/g,(_,a)=>num(o[a]));   // words with numbers: "{x} van {y}"
 let META=null, KEY=null, IX=null, offline=false, saved=0, loginMsg='';   // IX = decrypted index
@@ -294,10 +303,28 @@ async function start(){
   if(META){ try{ const k=await idb('readonly',s=>s.get('key')); if(k&&k.salt===META.salt) await openIndex(k.key); }catch(e){} }
   render();
 }
+// ---------- update window: ask before using a new publish or a new app version ----------
+let PEND=null, NEWCODE=false;
+async function codeNew(){ try{ const r=await fetch('sw.js',{cache:'no-store'}); if(!r.ok) return false; const v=((await r.text()).match(/SHELL='([^']+)'/)||[])[1]; return !!v&&v!==APPV; }catch(e){ return false; } }
+function showUpd(){
+  $('upd')?.remove(); const d=document.createElement('div');
+  d.id='upd'; d.className='upd'; d.dir=lang==='ar'?'rtl':'ltr'; d.setAttribute('role','alertdialog'); d.setAttribute('aria-labelledby','updT'); d.setAttribute('aria-describedby','updX');
+  d.innerHTML=`<div class="upd-box"><b id="updT">🔄 ${esc(t('updT'))}</b><p id="updX">${esc(t(NEWCODE?'updCode':'updData'))}</p><div class="upd-b"><button type="button" class="go" id="updGo">${esc(t('updNow'))}</button><button type="button" id="updNo">${esc(t('updLater'))}</button></div></div>`;
+  document.body.appendChild(d); $('updGo').focus({preventScroll:true});
+}
+async function doUpd(){
+  $('upd')?.remove();
+  if(NEWCODE){ location.reload(); return; }
+  const m=PEND; PEND=null; if(!m) return;
+  META=m; if(KEY){ try{ await openIndex(KEY); }catch(e){ KEY=IX=null; } PRJ.clear(); render(); }
+}
 async function refresh(){ // back to the app: look for a newer publish
   if(!META){ if(!$('pw')) start(); return; }
   const was=offline, m=await loadMeta(); if(!m){ return; }
+  if(IX&&!offline&&!NEWCODE&&await codeNew()){ NEWCODE=true; showUpd(); return; }
+  if(NEWCODE){ if(IX&&!$('upd')) showUpd(); return; }
   if(m.index===META.index){ if(was!==offline){ if(IX){ if(!offline) saveAll(); foot(); } else if(!$('pw')?.value) render(); } return; }
+  if(IX&&KEY){ PEND=m; showUpd(); return; }
   META=m;
   if(KEY){ try{ await openIndex(KEY); }catch(e){ KEY=IX=null; } PRJ.clear(); render(); }
 }
@@ -638,6 +665,8 @@ async function drawings(name){
 // ---------- events ----------
 document.addEventListener('submit',e=>{ if(e.target.id==='login') login(e); });
 document.addEventListener('click',e=>{
+  if(e.target.closest('#updGo')){ doUpd(); return; }
+  if(e.target.closest('#updNo')){ $('upd')?.remove(); return; }
   const b=e.target.closest('[data-l]'); if(b){ lang=b.dataset.l; try{ localStorage.setItem('wlw-lang',lang); }catch(x){} render(); return; }
   if(e.target.closest('#lock')){ lock(); return; }
   const pb=e.target.closest('[data-print]'); if(pb){ const P=openP(); if(P) avPrint(P,pb.dataset.print==='test'); return; }
@@ -672,6 +701,7 @@ addEventListener('hashchange',async()=>{ const y=scrolls.get(location.hash)||0, 
 addEventListener('online',refresh);
 addEventListener('offline',()=>{ offline=true; foot(); });
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') refresh(); });
+setInterval(()=>{ if(document.visibilityState==='visible'&&!$('upd')) refresh(); },5*60*1000);
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 start();
