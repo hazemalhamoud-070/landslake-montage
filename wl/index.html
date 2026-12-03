@@ -84,6 +84,26 @@ summary .sub{font-weight:400}
 .login label{display:block;text-align:start;margin-top:14px;font-weight:700}
 .err{color:var(--in);font-weight:700;min-height:1.5em;margin-top:8px}
 .foot{text-align:center;font-size:.72rem;color:var(--muted);margin-top:16px}
+.prepfit svg{width:100%;max-width:360px;height:auto;direction:ltr;background:#fff;border-radius:8px}
+.let.prep{background:#8a5a1f}
+.lbl-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.lbl-ctl label{display:flex;align-items:center;gap:8px;min-height:46px}
+.lbl-ctl input[type=checkbox]{width:22px;min-height:22px}
+.lbl-ctl .wide{grid-column:1/-1}
+.avwrap{overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:10px}
+.avwrap .avp{zoom:.4;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.avp{width:210mm;height:297mm;box-sizing:border-box;padding:.45mm 0;display:grid;grid-template-columns:repeat(2,105mm);grid-template-rows:repeat(7,42.3mm);background:#fff;color:#000;overflow:hidden;break-after:page;page-break-after:always}
+.avp:last-child{break-after:auto;page-break-after:auto}
+.avl{box-sizing:border-box;height:42.3mm;padding:4mm 6mm;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:0 5mm;align-items:center;font-size:10pt;line-height:1.25;color:#000}
+.avl .av-big{font-weight:800;font-size:26pt;line-height:1;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.av-let .av-big{font-size:34pt;min-width:16mm;text-align:center}
+.avl .av-proj{font-weight:700;font-size:11pt}
+.avl .av-num{font-weight:700;font-size:11pt;direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:table}
+.avl .av-sub{font-size:8.5pt;color:#333}
+.avwrap .avl{outline:1px dashed #9aa}
+.avtest .avl{outline:.2mm solid #000;outline-offset:-.1mm}
+#avPrint{display:none}
+@media print{ body.printing-av > *:not(#avPrint){display:none!important} body.printing-av #avPrint{display:block!important} body.printing-av{margin:0;background:#fff} }
 </style>
 </head>
 <body>
@@ -94,10 +114,14 @@ summary .sub{font-weight:400}
 const T={
  nl:{pw:'Wachtwoord',open:'Openen',busy:'Bezig met openen…',wrong:'Het wachtwoord klopt niet.',first:'De eerste keer is internet nodig.',once:'Je vult het wachtwoord één keer in op deze telefoon.',nodata:'Er is nog niets gepubliceerd.',
   lock:'Vergrendelen',lockAsk:'De opgeslagen gegevens van deze telefoon verwijderen? Daarna heb je het wachtwoord weer nodig.',back:'Terug',projects:'Projecten',upd:'Bijgewerkt',offline:'Geen verbinding: je ziet de opgeslagen versie.',missing:'Dit project staat nog niet op deze telefoon. Maak verbinding met internet.',saving:'Opslaan voor offline gebruik…',saved:'Ook offline beschikbaar',
-  merks:'Merken',houses:'Woningen',cut:'Zaaglijst',mats:'Materiaal',search:'Zoek op merk, maat of woning',allTypes:'Alle types',allFacades:'Alle gevels',allFloors:'Alle verdiepingen',allBlocks:'Alle blokken',none:'Niets gevonden.',bar:'staaflengte',drawings:'Tekeningen van het project',loose:'Los',tooLong:'Let op: stukken die langer zijn dan de staaf:',where:'Waar',std:'Standaardpakket; deze woning is niet anders.',noList:'Nog geen gegevens.',vents:'Roosters'},
+  merks:'Merken',houses:'Woningen',cut:'Zaaglijst',mats:'Materiaal',search:'Zoek op merk, maat of woning',allTypes:'Alle types',allFacades:'Alle gevels',allFloors:'Alle verdiepingen',allBlocks:'Alle blokken',none:'Niets gevonden.',bar:'staaflengte',drawings:'Tekeningen van het project',loose:'Los',tooLong:'Let op: stukken die langer zijn dan de staaf:',where:'Waar',std:'Standaardpakket; deze woning is niet anders.',noList:'Nog geen gegevens.',vents:'Roosters',
+  prep:'Voorbereiding vóór montage',prepOk:'Goedgekeurd',prepDraft:'Nog niet goedgekeurd. Het blad verschijnt hier na goedkeuring.',
+  lbl:'Stickers',lblHelp:'Etiketvel Avery 3653: A4, 2 × 7, 105 × 42,3 mm. Kies bij het printen A4 en schaal 100%.',lblNames:'Merklabels',lblLets:'Letters A-B-C-D voor de stukken',lblOne:'Eén per merk',lblQty:'Volgens aantal',lblStart:'Begin bij etiket nr.',lblPrint:'Printen op etiketvel',lblTest:'Testvel',lblTestW:'Test',lblSheets:'vellen'},
  ar:{pw:'كلمة السر',open:'افتح',busy:'عم يفتح…',wrong:'كلمة السر غلط.',first:'أول مرة لازم يكون في نت.',once:'بتكتب كلمة السر مرة وحدة على هالموبايل.',nodata:'لسا ما انتشر شي.',
   lock:'قفل',lockAsk:'بدك تمحي البيانات المحفوظة على هالموبايل؟ بعدها لازم تكتب كلمة السر من جديد.',back:'رجوع',projects:'المشاريع',upd:'آخر تحديث',offline:'ما في نت: هي النسخة المحفوظة.',missing:'هالمشروع لسا مو محفوظ على الموبايل. شغّل النت.',saving:'عم ينحفظ ليشتغل بدون نت…',saved:'بيشتغل بدون نت كمان',
-  merks:'العناصر',houses:'البيوت',cut:'القص',mats:'المواد',search:'دوّر بالمرك أو المقاس أو البيت',allTypes:'كل الأنواع',allFacades:'كل الواجهات',allFloors:'كل الطوابق',allBlocks:'كل البلوكات',none:'ما لقينا شي.',bar:'طول العود',drawings:'رسومات المشروع',loose:'بدون جهة',tooLong:'انتبه: في قطع أطول من العود:',where:'وين',std:'البكج العادي، هالبيت ما بيختلف.',noList:'لسا ما في بيانات.',vents:'التهوية'}};
+  merks:'العناصر',houses:'البيوت',cut:'القص',mats:'المواد',search:'دوّر بالمرك أو المقاس أو البيت',allTypes:'كل الأنواع',allFacades:'كل الواجهات',allFloors:'كل الطوابق',allBlocks:'كل البلوكات',none:'ما لقينا شي.',bar:'طول العود',drawings:'رسومات المشروع',loose:'بدون جهة',tooLong:'انتبه: في قطع أطول من العود:',where:'وين',std:'البكج العادي، هالبيت ما بيختلف.',noList:'لسا ما في بيانات.',vents:'التهوية',
+  prep:'تحضير قبل التركيب',prepOk:'معتمد',prepDraft:'لسا ما انعتمد. الورقة بتطلع هون بعد الاعتماد.',
+  lbl:'ملصقات',lblHelp:'ورق ملصقات Avery 3653: A4، 2 × 7، 105 × 42.3 mm. وقت الطباعة اختار A4 والقياس 100%.',lblNames:'أسماء المارك',lblLets:'أحرف A-B-C-D للقطع',lblOne:'وحدة لكل مارك',lblQty:'حسب العدد',lblStart:'ابدأ من الملصق رقم',lblPrint:'اطبع على ورق الملصقات',lblTest:'ورقة تجربة',lblTestW:'تجربة',lblSheets:'ورقة'}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>`<span class="num">${esc(s)}</span>`;
@@ -237,11 +261,11 @@ async function render(){
   const wi=tab==='e'?P.wins.findIndex(w=>w.id===r[3]):-1, hs=tab==='e'?r[4]:tab==='h'?r[3]:null, hh=hs!=null?P.houses.find(h=>hkey(h)===hs):null;
   if(wi>=0&&(hs==null||hh?.items.some(x=>x[0]===wi))){ app.innerHTML=element(P,i,wi,hh); return; }
   if(tab==='h'&&hh){ app.innerHTML=house(P,i,hh); return; }
-  const tabs=[['m',t('merks')],...(P.houses.length?[['h',t('houses')]]:[]),['c',t('cut')],['l',t('mats')]];
+  const tabs=[['m',t('merks')],...(P.houses.length?[['h',t('houses')]]:[]),['c',t('cut')],['l',t('mats')],['k',t('lbl')]];
   const cur=tabs.some(x=>x[0]===tab)?tab:'m';
   app.innerHTML=header(esc(P.name),`${cnt('merk',P.wins.length)} · ${cnt('pcs',P.qty)}`,'#/')
     +`<nav class="tabs">${tabs.map(([k,l])=>`<a href="${link('p',i,k)}" data-tab${k===cur?' aria-current="page"':''}>${esc(l)}</a>`).join('')}</nav><div id="pane"></div><div id="drw"></div>`;
-  $('pane').innerHTML={m:()=>filters(P)+'<div id="list"></div>',h:()=>blockSel(P)+'<div id="list"></div>',c:()=>cutList(P),l:()=>matList(P)}[cur]();
+  $('pane').innerHTML={m:()=>filters(P)+'<div id="list"></div>',h:()=>blockSel(P)+'<div id="list"></div>',c:()=>cutList(P),l:()=>matList(P),k:()=>labels(P)}[cur]();
   if($('list')) fillList(P,i,cur);
   drawings(P.name);
 }
@@ -304,6 +328,10 @@ function element(P,i,n,h){
     +(w.kor?.iz?`<p class="warn">🪨 ${esc(L('izestonNote'))}</p>`:'')
     +(w.kor&&(w.kor.w||w.kor.wo)?`<p class="sub">${esc(L('korWith'))}: ${num(w.kor.w)} · ${esc(L('korWithout'))}: ${num(w.kor.wo)}</p>`:'')
     +view(true)+view(false)
+    +(w.prep?`<section class="card"><h2>🧱 ${esc(t('prep'))}</h2>${w.prep.ok?`<p class="sub">✔ ${esc(t('prepOk'))} · ${num(String(w.prep.at||'').slice(0,10))}</p>${w.prep.fit?.[lang]?`<div class="view prepfit">${w.prep.fit[lang]}</div>`:''}`
+      +w.prep.parts.map(p=>`<div class="part"><div class="let prep">${esc(p.l)}</div><div><div class="pn"><bdi>${esc(p.p)}</bdi></div><span class="chip">${esc(p.m[lang]||'')}${p.z?' · ':''}<bdi>${esc(p.z)}</bdi></span>${side(p.s)?` <span class="chip">${esc(side(p.s))}</span>`:''}${p.note?`<div class="sub">${esc(p.note)}</div>`:''}</div>
+        <div class="end"><div class="len">${p.len!=null?num(p.len+' mm'):'—'}</div><b>${num('× '+half(p.n))}</b></div></div>`).join('')
+      :`<p class="warn">${esc(t('prepDraft'))}</p>`}</section>`:'')
     +(mats?`<section class="card"><h2>${esc(L('kAccessories'))} <span class="sub">(${esc(L('perElement'))})</span></h2>${mats}</section>`:'')
     +(!h&&locs.length?`<section class="card"><h2>${esc(t('where'))}</h2>${uniq(locs.map(x=>String(x.b))).map(b=>`<h3>${esc(b)}</h3><div class="locs">${locs.filter(x=>String(x.b)===b).map(x=>{ const c=x.items.filter(y=>y[0]===n).length; return `<a href="${link('p',i,'e',w.id,hkey(x))}"${w.house?.[hkey(x)]?' class="diff"':''}>${num((x.h===''?'•':x.h)+(c>1?' ×'+c:''))}</a>`; }).join('')}</div>`).join('')}</section>`:'');
 }
@@ -316,6 +344,45 @@ function matList(P){
   const gs=[...new Set(P.list.map(x=>x.g))], title=g=>g==='extra'?L('collectManual'):g==='nl'?L('collectNl'):V(g);
   return gs.map(g=>`<section class="card"><h2>${esc(title(g))}</h2>${P.list.filter(x=>x.g===g).map(x=>`<div class="li"><span>${esc(x.n[lang])}${x.code?` <span class="sub">${num(x.code)}</span>`:''}${x.scope?`<br><span class="sub">${esc(x.scope)}</span>`:''}</span><span>${num(qty(x.q,x.u))} ${esc(unit(x.u))}${x.packs!=null?`<br><span class="sub">= ${num(x.packs)} ${esc(pack(x.pu))}</span>`:''}</span></div>`).join('')}</section>`).join('');
 }
+// ---------- stickers: merk names + letters, on Avery 3653 (A4, 2 x 7, 105 x 42.3 mm) ----------
+const LB={copy:'one',lets:true,start:1};
+try{ const o=JSON.parse(localStorage.getItem('wlw-lbl')||'null'); if(o) Object.assign(LB,o); }catch(e){}
+function lblData(P){
+  const inBlock=new Map(); if(F.block) for(const h of P.houses) if(String(h.b)===F.block) for(const [w] of h.items) inBlock.set(w,(inBlock.get(w)||0)+1);
+  const names=[], lets=[];
+  P.wins.forEach((w,n)=>{ if(F.block&&!inBlock.has(n)) return; const q=LB.copy==='qty'?(F.block?inBlock.get(n):w.q):1;
+    for(let i=1;i<=q;i++) names.push(`<div class="avl"><b class="av-big">${esc(w.code)}</b><div><div class="av-proj">${esc(P.name)}</div>${w.w&&w.h?`<div class="av-num">${esc(w.w+' × '+w.h+' mm')}</div>`:''}<div class="av-sub">${esc(V(w.type))}${q>1?' · '+i+'/'+q:''}</div></div></div>`);
+    if(LB.lets) for(const p of w.parts) for(let j=0,m=LB.copy==='qty'?Math.ceil(p.n||1)*q:1;j<m;j++)
+      lets.push(`<div class="avl av-let"><b class="av-big">${esc(p.l)}</b><div><div class="av-num">${p.len!=null?esc(p.len+' mm'):'—'}</div><div><bdi>${esc(p.p)}</bdi></div><div class="av-sub"><b>${esc(w.code)}</b> · ${esc(P.name)}</div></div></div>`); });
+  return [...names,...lets];
+}
+function avPages(items,test){
+  const skip=test?0:Math.min(13,Math.max(0,(+LB.start||1)-1)), all=[...Array(skip).fill('<div class="avl"></div>'),...items], out=[];
+  for(let i=0;i<all.length;i+=14) out.push(`<div class="avp${test?' avtest':''}">${all.slice(i,i+14).join('')}</div>`);
+  return out;
+}
+function labels(P){
+  const items=lblData(P), pages=avPages(items);
+  return `<div class="card"><p class="sub" style="margin-top:0">${esc(t('lblHelp'))}</p><div class="lbl-ctl">
+    ${blocks(P).length>1?`<div class="wide">${sel('block',t('allBlocks'),blocks(P))}</div>`:''}
+    <select data-lb="copy"><option value="one"${LB.copy==='one'?' selected':''}>${esc(t('lblOne'))}</option><option value="qty"${LB.copy==='qty'?' selected':''}>${esc(t('lblQty'))}</option></select>
+    <label>${esc(t('lblStart'))} <input type="number" data-lb="start" min="1" max="14" value="${+LB.start||1}" style="width:70px"></label>
+    <label class="wide"><input type="checkbox" data-lb="lets"${LB.lets?' checked':''}> 🔤 ${esc(t('lblLets'))}</label></div>
+    <p class="sub">${num(items.length)} · ${num(pages.length)} ${esc(t('lblSheets'))}</p>
+    <button class="main" data-print="1">🖨 ${esc(t('lblPrint'))}</button><button class="main" data-print="test" style="background:var(--card);color:var(--ink);border:1px solid var(--line)">📄 ${esc(t('lblTest'))}</button></div>
+    <div class="avwrap" dir="${lang==='ar'?'rtl':'ltr'}">${pages.slice(0,2).join('')}</div>`;
+}
+function avPrint(P,test){
+  const items=test?Array.from({length:14},(_,i)=>`<div class="avl"><b class="av-big">${i+1}</b><div><div class="av-proj">${esc(t('lblTestW'))}</div><div class="av-num">105 × 42.3 mm</div></div></div>`):lblData(P);
+  if(!items.length) return;
+  let box=$('avPrint'); if(!box){ box=document.createElement('div'); box.id='avPrint'; document.body.appendChild(box); }
+  box.innerHTML=avPages(items,test).join(''); box.dir=lang==='ar'?'rtl':'ltr';
+  let st=$('avPageStyle'); if(!st){ st=document.createElement('style'); st.id='avPageStyle'; document.head.appendChild(st); }
+  st.textContent='@page{size:210mm 297mm;margin:0}'; document.body.classList.add('printing-av');
+  setTimeout(()=>window.print(),300);
+}
+addEventListener('afterprint',()=>{ document.body.classList.remove('printing-av'); $('avPageStyle')?.remove(); const b=$('avPrint'); if(b) b.innerHTML=''; });
+const openP=()=>{ const r=route(); return PRJ.get(IX?.projects.find(p=>p.id===r[1])?.f); };
 // link to the drawings page (one level up) when this project has drawings online
 const pslug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const DRW=new Map();
@@ -330,10 +397,13 @@ document.addEventListener('submit',e=>{ if(e.target.id==='login') login(e); });
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-l]'); if(b){ lang=b.dataset.l; try{ localStorage.setItem('wlw-lang',lang); }catch(x){} render(); return; }
   if(e.target.closest('#lock')){ lock(); return; }
+  const pb=e.target.closest('[data-print]'); if(pb){ const P=openP(); if(P) avPrint(P,pb.dataset.print==='test'); return; }
   const tab=e.target.closest('[data-tab]'); if(tab){ e.preventDefault(); history.replaceState(null,'',tab.getAttribute('href')); here=location.hash; render(); } // tabs do not pile up behind the back button
 });
-const onFilter=e=>{ const k=e.target.dataset?.f; if(!k||!IX) return; F[k]=e.target.value; const r=route(), P=PRJ.get(IX.projects.find(p=>p.id===r[1])?.f); if(P&&$('list')) fillList(P,r[1],r[2]==='h'?'h':'m'); };
-document.addEventListener('input',onFilter);
+document.addEventListener('change',e=>{ const k=e.target.dataset?.lb; if(!k) return; LB[k]=k==='lets'?e.target.checked:k==='start'?Math.min(14,Math.max(1,+e.target.value||1)):e.target.value;
+  try{ localStorage.setItem('wlw-lbl',JSON.stringify(LB)); }catch(x){} render(); });
+const onFilter=e=>{ if(e.target.dataset?.f&&route()[2]==='k'){ if(e.type==='input') return; F[e.target.dataset.f]=e.target.value; render(); return; } const k=e.target.dataset?.f; if(!k||!IX) return; F[k]=e.target.value; const r=route(), P=PRJ.get(IX.projects.find(p=>p.id===r[1])?.f); if(P&&$('list')) fillList(P,r[1],r[2]==='h'?'h':'m'); };
+document.addEventListener('input',onFilter); document.addEventListener('change',onFilter);
 const scrolls=new Map(); let here=location.hash;
 addEventListener('scroll',()=>{ scrolls.set(here,scrollY); },{passive:true});
 addEventListener('hashchange',async()=>{ const y=scrolls.get(location.hash)||0, h=location.hash; here=null; await render(); if(location.hash===h){ here=h; scrollTo(0,h.split('/').length<5?y:0); } });
