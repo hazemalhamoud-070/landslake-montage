@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://staging.landslake.link; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#eef1f2" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#141a1c" media="(prefers-color-scheme:dark)">
@@ -175,7 +175,7 @@ body.paging .bar{margin-bottom:8px}
 .prow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:64px;padding:8px 12px;margin-bottom:8px}
 .prow .th svg{width:48px;height:48px}
 .prow .t{font-size:1.15rem;font-weight:800;overflow-wrap:anywhere}
-.prow .end{font-size:.85rem}
+.prow .end{font-size:.85rem;max-width:11em}
 .st-ok{color:var(--ok);font-weight:700}
 .st-no{color:var(--warn);font-weight:700}
 .prow.no{background:transparent}
@@ -228,7 +228,10 @@ Object.assign(T.nl,{spLbl:'Specials (H)',spAll:'Alle elementen',spNo:'Zonder spe
 Object.assign(T.ar,{spLbl:'السبيشل (H)',spAll:'كل العناصر',spNo:'بدون السبيشل',spOnly:'السبيشل بس'});
 Object.assign(T.tr,{spLbl:'Özel (H)',spAll:'Tüm elemanlar',spNo:'Özel olmadan',spOnly:'Sadece özel (H)'});
 Object.assign(T.tr,{updT:'Yeni güncelleme',updData:'Yeni veriler yayınlandı.',updCode:'Uygulamanın yeni bir sürümü var.',updNow:'Şimdi güncelle',updLater:'Sonra'});
-const APPV='wl-shell-5'; // must equal SHELL in sw.js: a different SHELL online = new app version → ask to update
+Object.assign(T.nl,{mgrT:'Beheerdersmodus',mgrPw:'Beheerderswachtwoord',mgrOnce:'Eén keer op deze telefoon. Daarmee zie je de concepten en kun je ze goedkeuren. Niet het wachtwoord van de monteurs.',mgrGo:'Openen',mgrWrong:'Het beheerderswachtwoord klopt niet.',mgrOn:'Beheerdersmodus staat aan',mgrOffAsk:'Beheerdersmodus op deze telefoon uitzetten?',mgrNone:'Deze publicatie heeft geen beheerdersbestand. Stel in het programma een beheerderswachtwoord in en publiceer opnieuw.',dDraft:'Concept',dApprove:'Goedkeuren',dAsk:'Dit voorbereidingsblad goedkeuren?',dTap:'Tik om goed te keuren',dIncomplete:'Nog niet compleet',dNotReady:'Niet compleet: elk onderdeel heeft een materiaal, een maat en een lengte nodig. Vul het aan in het programma.',dChangedHint:'gewijzigd na een eerdere goedkeuring',qWait:'Wacht op internet',qSent:'Op de server, wacht op de pc',qOk:'Verwerkt op de pc',qChanged:'Gewijzigd sinds je het zag: niet goedgekeurd',qBad:'Niet verwerkt',qErr:'Server: ',qE401:'de server kent dit beheerderswachtwoord niet (vingerafdruk in hPanel?)',qE503:'de server is nog niet ingesteld',qNext:'Wordt bij de volgende publicatie zichtbaar voor de monteurs.'});
+Object.assign(T.ar,{mgrT:'وضع المدير',mgrPw:'كلمة سر المدير',mgrOnce:'مرة وحدة على هالموبايل. فيها بتشوف المسودّات وبتعتمدها. مو كلمة سر العمّال.',mgrGo:'افتح',mgrWrong:'كلمة سر المدير غلط.',mgrOn:'وضع المدير شغّال',mgrOffAsk:'بدك تطفّي وضع المدير على هالموبايل؟',mgrNone:'هالنشرة ما فيها ملف المدير. حط كلمة سر المدير بالبرنامج وانشر من جديد.',dDraft:'مسودة',dApprove:'اعتماد',dAsk:'بدك تعتمد ورقة التحضير هي؟',dTap:'اكبس لتعتمدها',dIncomplete:'لسا ناقصة',dNotReady:'ناقصة: كل قطعة لازم يكون إلها مادة ومقاس وطول. كمّلها بالبرنامج.',dChangedHint:'تغيّرت بعد اعتماد قديم',qWait:'ناطر نت',qSent:'وصل عالسيرفر، ناطر اللابتوب',qOk:'انطبّق عاللابتوب',qChanged:'تغيّر بعد ما شفتو: ما انعتمد',qBad:'ما انطبّق',qErr:'السيرفر: ',qE401:'السيرفر ما بيعرف كلمة سر المدير هي (البصمة بـ hPanel؟)',qE503:'السيرفر لسا ما انضبط',qNext:'بيبين للعمّال بالنشرة الجاية.'});
+Object.assign(T.tr,{mgrT:'Yönetici modu',mgrPw:'Yönetici şifresi',mgrOnce:'Bu telefonda bir kez. Taslakları görür ve onaylarsınız. İşçilerin şifresi değildir.',mgrGo:'Aç',mgrWrong:'Yönetici şifresi yanlış.',mgrOn:'Yönetici modu açık',mgrOffAsk:'Bu telefonda yönetici modu kapatılsın mı?',mgrNone:'Bu yayında yönetici dosyası yok. Programda yönetici şifresi belirleyip yeniden yayınlayın.',dDraft:'Taslak',dApprove:'Onayla',dAsk:'Bu hazırlık sayfası onaylansın mı?',dTap:'Onay için dokunun',dIncomplete:'Henüz eksik',dNotReady:'Eksik: her parçanın malzemesi, ölçüsü ve boyu olmalı. Programda tamamlayın.',dChangedHint:'önceki onaydan sonra değişti',qWait:'İnternet bekleniyor',qSent:'Sunucuda, bilgisayar bekleniyor',qOk:'Bilgisayarda uygulandı',qChanged:'Siz gördükten sonra değişti: onaylanmadı',qBad:'Uygulanmadı',qErr:'Sunucu: ',qE401:'sunucu bu yönetici şifresini tanımıyor (hPanel’deki parmak izi?)',qE503:'sunucu henüz ayarlanmadı',qNext:'Bir sonraki yayında işçilere görünür.'});
+const APPV='wl-shell-6'; // must equal SHELL in sw.js: a different SHELL online = new app version → ask to update
 const t=k=>T[lang][k]??T.nl[k]??'';
 const tf=(k,o)=>esc(t(k)).replace(/\{(\w+)\}/g,(_,a)=>num(o[a]));   // words with numbers: "{x} van {y}"
 let META=null, KEY=null, IX=null, offline=false, saved=0, loginMsg='';   // IX = decrypted index
@@ -297,14 +300,15 @@ async function saveAll(){ // keep every project on the phone, then drop the file
   const ix=IX, c=await store(); if(!c) return;
   try{
     saved=0; for(const p of ix.projects){ await loadBin(p.f); if(IX!==ix) return; saved++; }
-    const keep=new Set(['meta.json',...ix.projects.map(p=>p.f)]);
+    if(META?.mgr) await loadBin(META.mgr.f).catch(()=>{});
+    const keep=new Set(['meta.json',...ix.projects.map(p=>p.f),...(META?.mgr?[META.mgr.f]:[])]);
     for(const r of await c.keys()) if(!keep.has(r.url.split('/').pop())) await c.delete(r);
   }catch(e){}
   if(IX===ix) foot();
 }
 
 // ---------- start, refresh, lock ----------
-async function openIndex(key){ IX=await unseal(key,bytes(META.index),'index'); KEY=key; loginMsg=''; saveAll(); }
+async function openIndex(key){ IX=await unseal(key,bytes(META.index),'index'); KEY=key; loginMsg=''; await mgrStart(); saveAll(); }
 async function start(){
   META=await loadMeta();
   if(META){ try{ const k=await idb('readonly',s=>s.get('key')); if(k&&k.salt===META.salt) await openIndex(k.key); }catch(e){} }
@@ -347,10 +351,94 @@ async function login(ev){
 async function lock(){
   if(!confirm(t('lockAsk'))) return;
   KEY=IX=null; PRJ.clear(); loginMsg='';
-  try{ await idb('readwrite',s=>s.delete('key')); }catch(e){}
+  try{ await idb('readwrite',s=>s.delete('key')); await idb('readwrite',s=>s.delete('mgr')); }catch(e){} MGR=MGRD=null;
   try{ await caches.delete('wl-data'); }catch(e){}
   history.replaceState(null,'',location.pathname); render();
 }
+
+// ---------- manager mode: drafts + approve from the phone (2026-12-03) ----------
+// The manager password (not the workers' one) gives mk (AES-GCM: opens the manager file, seals approvals) and tok (bearer
+// token for the inbox on the server). Both stay on this phone, mk non-exportable. An approval is sealed with mk, waits in
+// an IndexedDB queue and is sent when online; the Window Library program applies it only when the sheet is unchanged.
+let MGR=null, MGRD=null, QERR='', QUEUE=[], QBUSY=false;   // MGR = {salt, mk, tok}; MGRD = the opened manager file
+const b64u=u8=>{ let x=''; for(const b of u8) x+=String.fromCharCode(b); return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const msrv=()=>String(META?.mgr?.srv||'https://staging.landslake.link').replace(/\/+$/,'');
+async function mgrDerive(pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes(META.mgr.salt),iterations:META.mgr.iter||600000},base,512));
+  return {salt:META.mgr.salt,mk:await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']),tok:b64u(bits.slice(32))};
+}
+async function mgrStart(){ // the manager key of this phone, when it fits this publish
+  MGR=MGRD=null;
+  try{ const m=await idb('readonly',s=>s.get('mgr')); if(m&&META?.mgr&&m.salt===META.mgr.salt){ MGR=m; MGRD=await unseal(m.mk,await loadBin(META.mgr.f),META.mgr.f); } }catch(e){ MGRD=null; }
+  QUEUE=await qGet(); if(MGR) qFlush();
+}
+const mDraft=(P,wid)=>MGRD?.projects?.[P.id]?.drafts?.find(d=>d.id===wid)||null;
+const qGet=async()=>{ try{ return (await idb('readonly',s=>s.get('q')))||[]; }catch(e){ return []; } };
+const qOf=wid=>[...QUEUE].reverse().find(x=>x.wid===wid)||null;
+const QI={wait:['⏳','st-no','qWait'],sent:['☁','st-no','qSent'],ok:['✔','st-ok','qOk'],changed:['⚠','st-no','qChanged'],bad:['⚠','st-no','qBad']};
+const qBadge=x=>x&&QI[x.st]?`<span class="${QI[x.st][1]}">${QI[x.st][0]} ${esc(t(QI[x.st][2]))}</span>`:'';
+async function approve(P,d){
+  if(!MGR||!d?.ready||!confirm(`${t('dAsk')}\n${d.code}`)) return;
+  const id=b64u(crypto.getRandomValues(new Uint8Array(16))), iv=crypto.getRandomValues(new Uint8Array(12)), at=new Date().toISOString();
+  const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(id)},MGR.mk,
+    new TextEncoder().encode(JSON.stringify({v:1,pid:P.id,wid:d.id,sh:d.sh,at,code:d.code}))));
+  const all=new Uint8Array(12+c.length); all.set(iv); all.set(c,12);
+  const x={id,ct:b64u(all),pid:P.id,wid:d.id,code:d.code,at,st:'wait'};
+  const q=await qGet(); q.push(x); await idb('readwrite',s=>s.put(q.slice(-300),'q'));
+  QUEUE=q.slice(-300); render(); qFlush();
+}
+async function qFlush(){ // send what waits, then ask what the PC did; states are written onto a fresh copy of the queue
+  if(QBUSY||!MGR) return; QBUSY=true;
+  const H={authorization:'Bearer '+MGR.tok,'content-type':'application/json'}, upd=new Map();
+  const call=async(path,body)=>{ const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),10000);
+    try{ return await fetch(msrv()+path,{method:'POST',headers:H,body:JSON.stringify(body),signal:ctl.signal,cache:'no-store'}); } finally{ clearTimeout(tm); } };
+  try{
+    const q=await qGet(); let err=QERR;
+    for(const x of q.filter(x=>x.st==='wait')){
+      let r; try{ r=await call('/api/wl/inbox',{id:x.id,ct:x.ct}); }catch(e){ err=''; break; }   // offline: try again later
+      if(r.ok){ upd.set(x.id,'sent'); err=''; } else { err=r.status===401?t('qE401'):r.status===503?t('qE503'):'HTTP '+r.status; break; }
+    }
+    const sent=q.filter(x=>x.st==='sent'||upd.get(x.id)==='sent');
+    if(sent.length){ try{ const r=await call('/api/wl/inbox/status',{ids:sent.map(x=>x.id).slice(-500)});
+      if(r.ok) for(const y of (await r.json()).items||[]){ const s={ok:'ok',dup:'ok',changed:'changed',missing:'bad',bad:'bad'}[y.state]; if(s) upd.set(y.id,s); } }catch(e){} }
+    QERR=err;
+    const old=Date.now()-14*864e5, fresh=(await qGet()).map(x=>upd.has(x.id)?{...x,st:upd.get(x.id)}:x).filter(x=>x.st==='wait'||x.st==='sent'||Date.parse(x.at)>old);
+    if(upd.size||fresh.length!==q.length) await idb('readwrite',s=>s.put(fresh,'q'));
+    const was=JSON.stringify(QUEUE.map(x=>x.id+x.st)); QUEUE=fresh;
+    if(was!==JSON.stringify(QUEUE.map(x=>x.id+x.st))&&IX&&!PG&&!$('mpw')) render();
+  }finally{ QBUSY=false; }
+}
+async function mgrLogin(ev){
+  ev.preventDefault(); const pw=$('mpw').value; if(!pw||!META?.mgr) return;
+  $('mgo').disabled=true; $('mgo').textContent=t('busy'); $('merr').textContent='';
+  try{
+    const k=await mgrDerive(pw), d=await unseal(k.mk,await loadBin(META.mgr.f),META.mgr.f);
+    MGR=k; MGRD=d; try{ await idb('readwrite',s=>s.put(k,'mgr')); }catch(e){}
+    QUEUE=await qGet(); location.hash='#/'; qFlush();
+  }catch(e){ $('mgo').disabled=false; $('mgo').textContent=t('mgrGo'); $('merr').textContent=t('mgrWrong'); $('mpw').select(); }
+}
+async function mgrBtn(){
+  if(!MGR){ location.hash='#/mgr'; return; }
+  if(!confirm(t('mgrOffAsk'))) return;
+  try{ await idb('readwrite',s=>s.delete('mgr')); }catch(e){} MGR=MGRD=null; render();
+}
+const mgrPage=()=>header(`🔑 ${esc(t('mgrT'))}`,'','#/')+(META?.mgr?`<form class="card login" id="mlogin"><label for="mpw">${esc(t('mgrPw'))}</label><input id="mpw" type="password" autocomplete="current-password" dir="ltr" required><div class="sub">${esc(t('mgrOnce'))}</div><div class="err" id="merr" role="alert"></div><button class="main" id="mgo">${esc(t('mgrGo'))}</button></form>`:`<div class="card empty">${esc(t('mgrNone'))}</div>`);
+function mgrCard(){
+  if(!MGR) return '';
+  const n=k=>QUEUE.filter(x=>x.st===k).length, c=['wait','sent','changed','bad'].filter(k=>n(k)).map(k=>`${qBadge({st:k})} ${num(n(k))}`).join(' · ');
+  return `<section class="card"><b>🔑 ${esc(t('mgrOn'))}</b>${c?`<p class="sub" style="margin:6px 0 0">${c}</p>`:''}${!MGRD?`<p class="warn" style="margin:8px 0 0">${esc(t('mgrNone'))}</p>`:''}${QERR?`<p class="warn" style="margin:8px 0 0">${esc(t('qErr')+QERR)}</p>`:''}</section>`;
+}
+function draftPage(P,i,n,d){
+  const w=P.wins[n], x=qOf(w.id), busy=x&&['wait','sent','ok'].includes(x.st);
+  return header(`🧱 ${esc(t('tPrep'))}`,esc(P.name),link('p',i,'v'))
+    +headCard(w,num('× '+w.q))+`<div class="meta">${esc(V(w.type))}${w.hinge?' · '+esc(V(w.hinge)):''}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}</div></section>`
+    +`<section class="card"><h2>🧱 ${esc(t('prep'))}</h2><p class="warn" style="margin:0 0 10px">📝 ${esc(t('dDraft'))}${d.st==='changed'?' · '+esc(t('dChangedHint')):''}</p>${tx(d.fit)?`<div class="view prepfit">${tx(d.fit)}</div>`:''}${prepPartsHTML(d.parts||[])}</section>`
+    +`<section class="card" id="dAct">${x?`<p style="margin:0 0 8px">${qBadge(x)}</p>`:''}${x?.st==='ok'?`<p class="sub" style="margin:0">${esc(t('qNext'))}</p>`:''}${QERR?`<p class="warn">${esc(t('qErr')+QERR)}</p>`:''}`
+    +(!d.ready?`<p class="warn" style="margin:0">${esc(t('dNotReady'))}</p>`:busy?'':`<button type="button" class="main" data-approve="${esc(w.id)}">✔ ${esc(t('dApprove'))}</button>`)+`</section>`
+    +`<a class="card" style="text-align:center;font-weight:800;color:var(--glass)" href="${link('p',i,'e',w.id)}">🪟 ${esc(t('openEl'))}</a>`;
+}
+setInterval(()=>{ if(MGR&&QUEUE.some(x=>x.st==='wait'||x.st==='sent')&&document.visibilityState==='visible') qFlush(); },60*1000);
 
 // ---------- screens ----------
 const route=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(x=>{ try{ return decodeURIComponent(x); }catch(e){ return x; } });
@@ -364,7 +452,7 @@ function foot(){
 }
 function shellTop(){
   document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  $('top').innerHTML=`<div class="brand"><span><b>LANDSLAKE</b> <span class="wl">Window Library</span></span><div class="tools">${LANGS.map(l=>`<button data-l="${l}" lang="${l}" aria-pressed="${l===lang}">${LNAME[l]}</button>`).join('')}${IX?`<button id="lock" aria-label="${esc(t('lock'))}" title="${esc(t('lock'))}">🔒</button>`:''}</div></div>`;
+  $('top').innerHTML=`<div class="brand"><span><b>LANDSLAKE</b> <span class="wl">Window Library</span></span><div class="tools">${LANGS.map(l=>`<button data-l="${l}" lang="${l}" aria-pressed="${l===lang}">${LNAME[l]}</button>`).join('')}${IX&&META?.mgr?`<button id="mgr" aria-pressed="${!!MGR}" aria-label="${esc(t('mgrT'))}" title="${esc(t('mgrT'))}">🔑</button>`:''}${IX?`<button id="lock" aria-label="${esc(t('lock'))}" title="${esc(t('lock'))}">🔒</button>`:''}</div></div>`;
 }
 let turn=0;
 const prepOn=P=>!(P.prepOn===false||P.prepOn===0);   // per project; absent (older publish) = on
@@ -390,6 +478,7 @@ async function render(){
     return;
   }
   const r=route();
+  if(r[0]==='mgr'){ app.innerHTML=MGR?home():mgrPage(); return; }
   const ent=r[0]==='p'?IX.projects.find(p=>p.id===r[1]):null;
   if(!ent){ app.innerHTML=home(); return; }
   const i=ent.id; let P;
@@ -401,6 +490,7 @@ async function render(){
   const hs=tab==='e'?r[4]:tab==='h'?r[3]:null, hh=hs!=null?P.houses.find(h=>hkey(h)===hs):null;
   if(tab==='e'){ const n=P.wins.findIndex(w=>w.id===r[3]); if(n>=0&&(hs==null||hh?.items.some(x=>x[0]===n))){ pager(P,i,hh?'h':'m',n,hh); return; } }
   if(tab==='v'&&r[3]&&on){ const n=P.wins.findIndex(w=>w.id===r[3]); if(n>=0&&prepOk(P.wins[n])){ pager(P,i,'v',n,null); return; } }
+  if(tab==='d'&&r[3]&&on&&MGRD){ const n=P.wins.findIndex(w=>w.id===r[3]), d=mDraft(P,r[3]); if(n>=0&&d&&!prepOk(P.wins[n])){ app.innerHTML=draftPage(P,i,n,d); return; } }
   if(tab==='h'&&hh){ app.innerHTML=house(P,i,hh); return; }
   const tabs=[['m','🪟',t('merks')],...(P.houses.length?[['h','🏠',t('houses')]]:[]),...(on?[['v','🧱',t('tPrep')]]:[]),['c','✂',t('tCut')],['l','📦',t('mats')],['k','🏷',t('lbl')]];
   const cur=tabs.some(x=>x[0]===tab)?tab:'m';
@@ -493,10 +583,10 @@ const prepShown=P=>{ const {all,ok}=prepRows(P); return F.pv==='ok'?ok:F.pv==='n
 function prepTab(P,i){
   const {all,ok,free}=prepRows(P), X=ok.length, Y=all.length, list=prepShown(P);
   const seg=[['all','fAll',Y],['ok','fOk',X],['not','fNot',Y-X]].map(([k,w,c])=>`<button type="button" data-pv="${k}" aria-pressed="${F.pv===k}">${esc(t(w))}<br>${num(c)}</button>`).join('');
-  const row=([w])=>{ const okw=prepOk(w), inner=`<div class="th">${thumbSVG(w)}</div><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)}</div></div>`
-      +`<div class="end">${okw?`<span class="st-ok">✔ ${esc(t('prepOk'))}</span><br><span class="sub">${num(fdate(w.prep.at))}</span>`:`<span class="st-no">⏳ ${esc(t('prepNot'))}</span>`}</div>`;
-    return okw?`<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'v',w.id)}">${inner}</a>`:`<div class="card prow no">${inner}</div>`; };
-  return `<section class="card"><h2>🧱 ${esc(t('prep'))}</h2>`+(Y?`<div class="pcount">${tf('prepCount',{x:X,y:Y})}</div>`
+  const row=([w])=>{ const okw=prepOk(w), dq=!okw&&MGRD?mDraft(P,w.id):null, qx=dq&&qOf(w.id), inner=`<div class="th">${thumbSVG(w)}</div><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)}</div></div>`
+      +`<div class="end">${okw?`<span class="st-ok">✔ ${esc(t('prepOk'))}</span><br><span class="sub">${num(fdate(w.prep.at))}</span>`:dq?(qx?qBadge(qx):`<span class="st-no">📝 ${esc(t('dDraft'))}</span><br><span class="sub">${esc(t(dq.ready?'dTap':'dIncomplete'))}</span>`):`<span class="st-no">⏳ ${esc(t('prepNot'))}</span>`}</div>`;
+    return okw?`<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'v',w.id)}">${inner}</a>`:dq?`<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'d',w.id)}">${inner}</a>`:`<div class="card prow no">${inner}</div>`; };
+  return mgrCard()+`<section class="card"><h2>🧱 ${esc(t('prep'))}</h2>`+(Y?`<div class="pcount">${tf('prepCount',{x:X,y:Y})}</div>`
     +`<div class="prog big" role="meter" aria-valuemin="0" aria-valuemax="${Y}" aria-valuenow="${X}" aria-label="${esc(t('prep'))}"><i style="width:${(X/Y*100).toFixed(1)}%"></i></div>`:'')
     +(free?`<p class="sub" style="margin:8px 0 0">${esc(t('prepFree'))}: ${cnt('merk',free)}</p>`:'')
     +(X?'':`<p class="warn" style="margin:12px 0 0">${esc(t('prepZero'))}</p>`)+`</section>`
@@ -518,7 +608,8 @@ function viewSVG(w,parts,out){ // same drawing as the program: frame to scale wi
 }
 const pcol=c=>/^#[0-9a-f]{3,8}$/i.test(String(c||''))?c:'';
 const prepBody=w=>`<p class="sub"><span class="st-ok">✔ ${esc(t('prepOk'))}</span> · ${num(fdate(w.prep.at))}</p>${tx(w.prep.fit)?`<div class="view prepfit">${tx(w.prep.fit)}</div>`:''}`
-  +(w.prep.parts||[]).map(p=>`<div class="part"><div class="let prep">${esc(p.l)}</div><div><div class="pn"><bdi>${esc(p.p)}</bdi></div><span class="chip">${pcol(p.c)?`<i class="sw" style="background:${pcol(p.c)}"></i>`:''}${esc(tx(p.m))}${p.z?' · ':''}<bdi>${esc(p.z)}</bdi></span>${side(p.s)?` <span class="chip">${esc(side(p.s))}</span>`:''}${tx(p.note)?`<div class="sub">${esc(tx(p.note))}</div>`:''}</div>
+  +prepPartsHTML(w.prep.parts||[]);
+const prepPartsHTML=parts=>parts.map(p=>`<div class="part"><div class="let prep">${esc(p.l)}</div><div><div class="pn"><bdi>${esc(p.p)}</bdi></div><span class="chip">${pcol(p.c)?`<i class="sw" style="background:${pcol(p.c)}"></i>`:''}${esc(tx(p.m))}${p.z?' · ':''}<bdi>${esc(p.z)}</bdi></span>${side(p.s)?` <span class="chip">${esc(side(p.s))}</span>`:''}${tx(p.note)?`<div class="sub">${esc(tx(p.note))}</div>`:''}</div>
     <div class="end"><div class="len">${p.len!=null?num(p.len+' mm'):'—'}</div><b>${num('× '+half(p.n))}</b></div></div>`).join('');
 // element page: approved sheet, or one line "not approved yet" (drafts are never shown to the workers)
 function prepSec(P,w){
@@ -685,12 +776,14 @@ async function drawings(name){
 }
 
 // ---------- events ----------
-document.addEventListener('submit',e=>{ if(e.target.id==='login') login(e); });
+document.addEventListener('submit',e=>{ if(e.target.id==='login') login(e); if(e.target.id==='mlogin') mgrLogin(e); });
 document.addEventListener('click',e=>{
   if(e.target.closest('#updGo')){ doUpd(); return; }
   if(e.target.closest('#updNo')){ $('upd')?.remove(); return; }
   const b=e.target.closest('[data-l]'); if(b){ lang=b.dataset.l; try{ localStorage.setItem('wlw-lang',lang); }catch(x){} render(); return; }
   if(e.target.closest('#lock')){ lock(); return; }
+  if(e.target.closest('#mgr')){ mgrBtn(); return; }
+  const ab=e.target.closest('[data-approve]'); if(ab){ const P=openP(), d=P&&mDraft(P,ab.dataset.approve); if(d){ ab.disabled=true; approve(P,d).finally(()=>{ if(ab.isConnected) ab.disabled=false; }); } return; }
   const pb=e.target.closest('[data-print]'); if(pb){ const P=openP(); if(P) avPrint(P,pb.dataset.print==='test'); return; }
   if(e.target.classList?.contains('tabw')){ const tb=e.target.firstElementChild, r=e.target.getBoundingClientRect(); tb.scrollBy({left:(e.clientX>r.left+r.width/2?1:-1)*tb.clientWidth*.6,behavior:'smooth'}); return; }
   const tab=e.target.closest('[data-tab]'); if(tab){ e.preventDefault(); history.replaceState(null,'',tab.getAttribute('href')); here=location.hash; render(); return; } // tabs do not pile up behind the back button
@@ -722,8 +815,9 @@ addEventListener('hashchange',async()=>{ const y=scrolls.get(location.hash)||0, 
     if(c){ c.scrollIntoView({block:'center'}); c.focus({preventScroll:true}); if(!reduced()){ c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),1500); } } }
   if(!PG) RET=null; });
 addEventListener('online',refresh);
+addEventListener('online',()=>qFlush());
 addEventListener('offline',()=>{ offline=true; foot(); });
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') refresh(); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ refresh(); qFlush(); } });
 setInterval(()=>{ if(document.visibilityState==='visible'&&!$('upd')) refresh(); },5*60*1000);
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
