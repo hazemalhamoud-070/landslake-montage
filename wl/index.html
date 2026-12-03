@@ -180,6 +180,40 @@ body.paging .bar{margin-bottom:8px}
 .st-no{color:var(--warn);font-weight:700}
 .prow.no{background:transparent}
 @media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+.fe-top{display:flex;align-items:center;gap:10px}.fe-top .sp{flex:1}
+.fe-let{min-width:46px;height:46px;border-radius:12px;background:var(--prep);color:var(--onacc);font-weight:900;font-size:1.2rem;display:grid;place-items:center;padding:0 6px}
+.fe-on{width:44px;height:44px;border-radius:10px;border:2px solid var(--glass);background:var(--glass);color:var(--onacc);font-weight:900;font-size:1.1rem}
+.fe-on[aria-pressed=false]{background:var(--card)}
+.fe-off{opacity:.7}.fe-off .fe-let{opacity:.45}
+.fe-x{width:48px;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--in);font-size:1.1rem}
+.fe-l,.fe-2 label,.fe-1{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+.fe-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fe-2>*{min-width:0}
+.fe-2 input,.fe-1 input{margin-top:4px;color:var(--ink)}
+.fe-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fe-chips button{min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);display:flex;align-items:center;gap:8px;font-weight:700}
+.fe-chips button[aria-pressed=true],.fe-sides button[aria-pressed=true]{border-color:var(--glass);background:var(--glass-soft)}
+.fe-sw{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);display:inline-block}
+.fe-sides{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fe-sides button{min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:700}
+.fe-step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fe-step button{width:56px;min-height:48px;border:0;background:var(--glass-soft);font-size:1.4rem;font-weight:900}
+.fe-step span{flex:1;text-align:center;font-weight:800;font-size:1.1rem}
+.fe-len{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:12px}
+.fe-len b{font-size:1.15rem}
+.fe-more{min-height:44px;border:0;background:none;color:var(--glass);font-weight:700;padding:0;margin-top:6px}
+.fe-add{width:100%;min-height:52px;border:2px dashed var(--glass);border-radius:14px;background:transparent;color:var(--glass);font-weight:800;margin-bottom:12px}
+input.fe-miss{border-color:var(--warn);border-width:2px}
+.fe-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.fe-copy button{min-height:46px;padding:0 16px;border:2px solid var(--glass);border-radius:12px;background:var(--card);color:var(--glass);font-weight:800}
+.fe-chk{display:flex;gap:10px;align-items:center;min-height:48px;width:100%;border:0;background:none;text-align:start;padding:0}
+.fe-chk i{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;font-style:normal;font-weight:900}
+.fe-chk[aria-pressed=true] i{background:var(--glass);border-color:var(--glass);color:var(--onacc)}
+.fe-bar{position:fixed;inset-inline:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-shadow:0 -4px 14px rgba(0,0,0,.15)}
+.fe-bar>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;margin:0 auto}
+.fe-bar button{min-height:52px;border-radius:12px;font-weight:800}
+.fe-bar p{margin:6px auto 0;max-width:560px;text-align:center}
+.fe-b1{border:2px solid var(--glass);background:var(--card);color:var(--glass)}.fe-b2{border:0;background:var(--ok);color:var(--onacc)}
+.fe-pad{height:150px}
 </style>
 </head>
 <body>
@@ -230,8 +264,11 @@ Object.assign(T.tr,{spLbl:'Özel (H)',spAll:'Tüm elemanlar',spNo:'Özel olmadan
 Object.assign(T.tr,{updT:'Yeni güncelleme',updData:'Yeni veriler yayınlandı.',updCode:'Uygulamanın yeni bir sürümü var.',updNow:'Şimdi güncelle',updLater:'Sonra'});
 Object.assign(T.nl,{mgrT:'Beheerdersmodus',mgrPw:'Beheerderswachtwoord',mgrOnce:'Eén keer op deze telefoon. Daarmee zie je de concepten en kun je ze goedkeuren. Niet het wachtwoord van de monteurs.',mgrGo:'Openen',mgrWrong:'Het beheerderswachtwoord klopt niet.',mgrOn:'Beheerdersmodus staat aan',mgrOffAsk:'Beheerdersmodus op deze telefoon uitzetten?',mgrNone:'Deze publicatie heeft geen beheerdersbestand. Stel in het programma een beheerderswachtwoord in en publiceer opnieuw.',dDraft:'Concept',dApprove:'Goedkeuren',dAsk:'Dit voorbereidingsblad goedkeuren?',dTap:'Tik om goed te keuren',dIncomplete:'Nog niet compleet',dNotReady:'Niet compleet: elk onderdeel heeft een materiaal, een maat en een lengte nodig. Vul het aan in het programma.',dChangedHint:'gewijzigd na een eerdere goedkeuring',qWait:'Wacht op internet',qSent:'Op de server, wacht op de pc',qOk:'Verwerkt op de pc',qChanged:'Gewijzigd sinds je het zag: niet goedgekeurd',qBad:'Niet verwerkt',qErr:'Server: ',qE401:'de server kent dit beheerderswachtwoord niet (vingerafdruk in hPanel?)',qE503:'de server is nog niet ingesteld',qNext:'Wordt bij de volgende publicatie zichtbaar voor de monteurs.'});
 Object.assign(T.ar,{mgrT:'وضع المدير',mgrPw:'كلمة سر المدير',mgrOnce:'مرة وحدة على هالموبايل. فيها بتشوف المسودّات وبتعتمدها. مو كلمة سر العمّال.',mgrGo:'افتح',mgrWrong:'كلمة سر المدير غلط.',mgrOn:'وضع المدير شغّال',mgrOffAsk:'بدك تطفّي وضع المدير على هالموبايل؟',mgrNone:'هالنشرة ما فيها ملف المدير. حط كلمة سر المدير بالبرنامج وانشر من جديد.',dDraft:'مسودة',dApprove:'اعتماد',dAsk:'بدك تعتمد ورقة التحضير هي؟',dTap:'اكبس لتعتمدها',dIncomplete:'لسا ناقصة',dNotReady:'ناقصة: كل قطعة لازم يكون إلها مادة ومقاس وطول. كمّلها بالبرنامج.',dChangedHint:'تغيّرت بعد اعتماد قديم',qWait:'ناطر نت',qSent:'وصل عالسيرفر، ناطر اللابتوب',qOk:'انطبّق عاللابتوب',qChanged:'تغيّر بعد ما شفتو: ما انعتمد',qBad:'ما انطبّق',qErr:'السيرفر: ',qE401:'السيرفر ما بيعرف كلمة سر المدير هي (البصمة بـ hPanel؟)',qE503:'السيرفر لسا ما انضبط',qNext:'بيبين للعمّال بالنشرة الجاية.'});
+Object.assign(T.nl,{fT:'Voorbereiding invullen',fHelp:'Per stuk: kies het materiaal, vul de maat in en kies de zijden. Letter en lengte verschijnen vanzelf. Links en rechts: gezien van binnen.',fCopy:'Kopiëren van een ander merk',fCopyBtn:'Kopiëren',fPiece:'Stuk',fOn:'Stuk gebruiken',fDel:'Stuk verwijderen',fMat:'Materiaal',fSize:'Maat (mm)',fName:'Onderdeel',fSides:'Zijden (gezien van binnen)',fQty:'Aantal per zijde',fLen:'Lengte (automatisch)',fMore:'Toeslag · vaste lengte · opmerking',fAdd:'Toeslag (mm)',fFix:'Vaste lengte (mm)',fNote:'Opmerking',fNotePh:'bijv. onder de dorpel',fNew:'➕ Nieuw stuk',fLive:'👁 Het blad zoals het wordt afgedrukt',fWhere:'A boven · B links · C rechts · D onder — gezien van binnen',fAll:'Opslaan voor alle merken van hetzelfde type in dit project ({n})',fSave:'💾 Opslaan als concept',fOk:'✔ Opslaan en goedkeuren',fOff:'Geen internet? Het wordt op de telefoon bewaard en later vanzelf verstuurd.',fNeed:'Een stuk is niet compleet: vul de naam in en kies minstens één zijde of een vaste lengte.',fOkNeed:'Goedkeuren kan niet: elk stuk heeft een materiaal, een maat en een lengte nodig. Opslaan als concept kan wel.',fOkHint:'Nog niet compleet om goed te keuren: elk stuk heeft een materiaal, een maat en een lengte nodig.',fMany:'Te veel stukken in één keer (maximaal 30).',fAllAsk:'Wordt opgeslagen voor {n} merken. Bij {r} wordt een andere voorbereiding vervangen. Doorgaan?',fOkAsk:'Opslaan en goedkeuren?',fEmpty:'Leeg: invullen',fTap:'Tik om in te vullen',fNoneH:'Zonder voorbereiding',fHint:'Tik op een merk om de voorbereiding in te vullen of te wijzigen.',fNoMat:'Geen materiaal gekozen',fNoSizeW:'Dit merk heeft geen maat: de lengtes verschijnen zodra de maat in het programma staat.',fPend:'Je wijziging vanaf deze telefoon is nog niet in het programma verwerkt; je ziet je eigen versie.',fEmptyLive:'Nog geen stukken.'});
+Object.assign(T.ar,{fT:'تعبئة التحضير',fHelp:'لكل قطعة: اختار المادة، اكتب المقاس، وحدّد الجهة. الحرف والطول بيطلعو لحالن. يمين ويسار: منظور من جوّا.',fCopy:'انسخ من ميرك تاني',fCopyBtn:'انسخ',fPiece:'قطعة',fOn:'القطعة شغّالة',fDel:'احذف القطعة',fMat:'المادة',fSize:'المقاس (mm)',fName:'القطعة',fSides:'الجهات (منظور من جوّا)',fQty:'العدد لكل جهة',fLen:'الطول (بيطلع لحالو)',fMore:'زيادة · طول ثابت · ملاحظة',fAdd:'زيادة (mm)',fFix:'طول ثابت (mm)',fNote:'ملاحظة',fNotePh:'مثلاً: تحت العتبة',fNew:'➕ قطعة جديدة',fLive:'👁 الورقة متل ما رح تنطبع',fWhere:'A فوق · B يسار · C يمين · D تحت — منظور من جوّا',fAll:'احفظ لكل الميركات من نفس النوع بهالمشروع ({n})',fSave:'💾 احفظ مسودة',fOk:'✔ احفظ واعتمد',fOff:'بدون نت؟ بينحفظ عالجوال وبيتبعت لحالو بعدين.',fNeed:'في قطعة ناقصة: لازم اسم القطعة، وجهة وحدة عالأقل أو طول ثابت.',fOkNeed:'ما فينا نعتمد: كل قطعة لازم يكون إلها مادة ومقاس وطول. فيك تحفظ مسودة.',fOkHint:'لسا مو جاهز للاعتماد: كل قطعة بدها مادة ومقاس وطول.',fMany:'القطع كتير لمرة وحدة (أكتر شي 30).',fAllAsk:'رح ينحفظ لـ {n} ميرك. منهن {r} عندن تحضير تاني رح يتبدّل. بتكمّل؟',fOkAsk:'تحفظ وتعتمد؟',fEmpty:'فاضي: عبّي',fTap:'اضغط لتعبّي',fNoneH:'بلا تحضير',fHint:'اضغط على أي ميرك لتعبّي التحضير أو تعدّلو.',fNoMat:'المادة مو محدّدة',fNoSizeW:'هالميرك ما إلو مقاس: الأطوال بتطلع لما ينحط المقاس بالبرنامج.',fPend:'تعديلك من هالموبايل لسا ما وصل للبرنامج، عم تشوف نسختك.',fEmptyLive:'لسا ما في قطع.'});
+Object.assign(T.tr,{fT:'Hazırlığı doldur',fHelp:'Her parça için malzemeyi seçin, ölçüyü yazın ve kenarları seçin. Harf ve boy kendiliğinden çıkar. Sol ve sağ: içeriden bakış.',fCopy:'Başka bir merkten kopyala',fCopyBtn:'Kopyala',fPiece:'Parça',fOn:'Parça kullanılıyor',fDel:'Parçayı sil',fMat:'Malzeme',fSize:'Ölçü (mm)',fName:'Parça adı',fSides:'Kenarlar (içeriden bakış)',fQty:'Kenar başına adet',fLen:'Boy (otomatik)',fMore:'Ek pay · sabit boy · not',fAdd:'Ek pay (mm)',fFix:'Sabit boy (mm)',fNote:'Not',fNotePh:'ör. denizliğin altında',fNew:'➕ Yeni parça',fLive:'👁 Yazdırılacak sayfa',fWhere:'A üst · B sol · C sağ · D alt — içeriden bakış',fAll:'Bu projede aynı tipteki tüm merklere kaydet ({n})',fSave:'💾 Taslak kaydet',fOk:'✔ Kaydet ve onayla',fOff:'İnternet yok mu? Telefonda saklanır ve sonra kendiliğinden gönderilir.',fNeed:'Bir parça eksik: parça adı ve en az bir kenar veya sabit boy gerekli.',fOkNeed:'Onaylanamaz: her parçanın malzemesi, ölçüsü ve boyu olmalı. Taslak olarak kaydedebilirsiniz.',fOkHint:'Onay için henüz tam değil: her parçanın malzemesi, ölçüsü ve boyu olmalı.',fMany:'Bir seferde çok fazla parça (en fazla 30).',fAllAsk:'{n} merke kaydedilecek. {r} tanesinin farklı hazırlığı değişecek. Devam edilsin mi?',fOkAsk:'Kaydedip onaylansın mı?',fEmpty:'Boş: doldur',fTap:'Doldurmak için dokunun',fNoneH:'Hazırlıksız',fHint:'Hazırlığı doldurmak veya değiştirmek için bir merke dokunun.',fNoMat:'Malzeme seçilmedi',fNoSizeW:'Bu merkin ölçüsü yok: boylar, ölçü programa girilince çıkar.',fPend:'Bu telefondaki değişikliğiniz henüz programa işlenmedi; kendi sürümünüzü görüyorsunuz.',fEmptyLive:'Henüz parça yok.'});
 Object.assign(T.tr,{mgrT:'Yönetici modu',mgrPw:'Yönetici şifresi',mgrOnce:'Bu telefonda bir kez. Taslakları görür ve onaylarsınız. İşçilerin şifresi değildir.',mgrGo:'Aç',mgrWrong:'Yönetici şifresi yanlış.',mgrOn:'Yönetici modu açık',mgrOffAsk:'Bu telefonda yönetici modu kapatılsın mı?',mgrNone:'Bu yayında yönetici dosyası yok. Programda yönetici şifresi belirleyip yeniden yayınlayın.',dDraft:'Taslak',dApprove:'Onayla',dAsk:'Bu hazırlık sayfası onaylansın mı?',dTap:'Onay için dokunun',dIncomplete:'Henüz eksik',dNotReady:'Eksik: her parçanın malzemesi, ölçüsü ve boyu olmalı. Programda tamamlayın.',dChangedHint:'önceki onaydan sonra değişti',qWait:'İnternet bekleniyor',qSent:'Sunucuda, bilgisayar bekleniyor',qOk:'Bilgisayarda uygulandı',qChanged:'Siz gördükten sonra değişti: onaylanmadı',qBad:'Uygulanmadı',qErr:'Sunucu: ',qE401:'sunucu bu yönetici şifresini tanımıyor (hPanel’deki parmak izi?)',qE503:'sunucu henüz ayarlanmadı',qNext:'Bir sonraki yayında işçilere görünür.'});
-const APPV='wl-shell-6'; // must equal SHELL in sw.js: a different SHELL online = new app version → ask to update
+const APPV='wl-shell-7'; // must equal SHELL in sw.js: a different SHELL online = new app version → ask to update
 const t=k=>T[lang][k]??T.nl[k]??'';
 const tf=(k,o)=>esc(t(k)).replace(/\{(\w+)\}/g,(_,a)=>num(o[a]));   // words with numbers: "{x} van {y}"
 let META=null, KEY=null, IX=null, offline=false, saved=0, loginMsg='';   // IX = decrypted index
@@ -351,7 +388,7 @@ async function login(ev){
 async function lock(){
   if(!confirm(t('lockAsk'))) return;
   KEY=IX=null; PRJ.clear(); loginMsg='';
-  try{ await idb('readwrite',s=>s.delete('key')); await idb('readwrite',s=>s.delete('mgr')); }catch(e){} MGR=MGRD=null;
+  try{ await idb('readwrite',s=>s.delete('key')); await idb('readwrite',s=>s.delete('mgr')); await idb('readwrite',s=>s.delete('fe')); }catch(e){} MGR=MGRD=null; FE=null;
   try{ await caches.delete('wl-data'); }catch(e){}
   history.replaceState(null,'',location.pathname); render();
 }
@@ -406,7 +443,7 @@ async function qFlush(){ // send what waits, then ask what the PC did; states ar
     const old=Date.now()-14*864e5, fresh=(await qGet()).map(x=>upd.has(x.id)?{...x,st:upd.get(x.id)}:x).filter(x=>x.st==='wait'||x.st==='sent'||Date.parse(x.at)>old);
     if(upd.size||fresh.length!==q.length) await idb('readwrite',s=>s.put(fresh,'q'));
     const was=JSON.stringify(QUEUE.map(x=>x.id+x.st)); QUEUE=fresh;
-    if(was!==JSON.stringify(QUEUE.map(x=>x.id+x.st))&&IX&&!PG&&!$('mpw')) render();
+    if(was!==JSON.stringify(QUEUE.map(x=>x.id+x.st))&&IX&&!PG&&!$('mpw')&&route()[2]!=='f') render();
   }finally{ QBUSY=false; }
 }
 async function mgrLogin(ev){
@@ -421,13 +458,13 @@ async function mgrLogin(ev){
 async function mgrBtn(){
   if(!MGR){ location.hash='#/mgr'; return; }
   if(!confirm(t('mgrOffAsk'))) return;
-  try{ await idb('readwrite',s=>s.delete('mgr')); }catch(e){} MGR=MGRD=null; render();
+  try{ await idb('readwrite',s=>s.delete('mgr')); await idb('readwrite',s=>s.delete('fe')); }catch(e){} MGR=MGRD=null; FE=null; render();
 }
 const mgrPage=()=>header(`🔑 ${esc(t('mgrT'))}`,'','#/')+(META?.mgr?`<form class="card login" id="mlogin"><label for="mpw">${esc(t('mgrPw'))}</label><input id="mpw" type="password" autocomplete="current-password" dir="ltr" required><div class="sub">${esc(t('mgrOnce'))}</div><div class="err" id="merr" role="alert"></div><button class="main" id="mgo">${esc(t('mgrGo'))}</button></form>`:`<div class="card empty">${esc(t('mgrNone'))}</div>`);
 function mgrCard(){
   if(!MGR) return '';
   const n=k=>QUEUE.filter(x=>x.st===k).length, c=['wait','sent','changed','bad'].filter(k=>n(k)).map(k=>`${qBadge({st:k})} ${num(n(k))}`).join(' · ');
-  return `<section class="card"><b>🔑 ${esc(t('mgrOn'))}</b>${c?`<p class="sub" style="margin:6px 0 0">${c}</p>`:''}${!MGRD?`<p class="warn" style="margin:8px 0 0">${esc(t('mgrNone'))}</p>`:''}${QERR?`<p class="warn" style="margin:8px 0 0">${esc(t('qErr')+QERR)}</p>`:''}</section>`;
+  return `<section class="card"><b>🔑 ${esc(t('mgrOn'))}</b>${MGRD?.projects?`<p class="sub" style="margin:6px 0 0">✏ ${esc(t('fHint'))}</p>`:''}${c?`<p class="sub" style="margin:6px 0 0">${c}</p>`:''}${!MGRD?`<p class="warn" style="margin:8px 0 0">${esc(t('mgrNone'))}</p>`:''}${QERR?`<p class="warn" style="margin:8px 0 0">${esc(t('qErr')+QERR)}</p>`:''}</section>`;
 }
 function draftPage(P,i,n,d){
   const w=P.wins[n], x=qOf(w.id), busy=x&&['wait','sent','ok'].includes(x.st);
@@ -437,6 +474,141 @@ function draftPage(P,i,n,d){
     +`<section class="card" id="dAct">${x?`<p style="margin:0 0 8px">${qBadge(x)}</p>`:''}${x?.st==='ok'?`<p class="sub" style="margin:0">${esc(t('qNext'))}</p>`:''}${QERR?`<p class="warn">${esc(t('qErr')+QERR)}</p>`:''}`
     +(!d.ready?`<p class="warn" style="margin:0">${esc(t('dNotReady'))}</p>`:busy?'':`<button type="button" class="main" data-approve="${esc(w.id)}">✔ ${esc(t('dApprove'))}</button>`)+`</section>`
     +`<a class="card" style="text-align:center;font-weight:800;color:var(--glass)" href="${link('p',i,'e',w.id)}">🪟 ${esc(t('openEl'))}</a>`;
+}
+// ---------- manager: fill the preparation on the phone (2026-12-03) ----------
+// Same fields and rules as the program's editor (prepParts + letterParts with plain letters A top · B left · C right · D bottom).
+// A save is a box {v:2,kind:'prep',pid,wid,bh,rows,ok} sealed with mk; the program writes it only when its rows are still the
+// ones this phone started from (bh = sha256 of [width,height,rows]). Window sizes are never changed here. Until the program
+// has it, this phone shows its own rows (the queue entry keeps them and nh = the hash they will have there).
+let FE=null, FEK=0;                                        // FE = the open editor {pid,wid,base,rows,open,all,msg}
+const PS=['L','R','T','B'], pNew=()=>({p:'Blok',m:'wood',z:'',s:'',a:0,q:1});
+const pmP=P=>MGRD?.projects?.[P.id]||null;
+const pmAll=(P,wid)=>pmP(P)?.all?.find(x=>x.id===wid)||null;
+const pmMats=()=>MGRD?.mats||[];
+const pmMat=id=>pmMats().find(x=>x.id===id)||null;
+const pmOver=wid=>{ const x=[...QUEUE].reverse().find(y=>y.kind==='prep'&&y.wid===wid); if(!x) return null;
+  return x.st==='wait'||x.st==='sent'||(x.st==='ok'&&Date.parse(x.at)>Date.parse(MGRD?.updated||0))?x:null; };
+const pmRows=a=>pmOver(a.id)?.rows||a.rows||[];
+const pmBase=a=>pmOver(a.id)?.nh||a.bh;
+const sha=async x=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const tp=(k,o)=>t(k).replace(/\{(\w+)\}/g,(_,a)=>o[a]);
+const pSides=c=>[...String(c.s||'')].filter(x=>'LRTB'.includes(x));
+const pLen=(c,sd,w)=>{ if(+c.fix>0) return +c.fix+(+c.a||0); const d=sd==='L'||sd==='R'?+w.h:sd==='T'||sd==='B'?+w.w:0; return d>0?d+(+c.a||0):null; };
+function pParts(w,rows){ const m=new Map(), POS='TLRBEX';
+  for(const c of rows){ if(c.off||!c.p) continue; const sd=pSides(c); if(!sd.length&&!(+c.fix>0)) continue;
+    for(const x of sd.length?sd:['X']){ const len=pLen(c,x,w), k=JSON.stringify([x,c.p,c.m||'',c.z||'',len,c.n||'']);
+      const g=m.get(k)||{p:c.p,m:c.m||'',z:c.z||'',len,n:0,s:x,note:c.n||''}; g.n+=+c.q||1; m.set(k,g); } }
+  return [...m.values()].map(g=>{ const pos=Math.max(0,POS.indexOf(g.s)); return {...g,pos,l:String.fromCharCode(65+pos)}; })
+    .sort((a,b)=>a.pos-b.pos||(a.len==null)-(b.len==null)||a.p.localeCompare(b.p)||b.len-a.len); }
+const pReady=(w,rows)=>{ const ps=pParts(w,rows); return ps.length>0&&ps.every(p=>!!pmMat(p.m)&&p.z&&p.len>0); };
+// exactly the form the program's editor saves (the program refuses anything else)
+const pCanon=rows=>rows.map(c=>({p:String(c.p||'').trim(),m:c.m||'',z:String(c.z||'').trim(),s:PS.filter(x=>String(c.s||'').includes(x)).join(''),a:+c.a||0,q:Math.max(0.5,Math.round((+c.q||1)*2)/2),
+  ...(+c.fix>0?{fix:+c.fix}:{}),...(String(c.n||'').trim()?{n:String(c.n).trim()}:{}),...(c.off?{off:true}:{})}));
+const feUsed=()=>{ const b=JSON.stringify(pNew()); return pCanon(FE.rows).filter(c=>JSON.stringify(c)!==b); };
+async function feInit(P,a){
+  const base=pmBase(a); let rows=null;
+  try{ const k=await idb('readonly',x=>x.get('fe')); if(k&&k.wid===a.id&&k.base===base) rows=k.rows; }catch(e){}
+  rows=rows||structuredClone(pmRows(a)); if(!rows.length) rows=[pNew()];
+  FE={pid:P.id,wid:a.id,base,rows,open:new Set(),all:false,msg:''};
+}
+function feKeep(){ clearTimeout(FEK); FEK=setTimeout(()=>{ if(FE) idb('readwrite',x=>x.put({wid:FE.wid,base:FE.base,rows:FE.rows},'fe')).catch(()=>{}); },400); }
+const feW=a=>({w:a.w,h:a.h});
+function feSVG(a,ps){ // the frame to scale with the letters on their side, seen from inside
+  const W=a.w||1000,H=a.h||1000,k=120/Math.max(W,H),rw=W*k,rh=H*k,x=(230-rw)/2,y=(210-rh)/2,C='var(--prep)';
+  const lets=sd=>esc([...new Set(ps.filter(p=>p.s===sd).map(p=>p.l))].join(' '));
+  const ln=(a1,b1,c1,d1)=>`<line x1="${a1}" y1="${b1}" x2="${c1}" y2="${d1}" stroke="${C}" stroke-width="5" stroke-linecap="round"/>`;
+  const tt=(a1,b1,an,v)=>`<text x="${a1}" y="${b1}" text-anchor="${an}" font-size="14" font-weight="800" fill="${C}">${v}</text>`;
+  const A=lets('T'),B=lets('L'),Cc=lets('R'),D=lets('B');
+  return `<svg viewBox="0 0 230 210" role="img" aria-label="${esc(t('fWhere'))}"><rect x="${x}" y="${y}" width="${rw}" height="${rh}" fill="var(--glass-soft)" stroke="var(--frame)" stroke-width="4"/>`
+    +(A?ln(x,y-8,x+rw,y-8)+tt(x+rw/2,y-16,'middle',A):'')+(D?ln(x,y+rh+8,x+rw,y+rh+8)+tt(x+rw/2,y+rh+27,'middle',D):'')
+    +(B?ln(x-8,y,x-8,y+rh)+tt(x-15,y+rh/2+5,'end',B):'')+(Cc?ln(x+rw+8,y,x+rw+8,y+rh)+tt(x+rw+15,y+rh/2+5,'start',Cc):'')+`</svg>`;
+}
+function feLive(){
+  const el=$('feLive'); if(!el||!FE) return; const P=openP(), a=P&&pmAll(P,FE.wid); if(!a) return;
+  const ps=pParts(feW(a),pCanon(FE.rows));
+  el.innerHTML=ps.length?`<div class="view prepfit">${feSVG(a,ps)}</div><p class="sub" style="text-align:center">${esc(t('fWhere'))}</p>`
+    +prepPartsHTML(ps.map(p=>({l:p.l,p:p.p,m:pmMat(p.m)?.n||t('fNoMat'),c:pmMat(p.m)?.c,z:p.z,s:p.s,len:p.len,n:p.n,note:p.note}))):`<p class="sub">${esc(t('fEmptyLive'))}</p>`;
+  const h=$('feHint'), used=feUsed(); if(h) h.hidden=!used.length||pReady(feW(a),used);
+}
+function feCard(c,k,a){
+  const ps=pParts(feW(a),[{...c,off:false,p:c.p||'?'}]), lt=ps.map(p=>p.l).join(' ')||'—', len=[...new Set(ps.map(p=>p.len??'?'))].join(' / ');
+  const more=FE.open.has(k)||!!(+c.a||+c.fix||c.n), sd=pSides(c), order=lang==='ar'?['T','B','R','L']:['T','B','L','R'];
+  return `<section class="card${c.off?' fe-off':''}" data-fk="${k}">
+  <div class="fe-top"><button type="button" class="fe-on" data-fe="on" aria-pressed="${!c.off}" aria-label="${esc(t('fOn'))}">${c.off?'':'✓'}</button><span class="fe-let" data-out="let">${esc(lt)}</span><span class="sub">${esc(t('fPiece'))} ${num(k+1)}</span><span class="sp"></span><button type="button" class="fe-x" data-fe="del" aria-label="${esc(t('fDel'))}">✕</button></div>
+  <div class="fe-l">${esc(t('fMat'))}</div><div class="fe-chips" role="group" aria-label="${esc(t('fMat'))}">${pmMats().map(m=>`<button type="button" data-fe="mat" data-v="${esc(m.id)}" aria-pressed="${c.m===m.id}"><i class="fe-sw" style="background:${pcol(m.c)||'#fff'}"></i>${esc(tx(m.n))}${c.m===m.id?' ✓':''}</button>`).join('')}</div>
+  <div class="fe-2"><label>${esc(t('fSize'))}<input data-fe="z" value="${esc(c.z||'')}" placeholder="18x90" dir="ltr" list="feSizes" autocomplete="off"${!c.z&&!c.off?' class="fe-miss"':''}></label><label>${esc(t('fName'))}<input data-fe="p" value="${esc(c.p||'')}" list="feNames" autocomplete="off"${!c.p?' class="fe-miss"':''}></label></div>
+  <div class="fe-l">${esc(t('fSides'))}</div><div class="fe-sides" role="group" aria-label="${esc(t('fSides'))}">${order.map(x=>`<button type="button" data-fe="side" data-v="${x}" aria-pressed="${sd.includes(x)}">${sd.includes(x)?'✓ ':''}${esc(side(x))}</button>`).join('')}</div>
+  <div class="fe-l">${esc(t('fQty'))}</div><div class="fe-step"><button type="button" data-fe="q" data-v="-1" aria-label="−">−</button><span>${num(half(+c.q||1))}</span><button type="button" data-fe="q" data-v="1" aria-label="+">+</button></div>
+  <div class="fe-len"><span class="sub">${esc(t('fLen'))}</span><b dir="ltr" data-out="len">${esc(len)}</b></div>
+  <button type="button" class="fe-more" data-fe="more" aria-expanded="${more}">${esc(t('fMore'))} ${more?'▴':'▾'}</button>
+  ${more?`<div class="fe-2"><label>${esc(t('fAdd'))}<input data-fe="a" value="${+c.a||''}" placeholder="0" dir="ltr" inputmode="decimal" autocomplete="off"></label><label>${esc(t('fFix'))}<input data-fe="fix" value="${+c.fix||''}" placeholder="—" dir="ltr" inputmode="numeric" autocomplete="off"></label></div><label class="fe-1">${esc(t('fNote'))}<input data-fe="n" value="${esc(c.n||'')}" placeholder="${esc(t('fNotePh'))}" autocomplete="off"></label>`:''}
+  </section>`;
+}
+function fillPage(P,i,n,a){
+  const w=P.wins[n], ov=pmOver(a.id), lists=MGRD.lists||{}, same=pmP(P).all.filter(o=>o.door===a.door);
+  const others=pmP(P).all.filter(o=>o.id!==a.id&&pmRows(o).length);
+  const st=ov?qBadge(ov):a.st==='ok'?`<span class="st-ok">✔ ${esc(L('prepOk'))}</span>`:a.st?`<span class="st-no">✎ ${esc(L(a.st==='changed'?'prepChanged':'prepDraft'))}</span>`:`<span class="st-no">${esc(t('fEmpty'))}</span>`;
+  return header(`🧱 ${esc(t('fT'))} — ${esc(a.code||'—')}`,`${esc(P.name)} · ${size(w)} · ${num('× '+a.q)}`,link('p',i,'v'))
+    +`<datalist id="feNames">${(lists.names||[]).map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="feSizes">${(lists.sizes||[]).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`
+    +`<section class="card" id="fill"><p style="margin:0 0 8px">${st}</p>${ov?`<p class="warn">${esc(t('fPend'))}</p>`:''}${!a.w||!a.h?`<p class="warn">${esc(t('fNoSizeW'))}</p>`:''}<p class="sub" style="margin:0">${esc(t('fHelp'))}</p>`
+    +(others.length?`<label class="fe-l" for="feFrom">${esc(t('fCopy'))}</label><div class="fe-copy"><select id="feFrom">${others.map(o=>`<option value="${esc(o.id)}">${esc(o.code||'—')}${o.w&&o.h?` · ${o.w} × ${o.h}`:''}</option>`).join('')}</select><button type="button" data-fe="copy">${esc(t('fCopyBtn'))}</button></div>`:'')+`</section>`
+    +FE.rows.map((c,k)=>feCard(c,k,a)).join('')
+    +`<button type="button" class="fe-add" data-fe="add">${esc(t('fNew'))}</button>`
+    +`<section class="card"><b>${esc(t('fLive'))}</b><div id="feLive"></div></section>`
+    +`<section class="card">${same.length>1?`<button type="button" class="fe-chk" data-fe="all" aria-pressed="${FE.all}"><i>${FE.all?'✓':''}</i><span>${esc(tp('fAll',{n:same.length}))}</span></button>`:''}<p class="warn" id="feHint" style="margin:8px 0 0" hidden>⚠ ${esc(t('fOkHint'))}</p>${FE.msg?`<p class="warn" id="feMsg" role="alert" style="margin:8px 0 0">${esc(FE.msg)}</p>`:''}</section>`
+    +`<div class="fe-pad"></div><div class="fe-bar"><div><button type="button" class="fe-b1" data-fe="save">${esc(t('fSave'))}</button><button type="button" class="fe-b2" data-fe="ok">${esc(t('fOk'))}</button></div><p class="sub">⏳ ${esc(t('fOff'))}</p></div>`;
+}
+async function feDraw(){ const y=scrollY; await render(); scrollTo(0,y); }
+async function qSeal(payload){
+  const id=b64u(crypto.getRandomValues(new Uint8Array(16))), iv=crypto.getRandomValues(new Uint8Array(12));
+  const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(id)},MGR.mk,new TextEncoder().encode(JSON.stringify(payload))));
+  const all=new Uint8Array(12+c.length); all.set(iv); all.set(c,12); return {id,ct:b64u(all)};
+}
+async function feSave(ok){
+  const P=openP(), a=P&&FE&&pmAll(P,FE.wid); if(!a||!MGR) return;
+  const say=m=>{ FE.msg=m; feDraw().then(()=>$('feMsg')?.scrollIntoView({block:'center'})); };
+  const rows=feUsed();
+  if(rows.some(c=>!c.p||(!c.s&&!c.fix))) return say(t('fNeed'));
+  if(rows.length>30) return say(t('fMany'));
+  if(ok&&!pReady(feW(a),rows)) return say(t('fOkNeed'));
+  const set=FE.all?pmP(P).all.filter(o=>o.door===a.door):[a], J=JSON.stringify(rows);
+  const diff=set.filter(o=>o.id!==a.id&&pmRows(o).length&&JSON.stringify(pmRows(o))!==J).length;
+  if(set.length>1?!confirm(tp('fAllAsk',{n:set.length,r:diff})):ok&&!confirm(`${t('fOkAsk')}\n${a.code}`)) return;
+  const at=new Date().toISOString(), add=[];
+  for(const o of set){
+    const okx=ok&&pReady(feW(o),rows)?1:0;
+    if(JSON.stringify(pmRows(o))===J&&!okx) continue;   // nothing to send for this merk
+    const {id,ct}=await qSeal({v:2,kind:'prep',pid:P.id,wid:o.id,bh:pmBase(o),rows,ok:okx,at,code:o.code});
+    if(ct.length>12000) return say(t('fMany'));
+    add.push({id,ct,pid:P.id,wid:o.id,code:o.code,at,st:'wait',kind:'prep',rows,ok:okx,nh:await sha(JSON.stringify([+o.w||0,+o.h||0,rows]))});
+  }
+  const q=await qGet(); q.push(...add); await idb('readwrite',x=>x.put(q.slice(-300),'q'));
+  QUEUE=q.slice(-300); FE=null; try{ await idb('readwrite',x=>x.delete('fe')); }catch(e){}
+  location.hash=link('p',P.id,'v'); qFlush();
+}
+function feClick(b){
+  const P=openP(), a=P&&FE&&pmAll(P,FE.wid); if(!a) return; const k=b.dataset.fe, cd=b.closest('[data-fk]'), c=cd&&FE.rows[+cd.dataset.fk];
+  FE.msg='';
+  if(k==='save'||k==='ok'){ b.disabled=true; feSave(k==='ok').finally(()=>{ if(b.isConnected) b.disabled=false; }); return; }
+  if(k==='add'){ const l=FE.rows[FE.rows.length-1]; FE.rows.push(l?{...l,s:'',n:'',off:false}:pNew()); }
+  else if(k==='copy'){ const o=pmAll(P,$('feFrom')?.value); if(o) FE.rows=structuredClone(pmRows(o)); }
+  else if(k==='all') FE.all=!FE.all;
+  else if(!c) return;
+  else if(k==='on') c.off=!c.off||undefined;
+  else if(k==='del') FE.rows.splice(+cd.dataset.fk,1);
+  else if(k==='mat') c.m=c.m===b.dataset.v?'':b.dataset.v;
+  else if(k==='side'){ const x=new Set(pSides(c)); x.has(b.dataset.v)?x.delete(b.dataset.v):x.add(b.dataset.v); c.s=PS.filter(y=>x.has(y)).join(''); }
+  else if(k==='q'){ const q=+c.q||1; c.q=+b.dataset.v>0?(q<1?1:q+1):(q>1?q-1:0.5); }
+  else if(k==='more'){ const n=+cd.dataset.fk; FE.open.has(n)?FE.open.delete(n):FE.open.add(n); }
+  feKeep(); feDraw();
+}
+function feInput(e){
+  const el=e.target; if(!FE||el.tagName!=='INPUT'||!el.dataset.fe) return; const cd=el.closest('[data-fk]'), c=cd&&FE.rows[+cd.dataset.fk]; if(!c) return;
+  const k=el.dataset.fe; c[k]=k==='a'||k==='fix'?(+String(el.value).replace(',','.')||0):el.value;
+  if(k==='z'||k==='p') el.classList.toggle('fe-miss',!el.value.trim());
+  const P=openP(), a=P&&pmAll(P,FE.wid);
+  if(a){ const ps=pParts(feW(a),[{...c,off:false,p:c.p||'?'}]); cd.querySelector('[data-out="let"]').textContent=ps.map(p=>p.l).join(' ')||'—'; cd.querySelector('[data-out="len"]').textContent=[...new Set(ps.map(p=>p.len??'?'))].join(' / '); }
+  feLive(); feKeep();
 }
 setInterval(()=>{ if(MGR&&QUEUE.some(x=>x.st==='wait'||x.st==='sent')&&document.visibilityState==='visible') qFlush(); },60*1000);
 
@@ -490,6 +662,8 @@ async function render(){
   const hs=tab==='e'?r[4]:tab==='h'?r[3]:null, hh=hs!=null?P.houses.find(h=>hkey(h)===hs):null;
   if(tab==='e'){ const n=P.wins.findIndex(w=>w.id===r[3]); if(n>=0&&(hs==null||hh?.items.some(x=>x[0]===n))){ pager(P,i,hh?'h':'m',n,hh); return; } }
   if(tab==='v'&&r[3]&&on){ const n=P.wins.findIndex(w=>w.id===r[3]); if(n>=0&&prepOk(P.wins[n])){ pager(P,i,'v',n,null); return; } }
+  if(tab==='f'&&r[3]&&on&&MGRD&&MGR){ const n=P.wins.findIndex(w=>w.id===r[3]), a=pmAll(P,r[3]);
+    if(n>=0&&a){ if(FE?.wid!==a.id||FE.base!==pmBase(a)) await feInit(P,a); if(me!==turn) return; app.innerHTML=fillPage(P,i,n,a); feLive(); return; } }
   if(tab==='d'&&r[3]&&on&&MGRD){ const n=P.wins.findIndex(w=>w.id===r[3]), d=mDraft(P,r[3]); if(n>=0&&d&&!prepOk(P.wins[n])){ app.innerHTML=draftPage(P,i,n,d); return; } }
   if(tab==='h'&&hh){ app.innerHTML=house(P,i,hh); return; }
   const tabs=[['m','🪟',t('merks')],...(P.houses.length?[['h','🏠',t('houses')]]:[]),...(on?[['v','🧱',t('tPrep')]]:[]),['c','✂',t('tCut')],['l','📦',t('mats')],['k','🏷',t('lbl')]];
@@ -577,22 +751,24 @@ function house(P,i,h){
 function prepRows(P){ // [w,n] with preparation rows in the chosen block (same count as prepSum.total), which are approved, and how many have none
   const inB=F.block?new Set(P.houses.filter(h=>String(h.b)===F.block).flatMap(h=>h.items.map(x=>x[0]))):null;
   const blk=P.wins.map((w,n)=>[w,n]).filter(([w,n])=>spOk(P,w)&&(!inB||inB.has(n))), all=blk.filter(([w])=>w.prep);
-  return {all,ok:all.filter(([w])=>prepOk(w)),free:blk.length-all.length};
+  return {all,ok:all.filter(([w])=>prepOk(w)),free:blk.length-all.length,none:blk.filter(([w])=>!w.prep)};
 }
 const prepShown=P=>{ const {all,ok}=prepRows(P); return F.pv==='ok'?ok:F.pv==='not'?all.filter(([w])=>!prepOk(w)):all; };
 function prepTab(P,i){
-  const {all,ok,free}=prepRows(P), X=ok.length, Y=all.length, list=prepShown(P);
+  const {all,ok,free,none}=prepRows(P), X=ok.length, Y=all.length, list=prepShown(P);
   const seg=[['all','fAll',Y],['ok','fOk',X],['not','fNot',Y-X]].map(([k,w,c])=>`<button type="button" data-pv="${k}" aria-pressed="${F.pv===k}">${esc(t(w))}<br>${num(c)}</button>`).join('');
-  const row=([w])=>{ const okw=prepOk(w), dq=!okw&&MGRD?mDraft(P,w.id):null, qx=dq&&qOf(w.id), inner=`<div class="th">${thumbSVG(w)}</div><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)}</div></div>`
-      +`<div class="end">${okw?`<span class="st-ok">✔ ${esc(t('prepOk'))}</span><br><span class="sub">${num(fdate(w.prep.at))}</span>`:dq?(qx?qBadge(qx):`<span class="st-no">📝 ${esc(t('dDraft'))}</span><br><span class="sub">${esc(t(dq.ready?'dTap':'dIncomplete'))}</span>`):`<span class="st-no">⏳ ${esc(t('prepNot'))}</span>`}</div>`;
-    return okw?`<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'v',w.id)}">${inner}</a>`:dq?`<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'d',w.id)}">${inner}</a>`:`<div class="card prow no">${inner}</div>`; };
+  const row=([w])=>{ const okw=prepOk(w), mg=MGR&&MGRD&&pmAll(P,w.id), dq=!okw&&MGRD?mDraft(P,w.id):null, qx=(mg||dq)&&qOf(w.id), inner=`<div class="th">${thumbSVG(w)}</div><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)}</div></div>`
+      +`<div class="end">${mg&&pmOver(w.id)?qBadge(pmOver(w.id)):qx&&mg&&qx.st!=='ok'?qBadge(qx):okw?`<span class="st-ok">✔ ${esc(t('prepOk'))}</span><br><span class="sub">${num(fdate(w.prep.at))}</span>`:dq?(qx?qBadge(qx):`<span class="st-no">📝 ${esc(t('dDraft'))}</span><br><span class="sub">${esc(t(dq.ready?'dTap':'dIncomplete'))}</span>`):`<span class="st-no">⏳ ${esc(t('prepNot'))}</span>`}</div>`;
+    return mg?`<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'f',w.id)}">${inner}</a>`:okw?`<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'v',w.id)}">${inner}</a>`:dq?`<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'d',w.id)}">${inner}</a>`:`<div class="card prow no">${inner}</div>`; };
   return mgrCard()+`<section class="card"><h2>🧱 ${esc(t('prep'))}</h2>`+(Y?`<div class="pcount">${tf('prepCount',{x:X,y:Y})}</div>`
     +`<div class="prog big" role="meter" aria-valuemin="0" aria-valuemax="${Y}" aria-valuenow="${X}" aria-label="${esc(t('prep'))}"><i style="width:${(X/Y*100).toFixed(1)}%"></i></div>`:'')
     +(free?`<p class="sub" style="margin:8px 0 0">${esc(t('prepFree'))}: ${cnt('merk',free)}</p>`:'')
     +(X?'':`<p class="warn" style="margin:12px 0 0">${esc(t('prepZero'))}</p>`)+`</section>`
-    +(!Y&&!F.block?'':(blocks(P).length>1?`<div class="filters"><div style="grid-column:1/-1">${sel('block',t('allBlocks'),blocks(P))}</div></div>`:'')
+    +(!Y&&!F.block&&!(MGR&&MGRD)?'':(blocks(P).length>1?`<div class="filters"><div style="grid-column:1/-1">${sel('block',t('allBlocks'),blocks(P))}</div></div>`:'')
     +`<div class="seg" role="group" aria-label="${esc(t('filter'))}">${seg}</div>`
-    +(list.map(row).join('')||`<div class="card empty">${esc(F.pv==='ok'?t('prepZeroF'):t('none'))}</div>`))+prepSaw(P);
+    +(list.map(row).join('')||`<div class="card empty">${esc(F.pv==='ok'?t('prepZeroF'):t('none'))}</div>`))
+    +(MGR&&MGRD&&F.pv!=='ok'&&none.length?`<h2 style="margin:16px 0 8px">${esc(t('fNoneH'))} (${num(none.length)})</h2>`+none.filter(([w])=>pmAll(P,w.id)).map(([w])=>{ const qx=qOf(w.id);
+      return `<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'f',w.id)}"><div class="th">${thumbSVG(w)}</div><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)}</div></div><div class="end">${pmOver(w.id)?qBadge(pmOver(w.id)):qx&&qx.st!=='ok'?qBadge(qx):`<span class="st-no">➕ ${esc(t('fEmpty'))}</span>`}</div></a>`; }).join(''):'')+prepSaw(P);
 }
 function viewSVG(w,parts,out){ // same drawing as the program: frame to scale with the letters on their side
   const W=w.w||1000,H=w.h||1000,s=120/Math.max(W,H),rw=W*s,rh=H*s,x=(230-rw)/2,y=(230-rh)/2-(out?0:14),C=out?'var(--glass)':'var(--in)';
@@ -783,6 +959,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-l]'); if(b){ lang=b.dataset.l; try{ localStorage.setItem('wlw-lang',lang); }catch(x){} render(); return; }
   if(e.target.closest('#lock')){ lock(); return; }
   if(e.target.closest('#mgr')){ mgrBtn(); return; }
+  const fb=e.target.closest('button[data-fe]'); if(fb){ feClick(fb); return; }
   const ab=e.target.closest('[data-approve]'); if(ab){ const P=openP(), d=P&&mDraft(P,ab.dataset.approve); if(d){ ab.disabled=true; approve(P,d).finally(()=>{ if(ab.isConnected) ab.disabled=false; }); } return; }
   const pb=e.target.closest('[data-print]'); if(pb){ const P=openP(); if(P) avPrint(P,pb.dataset.print==='test'); return; }
   if(e.target.classList?.contains('tabw')){ const tb=e.target.firstElementChild, r=e.target.getBoundingClientRect(); tb.scrollBy({left:(e.clientX>r.left+r.width/2?1:-1)*tb.clientWidth*.6,behavior:'smooth'}); return; }
@@ -804,6 +981,7 @@ addEventListener('resize',()=>{ if(PG) pgSize(); tabMore(); });
 document.addEventListener('change',e=>{ const k=e.target.dataset?.lb; if(!k) return; LB[k]=k==='lets'?e.target.checked:k==='start'?Math.min(14,Math.max(1,+e.target.value||1)):e.target.value;
   try{ localStorage.setItem('wlw-lbl',JSON.stringify(LB)); }catch(x){} render(); });
 const onFilter=e=>{ if(e.target.dataset?.f&&(route()[2]==='k'||route()[2]==='v')){ if(e.type==='input') return; F[e.target.dataset.f]=e.target.value; render(); return; } const k=e.target.dataset?.f; if(!k||!IX) return; F[k]=e.target.value; const r=route(), P=PRJ.get(IX.projects.find(p=>p.id===r[1])?.f); if(P&&$('list')) fillList(P,r[1],r[2]==='h'?'h':'m'); };
+document.addEventListener('input',feInput);
 document.addEventListener('input',onFilter); document.addEventListener('change',onFilter);
 document.addEventListener('change',e=>{ if(!e.target.matches?.('[data-sp]')) return; SP=e.target.value; try{ localStorage.setItem('wlw-spec',SP); }catch(x){} render(); });
 const scrolls=new Map(); let here=location.hash;
