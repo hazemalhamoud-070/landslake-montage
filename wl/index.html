@@ -16,14 +16,15 @@
 <title>LANDSLAKE Window Library</title>
 <style>
 /* View-only phone copy of Window Library. All project data is encrypted; it opens only with the password. */
-:root{--bg:#eef1f2;--card:#fff;--ink:#1d2528;--muted:#5d6a6f;--line:#d3dadc;--glass:#1f6f86;--glass-soft:#d8ecf1;--frame:#2b3438;--in:#c00000;--in-soft:#fde8e8;--warn:#8f5407;--warn-bg:#fdf1dc;--onacc:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#141a1c;--card:#1c2427;--ink:#e4eaec;--muted:#97a5aa;--line:#2f3a3e;--glass:#5fb4cc;--glass-soft:#1d3a43;--frame:#c9d3d6;--in:#ff8b8b;--in-soft:#452222;--warn:#f0b357;--warn-bg:#3a2d16;--onacc:#10181a}}
+:root{color-scheme:light dark;--bg:#eef1f2;--card:#fff;--ink:#1d2528;--muted:#5d6a6f;--line:#d3dadc;--glass:#1f6f86;--glass-soft:#d8ecf1;--frame:#2b3438;--in:#c00000;--in-soft:#fde8e8;--warn:#8f5407;--warn-bg:#fdf1dc;--onacc:#fff;--prep:#8a5a1f;--ok:#1d6b3a;--ok-bg:#e3f3e8;--pgbar:68px}
+@media (prefers-color-scheme:dark){:root{--bg:#141a1c;--card:#1c2427;--ink:#e4eaec;--muted:#97a5aa;--line:#2f3a3e;--glass:#5fb4cc;--glass-soft:#1d3a43;--frame:#c9d3d6;--in:#ff8b8b;--in-soft:#452222;--warn:#f0b357;--warn-bg:#3a2d16;--onacc:#10181a;--prep:#e0a95c;--ok:#6fd39a;--ok-bg:#173a26}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Arabic",Tahoma,sans-serif}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation}
-a{color:inherit;text-decoration:none;touch-action:manipulation}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a.card:active,.tools button:active,.pgbtn:active,.seg button:active{background:var(--glass-soft)}
 :focus-visible{outline:3px solid var(--glass);outline-offset:2px}
 .wrap{max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:10px}
@@ -41,8 +42,15 @@ h2{font-size:1rem;margin:0 0 8px}
 .row .t{font-size:1.2rem;font-weight:800;overflow-wrap:anywhere}
 .row .q{font-size:1.15rem;font-weight:800;text-align:end;font-variant-numeric:tabular-nums}
 .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
-.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px;position:sticky;top:env(safe-area-inset-top);z-index:2}
-.tabs a{min-height:44px;display:grid;place-items:center;border-radius:10px;font-size:.85rem;font-weight:700;text-align:center}
+.tabw{position:sticky;top:env(safe-area-inset-top);z-index:2;margin-bottom:12px}
+.tabw::before,.tabw::after{position:absolute;top:1px;bottom:1px;width:40px;display:flex;align-items:center;font-size:1.5rem;font-weight:900;line-height:1;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s;z-index:1;direction:ltr;unicode-bidi:isolate}
+.tabw::after{content:'›';right:1px;justify-content:flex-end;padding-right:6px;border-radius:0 13px 13px 0;background:linear-gradient(to right,transparent,var(--card) 55%)}
+.tabw::before{content:'‹';left:1px;justify-content:flex-start;padding-left:6px;border-radius:13px 0 0 13px;background:linear-gradient(to left,transparent,var(--card) 55%)}
+.tabw.more-r::after,.tabw.more-l::before{opacity:1;pointer-events:auto;cursor:pointer}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{min-height:52px;min-width:58px;display:grid;place-items:center;align-content:center;gap:2px;border-radius:10px;font-size:.72rem;line-height:1.15;font-weight:700;text-align:center;padding:4px 7px;white-space:nowrap}
+.tabs a .ic{font-size:1.1rem;line-height:1}
 .tabs a[aria-current=page]{background:var(--ink);color:var(--card)}
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .filters input{grid-column:1/-1}
@@ -85,7 +93,7 @@ summary .sub{font-weight:400}
 .err{color:var(--in);font-weight:700;min-height:1.5em;margin-top:8px}
 .foot{text-align:center;font-size:.72rem;color:var(--muted);margin-top:16px}
 .prepfit svg{width:100%;max-width:360px;height:auto;direction:ltr;background:#fff;border-radius:8px}
-.let.prep{background:#8a5a1f}
+.let.prep{background:var(--prep)}
 .lbl-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .lbl-ctl label{display:flex;align-items:center;gap:8px;min-height:46px}
 .lbl-ctl input[type=checkbox]{width:22px;min-height:22px}
@@ -104,6 +112,65 @@ summary .sub{font-weight:400}
 .avtest .avl{outline:.2mm solid #000;outline-offset:-.1mm}
 #avPrint{display:none}
 @media print{ body.printing-av > *:not(#avPrint){display:none!important} body.printing-av #avPrint{display:block!important} body.printing-av{margin:0;background:#fff} }
+/* v2 (2026-12-03): library grid, swipe pager, preparation tab, Turkish */
+@media (max-width:399px){.brand .wl{display:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.lib>.empty{grid-column:1/-1}
+.wcard{margin:0;padding:10px 10px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.wcard .th{display:grid;place-items:center;height:112px;margin-bottom:4px}
+.wcard .th svg{height:100%;width:auto;max-width:100%}
+.wcard .ct{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.wcard .t{font-size:1.25rem;font-weight:800;line-height:1.15;overflow-wrap:anywhere;min-width:0}
+.wcard .q{flex:none;font-weight:800;font-variant-numeric:tabular-nums}
+.wcard .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.wn{background:var(--warn-bg);color:var(--warn)}
+.chip .sw{display:inline-block;width:.75em;height:.75em;border-radius:3px;margin-inline-end:5px;vertical-align:-1px;border:1px solid var(--line)}
+.warnc{color:var(--warn);font-weight:700}
+.shown{font-size:.85rem;color:var(--muted);margin:-2px 0 8px;min-height:1px}
+.flash{outline:2px solid var(--glass);outline-offset:2px}
+svg.elev{display:block;direction:ltr}
+.elev .fr{fill:none;stroke:var(--frame);stroke-width:2}
+.elev .gl{fill:var(--glass-soft);stroke:var(--frame);stroke-width:1}
+.elev .op{fill:none;stroke:var(--glass);stroke-width:1.2;stroke-dasharray:4 3}
+.elev .dl{stroke:var(--muted);stroke-width:.8}
+.elev text{fill:var(--muted);font-size:10px;font-family:"Segoe UI",system-ui,sans-serif}
+body.paging{overflow:hidden}
+body.paging .foot{display:none}
+body.paging .wrap{padding-bottom:0}
+body.paging .bar{margin-bottom:8px}
+.track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1*max(14px,env(safe-area-inset-left)))}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;height:var(--slh,70vh);overflow-y:auto;overscroll-behavior-y:contain;padding:0 max(14px,env(safe-area-inset-left)) 16px}
+.hint{margin:6px 0 0;text-align:center;font-size:.82rem;color:var(--muted)}
+.pgbar{position:fixed;inset-inline:0;bottom:0;z-index:3;display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;min-height:var(--pgbar);padding:6px max(10px,env(safe-area-inset-right),calc(50vw - 320px)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left),calc(50vw - 320px));background:var(--card);border-top:1px solid var(--line)}
+.pgbtn{width:56px;height:52px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:1.8rem;line-height:1;display:grid;place-items:center;padding:0}
+.pgbtn:disabled{opacity:.35;cursor:default}
+[dir=rtl] .pgbtn span{display:inline-block;transform:scaleX(-1)}
+.pgmid{display:grid;justify-items:center;gap:6px;min-width:0}
+.pgmid b{font-size:1.05rem}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.prog{width:100%;max-width:220px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--ink);width:0}
+.prog.big{max-width:none;height:10px;border-radius:5px;margin-top:8px}
+.prog.big>i{background:var(--ok)}
+.pcount{font-size:1.05rem;font-weight:700}
+.pcount .num{font-size:1.5rem;font-weight:800}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1 1 0;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:.82rem;padding:4px 6px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.prow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:64px;padding:8px 12px;margin-bottom:8px}
+.prow .th svg{width:48px;height:48px}
+.prow .t{font-size:1.15rem;font-weight:800;overflow-wrap:anywhere}
+.prow .end{font-size:.85rem}
+.st-ok{color:var(--ok);font-weight:700}
+.st-no{color:var(--warn);font-weight:700}
+.prow.no{background:transparent}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -112,37 +179,61 @@ summary .sub{font-weight:400}
 'use strict';
 // Words that are not in the program; everything else (labels, terms) comes from the program itself with the data.
 const T={
- nl:{pw:'Wachtwoord',open:'Openen',busy:'Bezig met openen…',wrong:'Het wachtwoord klopt niet.',first:'De eerste keer is internet nodig.',once:'Je vult het wachtwoord één keer in op deze telefoon.',nodata:'Er is nog niets gepubliceerd.',
+ nl:{pw:'Wachtwoord',open:'Openen',busy:'Bezig met openen…',wrong:'Het wachtwoord klopt niet.',first:'De eerste keer heb je internet nodig.',once:'Je vult het wachtwoord één keer in op deze telefoon.',nodata:'Er is nog niets gepubliceerd.',
   lock:'Vergrendelen',lockAsk:'De opgeslagen gegevens van deze telefoon verwijderen? Daarna heb je het wachtwoord weer nodig.',back:'Terug',projects:'Projecten',upd:'Bijgewerkt',offline:'Geen verbinding: je ziet de opgeslagen versie.',missing:'Dit project staat nog niet op deze telefoon. Maak verbinding met internet.',saving:'Opslaan voor offline gebruik…',saved:'Ook offline beschikbaar',
-  merks:'Merken',houses:'Woningen',cut:'Zaaglijst',mats:'Materiaal',search:'Zoek op merk, maat of woning',allTypes:'Alle types',allFacades:'Alle gevels',allFloors:'Alle verdiepingen',allBlocks:'Alle blokken',none:'Niets gevonden.',bar:'staaflengte',drawings:'Tekeningen van het project',loose:'Los',tooLong:'Let op: stukken die langer zijn dan de staaf:',where:'Waar',std:'Standaardpakket; deze woning is niet anders.',noList:'Nog geen gegevens.',vents:'Roosters',
+  merks:'Merken',houses:'Woningen',cut:'Zaaglijst',mats:'Materiaal',search:'Zoek op kozijnmerk, maat of woning…',allTypes:'Alle types',allFacades:'Alle gevels',allFloors:'Alle verdiepingen',allBlocks:'Alle blokken',none:'Niets gevonden.',bar:'staaflengte',drawings:'Projecttekeningen',loose:'Zonder zijde',tooLong:'Let op: stukken die langer zijn dan de staaf:',where:'Waar',std:'Standaardpakket: deze woning wijkt niet af.',noList:'Nog geen gegevens.',vents:'Ventilatieroosters',
   prep:'Voorbereiding vóór montage',prepOk:'Goedgekeurd',prepDraft:'Nog niet goedgekeurd. Het blad verschijnt hier na goedkeuring.',
-  lbl:'Stickers',lblHelp:'Etiketvel Avery 3653: A4, 2 × 7, 105 × 42,3 mm. Kies bij het printen A4 en schaal 100%.',lblNames:'Merklabels',lblLets:'Letters A-B-C-D voor de stukken',lblOne:'Eén per merk',lblQty:'Volgens aantal',lblStart:'Begin bij etiket nr.',lblPrint:'Printen op etiketvel',lblTest:'Testvel',lblTestW:'Test',lblSheets:'vellen'},
+  lbl:'Stickers',lblHelp:'Etiketvel Avery 3653: A4, 2 × 7, 105 × 42,3 mm. Kies bij het afdrukken A4 en schaal 100%.',lblNames:'Merklabels',lblLets:'Letters A-B-C-D voor de stukken',lblOne:'Eén per merk',lblQty:'Volgens aantal',lblStart:'Begin bij etiket nr.',lblPrint:'Afdrukken op etiketvel',lblTest:'Testvel',lblTestW:'Test',lblSheets:'vellen',
+  tabs:'Onderdelen van het project',tPrep:'Voorbereiding',tCut:'Zaaglijst',prepCount:'{x} van {y} merken goedgekeurd',
+  prepZero:'Er is nog geen blad goedgekeurd. Op kantoor wordt per merk ingevuld wat vóór de montage geplaatst moet worden (bijvoorbeeld houten blokken). Na goedkeuring verschijnt het blad hier.',
+  prepZeroF:'Nog geen blad goedgekeurd.',fAll:'Alle',fOk:'Goedgekeurd',fNot:'Nog niet',prepNot:'Nog niet goedgekeurd',prepNone:'Geen voorbereiding voor dit element.',prepFree:'Zonder voorbereiding',prepCutT:'Zaaglijst voorbereiding',prepCutW:'Let op: in deze lijst staan ook merken die nog niet zijn goedgekeurd. De maten kunnen nog veranderen.',prepMiss:'Stukken zonder lengte (niet in deze lijst): {n}',
+  prev:'Vorige',next:'Volgende',openEl:'Element openen',swipeHint:'Veeg naar links of rechts voor het volgende merk.',shown:'{x} van {y} merken',pager:'Bladeren tussen de merken',filter:'Filter'},
  ar:{pw:'كلمة السر',open:'افتح',busy:'عم يفتح…',wrong:'كلمة السر غلط.',first:'أول مرة لازم يكون في نت.',once:'بتكتب كلمة السر مرة وحدة على هالموبايل.',nodata:'لسا ما انتشر شي.',
   lock:'قفل',lockAsk:'بدك تمحي البيانات المحفوظة على هالموبايل؟ بعدها لازم تكتب كلمة السر من جديد.',back:'رجوع',projects:'المشاريع',upd:'آخر تحديث',offline:'ما في نت: هي النسخة المحفوظة.',missing:'هالمشروع لسا مو محفوظ على الموبايل. شغّل النت.',saving:'عم ينحفظ ليشتغل بدون نت…',saved:'بيشتغل بدون نت كمان',
   merks:'العناصر',houses:'البيوت',cut:'القص',mats:'المواد',search:'دوّر بالمرك أو المقاس أو البيت',allTypes:'كل الأنواع',allFacades:'كل الواجهات',allFloors:'كل الطوابق',allBlocks:'كل البلوكات',none:'ما لقينا شي.',bar:'طول العود',drawings:'رسومات المشروع',loose:'بدون جهة',tooLong:'انتبه: في قطع أطول من العود:',where:'وين',std:'البكج العادي، هالبيت ما بيختلف.',noList:'لسا ما في بيانات.',vents:'التهوية',
   prep:'تحضير قبل التركيب',prepOk:'معتمد',prepDraft:'لسا ما انعتمد. الورقة بتطلع هون بعد الاعتماد.',
-  lbl:'ملصقات',lblHelp:'ورق ملصقات Avery 3653: A4، 2 × 7، 105 × 42.3 mm. وقت الطباعة اختار A4 والقياس 100%.',lblNames:'أسماء المارك',lblLets:'أحرف A-B-C-D للقطع',lblOne:'وحدة لكل مارك',lblQty:'حسب العدد',lblStart:'ابدأ من الملصق رقم',lblPrint:'اطبع على ورق الملصقات',lblTest:'ورقة تجربة',lblTestW:'تجربة',lblSheets:'ورقة'}};
+  lbl:'ملصقات',lblHelp:'ورق ملصقات Avery 3653: A4، 2 × 7، 105 × 42.3 mm. وقت الطباعة اختار A4 والقياس 100%.',lblNames:'أسماء المارك',lblLets:'أحرف A-B-C-D للقطع',lblOne:'وحدة لكل مارك',lblQty:'حسب العدد',lblStart:'ابدأ من الملصق رقم',lblPrint:'اطبع على ورق الملصقات',lblTest:'ورقة تجربة',lblTestW:'تجربة',lblSheets:'ورقة',
+  tabs:'أقسام المشروع',tPrep:'التحضير',tCut:'القص',prepCount:'انعتمد {x} من {y}',
+  prepZero:'لسا ولا ورقة انعتمدت. بالمكتب بينكتب لكل عنصر شو لازم ينحط قبل التركيب (متل بلوكات الخشب). بعد الاعتماد بتطلع الورقة هون.',
+  prepZeroF:'لسا ولا ورقة انعتمدت.',fAll:'الكل',fOk:'معتمد',fNot:'لسا لا',prepNot:'لسا ما انعتمد',prepNone:'ما في تحضير لهالعنصر.',prepFree:'بدون تحضير',prepCutT:'قائمة قص التحضير',prepCutW:'انتبه: بهالقائمة في كمان عناصر لسا ما انعتمدت. المقاسات ممكن تتغير.',prepMiss:'قطع بلا طول (مو بهالقائمة): {n}',
+  prev:'السابق',next:'التالي',openEl:'افتح العنصر',swipeHint:'اسحب يمين أو يسار لتروح عالعنصر يلي بعدو.',shown:'{x} من {y}',pager:'التنقل بين العناصر',filter:'فلتر'},
+ tr:{pw:'Şifre',open:'Aç',busy:'Açılıyor…',wrong:'Şifre yanlış.',first:'İlk açılışta internet gerekir.',once:'Şifreyi bu telefonda yalnızca bir kez girersiniz.',nodata:'Henüz yayınlanan bir şey yok.',
+  lock:'Kilitle',lockAsk:'Bu telefondaki kayıtlı veriler silinsin mi? Sonra şifreyi yeniden girmeniz gerekir.',back:'Geri',projects:'Projeler',upd:'Son güncelleme',offline:'Bağlantı yok: kayıtlı sürümü görüyorsunuz.',missing:'Bu proje henüz bu telefonda yok. İnternete bağlanın.',saving:'İnternetsiz kullanım için kaydediliyor…',saved:'İnternetsiz de açılır',
+  merks:'Elemanlar',houses:'Evler',cut:'Kesim listesi',mats:'Malzeme',search:'Eleman kodu, ölçü veya ev ara',allTypes:'Tüm tipler',allFacades:'Tüm cepheler',allFloors:'Tüm katlar',allBlocks:'Tüm bloklar',none:'Hiçbir şey bulunamadı.',bar:'çubuk boyu',drawings:'Proje çizimleri',loose:'Kenarsız',tooLong:'Dikkat: çubuktan uzun parçalar var:',where:'Nerede',std:'Standart paket; bu ev farklı değil.',noList:'Henüz veri yok.',vents:'Menfezler',
+  prep:'Montaj öncesi hazırlık',prepOk:'Onaylandı',prepDraft:'Henüz onaylanmadı. Sayfa onaydan sonra burada görünür.',
+  lbl:'Etiketler',lblHelp:'Etiket kâğıdı Avery 3653: A4, 2 × 7, 105 × 42,3 mm. Yazdırırken A4 ve %100 ölçek seçin.',lblNames:'Eleman etiketleri',lblLets:'Parçalar için A-B-C-D harfleri',lblOne:'Her elemana bir tane',lblQty:'Adede göre',lblStart:'Başlangıç etiketi no.',lblPrint:'Etiket kâğıdına yazdır',lblTest:'Deneme sayfası',lblTestW:'Deneme',lblSheets:'sayfa',
+  tabs:'Proje bölümleri',tPrep:'Hazırlık',tCut:'Kesim',prepCount:'{y} elemandan {x} tanesi onaylandı',
+  prepZero:'Henüz onaylanmış sayfa yok. Ofiste her eleman için montajdan önce nelerin yerleştirileceği girilir (örneğin ahşap bloklar). Onaydan sonra sayfa burada görünür.',
+  prepZeroF:'Henüz onaylanmış sayfa yok.',fAll:'Tümü',fOk:'Onaylı',fNot:'Henüz değil',prepNot:'Henüz onaylanmadı',prepNone:'Bu eleman için hazırlık yok.',prepFree:'Hazırlıksız',prepCutT:'Hazırlık kesim listesi',prepCutW:'Dikkat: bu listede henüz onaylanmamış elemanlar da var. Ölçüler değişebilir.',prepMiss:'Uzunluğu olmayan parçalar (bu listede yok): {n}',
+  prev:'Önceki',next:'Sonraki',openEl:'Elemanı aç',swipeHint:'Sonraki eleman için sola veya sağa kaydırın.',shown:'{y} elemandan {x} tanesi',pager:'Elemanlar arasında gezinme',filter:'Filtre'}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>`<span class="num">${esc(s)}</span>`;
-let lang=(navigator.language||'').startsWith('ar')?'ar':'nl';
+const LANGS=['nl','ar','tr'], LNAME={nl:'NL',ar:'عربي',tr:'TR'}, LOC={nl:'nl-NL',ar:'ar-u-nu-latn',tr:'tr-TR'}, AUTH={nl:'Architect: ',ar:'المعماري : ',tr:'Mimar: '};
+const navL=(navigator.language||'').toLowerCase();
+let lang=navL.startsWith('ar')?'ar':navL.startsWith('tr')?'tr':'nl';
 try{ const l=localStorage.getItem('wlw-lang'); if(T[l]) lang=l; }catch(e){}
-const t=k=>T[lang][k];
+const t=k=>T[lang][k]??T.nl[k]??'';
+const tf=(k,o)=>esc(t(k)).replace(/\{(\w+)\}/g,(_,a)=>num(o[a]));   // words with numbers: "{x} van {y}"
 let META=null, KEY=null, IX=null, offline=false, saved=0, loginMsg='';   // IX = decrypted index
 const PRJ=new Map();                                        // file → decrypted project
-const F={q:'',type:'',facade:'',floor:'',block:'',p:null};  // filters of the open project
-const L=k=>IX.shared.labels[k]?.[lang]??'';
-const V=v=>IX.shared.values[v]?.[lang]??v;
-const side=s=>IX.shared.sides[lang][s]||'';
-const unit=u=>IX.shared.units[u]?.[lang]??u??'';
-const pack=p=>IX.shared.packs[String(p||'').toLowerCase()]?.[lang]??p??'';
-const qty=(n,u)=>Number(n||0).toLocaleString(lang==='ar'?'ar-u-nu-latn':'nl-NL',{maximumFractionDigits:u==='m'?1:0});
+const F={q:'',type:'',facade:'',floor:'',block:'',pv:'all',p:null};  // filters of the open project
+// every text from the program is {ar,nl,tr}; an older publish has no tr → Dutch instead of an empty line
+const tx=o=>(o&&typeof o==='object'?(o[lang]??o.nl??o.ar):o)??'';
+const L=k=>tx(IX.shared.labels[k]);
+const V=v=>IX.shared.values[v]?tx(IX.shared.values[v]):v;
+const side=s=>(IX.shared.sides[lang]||IX.shared.sides.nl||{})[s]||'';
+const unit=u=>IX.shared.units[u]?tx(IX.shared.units[u]):(u??'');
+const pack=p=>{ const o=IX.shared.packs[String(p||'').toLowerCase()]; return o?tx(o):(p??''); };
+const qty=(n,u)=>Number(n||0).toLocaleString(LOC[lang],{maximumFractionDigits:u==='m'?1:0});
+const fdate=s=>{ const d=new Date(s); return isNaN(d)?String(s||'').slice(0,10):d.toLocaleDateString(LOC[lang]); };
 const half=n=>n===0.5?'½':Number.isInteger(n)?String(n):String(+n.toFixed(2));
 const size=w=>w.w&&w.h?num(`${w.w} × ${w.h} mm`):esc(L('noSize'));
-// number + word in the right form: [one, two, 3-10, 11+]
+// number + word in the right form: nl/tr [one, many], ar [one, two, 3-10, 11+] (Turkish keeps the noun singular)
 const WORD={nl:{merk:['merk','merken'],house:['woning','woningen'],pcs:['stuk','stuks'],bars:['staaf','staven'],elem:['element','elementen']},
- ar:{merk:['عنصر','عنصرين','عناصر','عنصر'],house:['بيت','بيتين','بيوت','بيت'],pcs:['قطعة','قطعتين','قطع','قطعة'],bars:['عود','عودين','عيدان','عود'],elem:['عنصر','عنصرين','عناصر','عنصر']}};
-const word=(k,n)=>{ const w=WORD[lang][k]; if(lang==='nl') return w[n===1?0:1]; const m=n%100; return n===1?w[0]:n===2?w[1]:m>=3&&m<=10?w[2]:w[3]; };
+ ar:{merk:['عنصر','عنصرين','عناصر','عنصر'],house:['بيت','بيتين','بيوت','بيت'],pcs:['قطعة','قطعتين','قطع','قطعة'],bars:['عود','عودين','عيدان','عود'],elem:['عنصر','عنصرين','عناصر','عنصر']},
+ tr:{merk:['eleman','eleman'],house:['ev','ev'],pcs:['adet','adet'],bars:['çubuk','çubuk'],elem:['eleman','eleman']}};
+const word=(k,n)=>{ const w=WORD[lang][k]; if(lang!=='ar') return w[n===1?0:1]; const m=n%100; return n===1?w[0]:n===2?w[1]:m>=3&&m<=10?w[2]:w[3]; };
 const cnt=(k,n)=>`${num(n)} ${esc(word(k,n))}`;
 const natural=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true});
 
@@ -234,16 +325,19 @@ const hkey=h=>h.b+'|'+h.h;
 const link=(...a)=>'#/'+a.map(encodeURIComponent).join('/');
 const header=(title,sub,up)=>`<div class="bar">${up?`<a class="back" href="${up}" aria-label="${esc(t('back'))}"><span>‹</span></a>`:''}<div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div>`;
 function foot(){
-  $('foot').innerHTML=(IX?`${offline?`<p class="warn" role="status">${esc(t('offline'))}</p>`:''}<p>${esc(t('upd'))}: ${num(new Date(IX.updated).toLocaleString(lang==='ar'?'ar-u-nu-latn':'nl-NL',{dateStyle:'medium',timeStyle:'short'}))}<br>${esc(saved===IX.projects.length?'✔ '+t('saved'):offline?'':t('saving'))}</p>`:'')
-    +`LANDSLAKE Kozijnen &amp; Gevelbouw · ${lang==='ar'?'المعماري':'Architect'}: <bdi>HAZEM ALHAMOUD</bdi>`;
+  $('foot').innerHTML=(IX?`${offline?`<p class="warn" role="status">${esc(t('offline'))}</p>`:''}<p>${esc(t('upd'))}: ${num(new Date(IX.updated).toLocaleString(LOC[lang],{dateStyle:'medium',timeStyle:'short'}))}<br>${esc(saved===IX.projects.length?'✔ '+t('saved'):offline?'':t('saving'))}</p>`:'')
+    +`LANDSLAKE Kozijnen &amp; Gevelbouw · ${AUTH[lang]}<bdi>HAZEM ALHAMOUD</bdi>`;
 }
 function shellTop(){
   document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  $('top').innerHTML=`<div class="brand"><span><b>LANDSLAKE</b> Window Library</span><div class="tools">${['nl','ar'].map(l=>`<button data-l="${l}" aria-pressed="${l===lang}">${l==='ar'?'عربي':'NL'}</button>`).join('')}${IX?`<button id="lock" aria-label="${esc(t('lock'))}" title="${esc(t('lock'))}">🔒</button>`:''}</div></div>`;
+  $('top').innerHTML=`<div class="brand"><span><b>LANDSLAKE</b> <span class="wl">Window Library</span></span><div class="tools">${LANGS.map(l=>`<button data-l="${l}" lang="${l}" aria-pressed="${l===lang}">${LNAME[l]}</button>`).join('')}${IX?`<button id="lock" aria-label="${esc(t('lock'))}" title="${esc(t('lock'))}">🔒</button>`:''}</div></div>`;
 }
 let turn=0;
+const prepOn=P=>!(P.prepOn===false||P.prepOn===0);   // per project; absent (older publish) = on
+const prepOk=w=>!!w?.prep?.ok;
+const prepTotal=P=>P.prepSum?.total??P.wins.filter(w=>w.prep).length;
 async function render(){
-  const me=++turn, app=$('app'); shellTop(); foot();
+  const me=++turn, app=$('app'); pgStop(); shellTop(); foot();
   if(!IX){
     app.innerHTML=META?`<form class="card login" id="login"><img src="logo.png" alt="LANDSLAKE"><label for="pw">${esc(t('pw'))}</label><input id="pw" type="password" autocomplete="current-password" dir="ltr" required><div class="sub">${esc(t('once'))}</div><div class="err" id="err" role="alert">${loginMsg?esc(t(loginMsg)):''}</div><button class="main" id="go">${esc(t('open'))}</button></form>`
       :`<div class="card empty">${esc(offline?t('first'):t('nodata'))}</div>`;
@@ -256,45 +350,111 @@ async function render(){
   try{ P=await project(ent); }
   catch(e){ if(me===turn) app.innerHTML=header(esc(ent.name),'','#/')+`<div class="card empty">${esc(t('missing'))}</div>`; return; }
   if(me!==turn) return;
-  if(F.p!==P.name) Object.assign(F,{q:'',type:'',facade:'',floor:'',block:'',p:P.name});
-  const tab=r[2]||'m';
-  const wi=tab==='e'?P.wins.findIndex(w=>w.id===r[3]):-1, hs=tab==='e'?r[4]:tab==='h'?r[3]:null, hh=hs!=null?P.houses.find(h=>hkey(h)===hs):null;
-  if(wi>=0&&(hs==null||hh?.items.some(x=>x[0]===wi))){ app.innerHTML=element(P,i,wi,hh); return; }
+  if(F.p!==P.name) Object.assign(F,{q:'',type:'',facade:'',floor:'',block:'',pv:'all',p:P.name});
+  const tab=r[2]||'m', on=prepOn(P);
+  const hs=tab==='e'?r[4]:tab==='h'?r[3]:null, hh=hs!=null?P.houses.find(h=>hkey(h)===hs):null;
+  if(tab==='e'){ const n=P.wins.findIndex(w=>w.id===r[3]); if(n>=0&&(hs==null||hh?.items.some(x=>x[0]===n))){ pager(P,i,hh?'h':'m',n,hh); return; } }
+  if(tab==='v'&&r[3]&&on){ const n=P.wins.findIndex(w=>w.id===r[3]); if(n>=0&&prepOk(P.wins[n])){ pager(P,i,'v',n,null); return; } }
   if(tab==='h'&&hh){ app.innerHTML=house(P,i,hh); return; }
-  const tabs=[['m',t('merks')],...(P.houses.length?[['h',t('houses')]]:[]),['c',t('cut')],['l',t('mats')],['k',t('lbl')]];
+  const tabs=[['m','🪟',t('merks')],...(P.houses.length?[['h','🏠',t('houses')]]:[]),...(on?[['v','🧱',t('tPrep')]]:[]),['c','✂',t('tCut')],['l','📦',t('mats')],['k','🏷',t('lbl')]];
   const cur=tabs.some(x=>x[0]===tab)?tab:'m';
-  app.innerHTML=header(esc(P.name),`${cnt('merk',P.wins.length)} · ${cnt('pcs',P.qty)}`,'#/')
-    +`<nav class="tabs">${tabs.map(([k,l])=>`<a href="${link('p',i,k)}" data-tab${k===cur?' aria-current="page"':''}>${esc(l)}</a>`).join('')}</nav><div id="pane"></div><div id="drw"></div>`;
-  $('pane').innerHTML={m:()=>filters(P)+'<div id="list"></div>',h:()=>blockSel(P)+'<div id="list"></div>',c:()=>cutList(P),l:()=>matList(P),k:()=>labels(P)}[cur]();
+  const ps=on&&P.prepSum?.total?` · 🧱 ${num(P.prepSum.ok+'/'+P.prepSum.total)}`:'';
+  app.innerHTML=header(esc(P.name),`${cnt('merk',P.wins.length)} · ${cnt('pcs',P.qty)}${ps}`,'#/')
+    +`<div class="tabw"><nav class="tabs" aria-label="${esc(t('tabs'))}">${tabs.map(([k,ic,l])=>`<a href="${link('p',i,k)}" data-tab${k===cur?' aria-current="page"':''}><span class="ic" aria-hidden="true">${ic}</span><span>${esc(l)}</span></a>`).join('')}</nav></div><div id="pane"></div><div id="drw"></div>`;
+  $('pane').innerHTML={m:()=>filters(P)+'<div id="shown" class="shown" aria-live="polite"></div><div id="list" class="lib"></div>',h:()=>blockSel(P)+'<div id="list"></div>',v:()=>prepTab(P,i),c:()=>cutList(P)+prepSaw(P),l:()=>matList(P),k:()=>labels(P)}[cur]();
   if($('list')) fillList(P,i,cur);
+  const ct=app.querySelector('.tabs [aria-current]'), tb=ct?.parentElement; if(tb&&tb.scrollWidth>tb.clientWidth) ct.scrollIntoView({inline:'nearest',block:'nearest'});
+  if(tb){ tb.addEventListener('scroll',tabMore,{passive:true}); tabMore(); }
   drawings(P.name);
 }
-const home=()=>header(esc(t('projects')))+IX.projects.map(p=>`<a class="card row" href="${link('p',p.id)}"><div><div class="t">${esc(p.name)}</div><div class="sub">${cnt('merk',p.merks)}${p.houses?` · ${cnt('house',p.houses)}`:''}</div></div><div class="q">${num(p.qty)} <span class="sub">${esc(word('pcs',p.qty))}</span></div></a>`).join('');
+// the tab bar scrolls sideways when the words do not fit: a fade with an arrow shows that more tabs are there (tap it to scroll)
+function tabMore(){
+  const tb=document.querySelector('.tabs'); if(!tb) return;
+  const max=tb.scrollWidth-tb.clientWidth, s=Math.abs(tb.scrollLeft), rtl=getComputedStyle(tb).direction==='rtl';
+  const st=s>2, en=s<max-2; // start = where the first tab is (left in NL/TR, right in Arabic)
+  tb.parentElement.classList.toggle('more-l',rtl?en:st); tb.parentElement.classList.toggle('more-r',rtl?st:en);
+}
+const home=()=>header(esc(t('projects')))+IX.projects.map(p=>`<a class="card row" href="${link('p',p.id)}"><div><div class="t">${esc(p.name)}</div><div class="sub">${cnt('merk',p.merks)}${p.houses?` · ${cnt('house',p.houses)}`:''}${p.prepOn!==false&&p.prepOn!==0&&p.prep?.total?` · 🧱 ${num(p.prep.ok+'/'+p.prep.total)}`:''}</div></div><div class="q">${num(p.qty)} <span class="sub">${esc(word('pcs',p.qty))}</span></div></a>`).join('');
 const sel=(k,all,vals,show=x=>x)=>vals.length>1?`<select data-f="${k}" aria-label="${esc(all)}"><option value="">${esc(all)}</option>${vals.map(v=>`<option value="${esc(v)}"${F[k]===v?' selected':''}>${esc(show(v))}</option>`).join('')}</select>`:'';
 const uniq=a=>[...new Set(a.filter(Boolean))].sort(natural);
 const blocks=P=>uniq(P.houses.map(h=>String(h.b??'')));
 const search=()=>`<input type="search" data-f="q" value="${esc(F.q)}" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}" autocomplete="off">`;
 const filters=P=>`<div class="filters">${search()}${sel('type',t('allTypes'),uniq(P.wins.map(w=>w.type)),V)}${sel('facade',t('allFacades'),uniq(P.wins.map(w=>w.facade)))}${sel('floor',t('allFloors'),uniq(P.wins.map(w=>w.floor)))}${sel('block',t('allBlocks'),blocks(P))}</div>`;
 const blockSel=P=>`<div class="filters">${search()}${sel('block',t('allBlocks'),blocks(P))}</div>`;
-function fillList(P,i,tab){
-  const q=F.q.trim().toLowerCase().replace(/\s*[x×*]\s*(?=\d)/g,'x');
-  const hTxt=h=>`${h.b} ${h.h}`.toLowerCase();
-  if(tab==='h'){
-    const hs=P.houses.filter(h=>(!F.block||String(h.b)===F.block)&&(!q||hTxt(h).includes(q)||h.items.some(([w])=>P.wins[w].code.toLowerCase()===q)));
-    $('list').innerHTML=hs.map(h=>`<a class="card row" href="${link('p',i,'h',hkey(h))}"><div class="t">${esc(h.b)}${h.h!==''?' · '+num(h.h):''}</div><div class="q">${num(h.items.length)} <span class="sub">${esc(word('elem',h.items.length))}</span></div></a>`).join('')||`<div class="card empty">${esc(t('none'))}</div>`;
-    return;
-  }
+const fq=()=>F.q.trim().toLowerCase().replace(/\s*[x×*]\s*(?=\d)/g,'x');
+const hTxt=h=>`${h.b} ${h.h}`.toLowerCase();
+// the library list after the filters: the grid and the pager use the same list, so swiping walks exactly the cards you see
+function libList(P){
+  const q=fq();
   // with a block chosen the count is the number in that block
   const inBlock=new Map(); if(F.block) for(const h of P.houses) if(String(h.b)===F.block) for(const [w] of h.items) inBlock.set(w,(inBlock.get(w)||0)+1);
   const inHouse=new Set(); if(q) for(const h of P.houses) if((!F.block||String(h.b)===F.block)&&hTxt(h).includes(q)) for(const [w] of h.items) inHouse.add(w);
   const ws=P.wins.map((w,n)=>[w,n]).filter(([w,n])=>(!F.type||w.type===F.type)&&(!F.facade||w.facade===F.facade)&&(!F.floor||w.floor===F.floor)&&(!F.block||inBlock.has(n))
-    &&(!q||w.code.toLowerCase().includes(q)||`${w.w}x${w.h}`.includes(q)||inHouse.has(n)));
-  $('list').innerHTML=ws.map(([w,n])=>`<a class="card row" href="${link('p',i,'e',w.id)}"><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)} · ${esc(V(w.type))}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}</div></div><div class="q">${num('× '+(F.block?inBlock.get(n):w.q))}</div></a>`).join('')||`<div class="card empty">${esc(t('none'))}</div>`;
+    &&(!q||String(w.code||'').toLowerCase().includes(q)||`${w.w}x${w.h}`.includes(q)||inHouse.has(n)));
+  return {ws,inBlock};
+}
+// small drawing of the element, the same as on the laptop library cards
+function thumbSVG(w){
+  const r=v=>+v.toFixed(1), ww=+w.w||1000, hh=+w.h||1000, box=100, pad=18, s=(box-pad*2)/Math.max(ww,hh);
+  const W=ww*s, H=hh*s, x=pad+((box-pad*2)-W)/2, y=pad/2+((box-pad*2)-H)/2, f=Math.max(3,Math.min(W,H)*.08);
+  const gx=x+f, gy=y+f, gw=W-2*f, gh=H-2*f, R=w.hinge==='يمين', ty=w.type;
+  const turn=()=>{ const hx=R?gx+gw:gx, ox=R?gx:gx+gw; return `<polyline class="op" points="${r(ox)},${r(gy)} ${r(hx)},${r(gy+gh/2)} ${r(ox)},${r(gy+gh)}"/>`; };
+  const tilt=()=>`<polyline class="op" points="${r(gx)},${r(gy+gh)} ${r(gx+gw/2)},${r(gy)} ${r(gx+gw)},${r(gy+gh)}"/>`;
+  let op='';
+  if(ty==='قلاب') op=tilt();
+  else if(ty==='مفصلي'||ty==='باب') op=turn();
+  else if(ty==='قلاب ومفصلي') op=tilt()+turn();
+  else if(ty==='جرار'){ const m=gx+gw/2; op=`<line class="fr" x1="${r(m)}" y1="${r(gy)}" x2="${r(m)}" y2="${r(gy+gh)}"/><polyline class="op" style="stroke-dasharray:none" points="${r(m-gw*.3)},${r(gy+gh/2)} ${r(m-gw*.1)},${r(gy+gh/2)}"/>`; }
+  else if(ty==='ثابت') op=`<text x="${r(gx+gw/2)}" y="${r(gy+gh/2+3)}" text-anchor="middle">F</text>`;
+  const by=y+H+8, rx=x+W+6;
+  const dims=w.w&&w.h?`<line class="dl" x1="${r(x)}" y1="${r(by)}" x2="${r(x+W)}" y2="${r(by)}"/><text x="${r(x+W/2)}" y="${r(by+10)}" text-anchor="middle">${esc(w.w)}</text>`
+    +`<line class="dl" x1="${r(rx)}" y1="${r(y)}" x2="${r(rx)}" y2="${r(y+H)}"/><text x="${r(rx+3)}" y="${r(y+H/2)}" transform="rotate(90 ${r(rx+3)} ${r(y+H/2)})" text-anchor="middle">${esc(w.h)}</text>`:'';
+  return `<svg class="elev" viewBox="0 0 ${box+14} ${box}" aria-hidden="true" focusable="false"><rect class="fr" x="${r(x)}" y="${r(y)}" width="${r(W)}" height="${r(H)}"/><rect class="gl" x="${r(gx)}" y="${r(gy)}" width="${r(gw)}" height="${r(gh)}"/>${op}${dims}</svg>`;
+}
+const wcard=(P,i,w,q,on)=>{
+  const chips=[w.vent?`<span class="chip"><span aria-hidden="true">🌬</span><span class="vh">${esc(L('ventShort'))}</span></span>`:'',
+    on&&prepOk(w)?`<span class="chip ok"><span aria-hidden="true">🧱 ✔</span><span class="vh">${esc(t('prep'))}: ${esc(t('prepOk'))}</span></span>`:'',
+    w.house?`<span class="chip wn">${esc(L('varTitle'))}</span>`:''].join('');
+  return `<a class="card wcard" id="w-${esc(w.id)}" href="${link('p',i,'e',w.id)}"><div class="th">${thumbSVG(w)}</div><div class="ct"><span class="t">${esc(w.code||'—')}</span><span class="q">${num('× '+q)}</span></div>`
+    +`<div class="sub">${w.w&&w.h?num(`${w.w} × ${w.h} mm`):`<span class="warnc">${esc(L('noSize'))}</span>`}</div><div class="sub">${esc(V(w.type))}${w.hinge?' · '+esc(V(w.hinge)):''}</div>`
+    +`${w.facade||w.floor?`<div class="sub">${esc([w.facade,w.floor].filter(Boolean).join(' · '))}</div>`:''}${chips?`<div class="chips">${chips}</div>`:''}</a>`;
+};
+function fillList(P,i,tab){
+  const q=fq();
+  if(tab==='h'){
+    const hs=P.houses.filter(h=>(!F.block||String(h.b)===F.block)&&(!q||hTxt(h).includes(q)||h.items.some(([w])=>String(P.wins[w].code||'').toLowerCase()===q)));
+    $('list').innerHTML=hs.map(h=>`<a class="card row" href="${link('p',i,'h',hkey(h))}"><div class="t">${esc(h.b)}${h.h!==''?' · '+num(h.h):''}</div><div class="q">${num(h.items.length)} <span class="sub">${esc(word('elem',h.items.length))}</span></div></a>`).join('')||`<div class="card empty">${esc(t('none'))}</div>`;
+    return;
+  }
+  const {ws,inBlock}=libList(P), on=prepOn(P);
+  $('list').innerHTML=ws.map(([w,n])=>wcard(P,i,w,F.block?inBlock.get(n):w.q,on)).join('')||`<div class="card empty">${esc(t('none'))}</div>`;
+  if($('shown')) $('shown').innerHTML=F.q||F.type||F.facade||F.floor||F.block?tf('shown',{x:ws.length,y:P.wins.length}):'';
 }
 function house(P,i,h){
-  const hk=hkey(h);
+  const hk=hkey(h), seen=new Set();
   return header(`${esc(h.b)}${h.h!==''?' · '+num(h.h):''}`,`${esc(P.name)} · ${cnt('elem',h.items.length)}`,link('p',i,'h'))
-    +h.items.map(([x,pos])=>{ const w=P.wins[x]; return `<a class="card row" href="${link('p',i,'e',w.id,hk)}"><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)} · ${esc(V(w.type))}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}</div>${w.house?.[hk]?`<span class="chip">${esc(L('varTitle'))}</span>`:''}</div><div class="end"><span class="badge">${esc(L('posShort'))} ${num(pos)}</span></div></a>`; }).join('');
+    +h.items.map(([x,pos])=>{ const w=P.wins[x], first=!seen.has(x); seen.add(x); return `<a class="card row" ${first?`id="w-${esc(w.id)}" `:''}href="${link('p',i,'e',w.id,hk)}"><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)} · ${esc(V(w.type))}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}</div>${w.house?.[hk]?`<span class="chip">${esc(L('varTitle'))}</span>`:''}</div><div class="end"><span class="badge">${esc(L('posShort'))} ${num(pos)}</span></div></a>`; }).join('');
+}
+// ---------- 🧱 preparation before installation: project tab (only when the project uses it) ----------
+function prepRows(P){ // [w,n] with preparation rows in the chosen block (same count as prepSum.total), which are approved, and how many have none
+  const inB=F.block?new Set(P.houses.filter(h=>String(h.b)===F.block).flatMap(h=>h.items.map(x=>x[0]))):null;
+  const blk=P.wins.map((w,n)=>[w,n]).filter(([,n])=>!inB||inB.has(n)), all=blk.filter(([w])=>w.prep);
+  return {all,ok:all.filter(([w])=>prepOk(w)),free:blk.length-all.length};
+}
+const prepShown=P=>{ const {all,ok}=prepRows(P); return F.pv==='ok'?ok:F.pv==='not'?all.filter(([w])=>!prepOk(w)):all; };
+function prepTab(P,i){
+  const {all,ok,free}=prepRows(P), X=ok.length, Y=all.length, list=prepShown(P);
+  const seg=[['all','fAll',Y],['ok','fOk',X],['not','fNot',Y-X]].map(([k,w,c])=>`<button type="button" data-pv="${k}" aria-pressed="${F.pv===k}">${esc(t(w))}<br>${num(c)}</button>`).join('');
+  const row=([w])=>{ const okw=prepOk(w), inner=`<div class="th">${thumbSVG(w)}</div><div><div class="t">${esc(w.code||'—')}</div><div class="sub">${size(w)}</div></div>`
+      +`<div class="end">${okw?`<span class="st-ok">✔ ${esc(t('prepOk'))}</span><br><span class="sub">${num(fdate(w.prep.at))}</span>`:`<span class="st-no">⏳ ${esc(t('prepNot'))}</span>`}</div>`;
+    return okw?`<a class="card prow" id="w-${esc(w.id)}" href="${link('p',i,'v',w.id)}">${inner}</a>`:`<div class="card prow no">${inner}</div>`; };
+  return `<section class="card"><h2>🧱 ${esc(t('prep'))}</h2>`+(Y?`<div class="pcount">${tf('prepCount',{x:X,y:Y})}</div>`
+    +`<div class="prog big" role="meter" aria-valuemin="0" aria-valuemax="${Y}" aria-valuenow="${X}" aria-label="${esc(t('prep'))}"><i style="width:${(X/Y*100).toFixed(1)}%"></i></div>`:'')
+    +(free?`<p class="sub" style="margin:8px 0 0">${esc(t('prepFree'))}: ${cnt('merk',free)}</p>`:'')
+    +(X?'':`<p class="warn" style="margin:12px 0 0">${esc(t('prepZero'))}</p>`)+`</section>`
+    +(!Y&&!F.block?'':(blocks(P).length>1?`<div class="filters"><div style="grid-column:1/-1">${sel('block',t('allBlocks'),blocks(P))}</div></div>`:'')
+    +`<div class="seg" role="group" aria-label="${esc(t('filter'))}">${seg}</div>`
+    +(list.map(row).join('')||`<div class="card empty">${esc(F.pv==='ok'?t('prepZeroF'):t('none'))}</div>`))+prepSaw(P);
 }
 function viewSVG(w,parts,out){ // same drawing as the program: frame to scale with the letters on their side
   const W=w.w||1000,H=w.h||1000,s=120/Math.max(W,H),rw=W*s,rh=H*s,x=(230-rw)/2,y=(230-rh)/2-(out?0:14),C=out?'var(--glass)':'var(--in)';
@@ -308,41 +468,124 @@ function viewSVG(w,parts,out){ // same drawing as the program: frame to scale wi
     ${b?ln(x-7,y,x-7,y+rh)+tx(x-14,y+rh/2+4,'end',b):''}${c?ln(x+rw+7,y,x+rw+7,y+rh)+tx(x+rw+14,y+rh/2+4,'start',c):''}
     ${out?'':`<line x1="${x-6}" y1="${y+rh+33}" x2="${x+rw+6}" y2="${y+rh+33}" stroke="var(--frame)" stroke-width="2" stroke-dasharray="7 5"/>`+tx(x+rw/2,y+rh+49,'middle',lets('E')||'E')}</svg>`;
 }
-function element(P,i,n,h){
+const pcol=c=>/^#[0-9a-f]{3,8}$/i.test(String(c||''))?c:'';
+const prepBody=w=>`<p class="sub"><span class="st-ok">✔ ${esc(t('prepOk'))}</span> · ${num(fdate(w.prep.at))}</p>${tx(w.prep.fit)?`<div class="view prepfit">${tx(w.prep.fit)}</div>`:''}`
+  +(w.prep.parts||[]).map(p=>`<div class="part"><div class="let prep">${esc(p.l)}</div><div><div class="pn"><bdi>${esc(p.p)}</bdi></div><span class="chip">${pcol(p.c)?`<i class="sw" style="background:${pcol(p.c)}"></i>`:''}${esc(tx(p.m))}${p.z?' · ':''}<bdi>${esc(p.z)}</bdi></span>${side(p.s)?` <span class="chip">${esc(side(p.s))}</span>`:''}${tx(p.note)?`<div class="sub">${esc(tx(p.note))}</div>`:''}</div>
+    <div class="end"><div class="len">${p.len!=null?num(p.len+' mm'):'—'}</div><b>${num('× '+half(p.n))}</b></div></div>`).join('');
+// element page: approved sheet, or one line "not approved yet" (drafts are never shown to the workers)
+function prepSec(P,w){
+  if(!prepOn(P)) return '';
+  if(prepOk(w)) return `<section class="card"><h2>🧱 ${esc(t('prep'))}</h2>${prepBody(w)}</section>`;
+  if(w.prep) return `<section class="card"><h2>🧱 ${esc(t('prep'))}</h2><p class="warn" style="margin:0">⏳ ${esc(t('prepDraft'))}</p></section>`;
+  return prepTotal(P)?`<p class="sub">🧱 ${esc(t('prepNone'))}</p>`:'';
+}
+const headCard=(w,badge)=>`<section class="card"><div class="head"><div><div class="code">${esc(w.code||'—')}</div><div>${size(w)}</div></div><span class="badge">${badge}</span></div>`;
+function elBody(P,i,n,h){
   const w=P.wins[n], hk=h&&hkey(h), own=h&&w.house?.[hk], k=own||w;
   const S=IX.shared, pos=h?h.items.filter(x=>x[0]===n).map(x=>x[1]).join(' · '):'';
-  const colors=[w.color[lang]&&`${L('kColorOut')}: ${w.color[lang]}`,w.colorIn[lang]&&`${L('kColorIn')}: ${w.colorIn[lang]}`].filter(Boolean).join(' · ');
-  const part=p=>`<div class="part"><div class="let${p.o?' out':''}">${esc(p.l)}</div><div><div class="pn"><bdi>${esc(p.p)}</bdi></div>${S.profiles[p.p]?.d[lang]?`<div class="sub">${esc(S.profiles[p.p].d[lang])}</div>`:''}<span class="chip">${esc(side(p.s)||(p.note?'':t('loose')))}${p.note?(side(p.s)?' · ':'')+esc(p.note[lang]):''}</span></div>
-    <div class="end"><div class="len">${p.len!=null?num(p.len+' mm'):`<span class="sub">${esc(L('lenTbd'))}</span>`}</div><b>${num('× '+half(p.n))}</b></div></div>`;
+  const colors=[tx(w.color)&&`${L('kColorOut')}: ${tx(w.color)}`,tx(w.colorIn)&&`${L('kColorIn')}: ${tx(w.colorIn)}`].filter(Boolean).join(' · ');
+  const part=p=>{ const d=tx(S.profiles[p.p]?.d), nt=tx(p.note); return `<div class="part"><div class="let${p.o?' out':''}">${esc(p.l)}</div><div><div class="pn"><bdi>${esc(p.p)}</bdi></div>${d?`<div class="sub">${esc(d)}</div>`:''}<span class="chip">${esc(side(p.s)||(nt?'':t('loose')))}${nt?(side(p.s)?' · ':'')+esc(nt):''}</span></div>
+    <div class="end"><div class="len">${p.len!=null?num(p.len+' mm'):`<span class="sub">${esc(L('lenTbd'))}</span>`}</div><b>${num('× '+half(p.n))}</b></div></div>`; };
   const view=out=>{ const ps=k.parts.filter(p=>!!p.o===out), src=out?(w.imgOut||w.img):w.img, flip=out&&!w.imgOut;
-    return `<section class="card"><div class="view">${viewSVG(w,k.parts,out)}<div class="dim">${esc(w.code)} · ${size(w)}</div>${src?`<img src="${esc(src)}" alt="${esc(L(out?'viewOut':'viewIn'))}"${flip?' style="transform:scaleX(-1)"':''}>`:''}</div>
+    return `<section class="card"><div class="view">${viewSVG(w,k.parts,out)}<div class="dim">${esc(w.code)} · ${size(w)}</div>${src?`<img src="${esc(src)}" alt="${esc(L(out?'viewOut':'viewIn'))}" loading="lazy" decoding="async"${flip?' style="transform:scaleX(-1)"':''}>`:''}</div>
       <div class="face${out?' out':''}" style="margin-top:12px">${esc(L(out?'partsOut':'partsIn'))}</div>${ps.map(part).join('')||`<div class="sub">${esc(L('noCuts'))}</div>`}</section>`; };
   const groups=uniq(k.mats.map(m=>S.mats[m[0]]?.g));
   const mats=(w.vent?`<div class="li"><span>🌬 ${esc(w.vent.t||L('ventShort'))}${w.vent.len?' · '+num(w.vent.len+' mm'):''}</span><span>${num('× '+w.vent.q)}</span></div>`:'')
-    +groups.map(g=>`<h3>${esc(V(g))}</h3>`+k.mats.filter(m=>S.mats[m[0]]?.g===g).map(m=>`<div class="li"><span>${esc(S.mats[m[0]].n[lang])}</span><span>${num(qty(m[1],S.mats[m[0]].u))} ${esc(unit(S.mats[m[0]].u))}</span></div>`).join('')).join('');
+    +groups.map(g=>`<h3>${esc(V(g))}</h3>`+k.mats.filter(m=>S.mats[m[0]]?.g===g).map(m=>`<div class="li"><span>${esc(tx(S.mats[m[0]].n))}</span><span>${num(qty(m[1],S.mats[m[0]].u))} ${esc(unit(S.mats[m[0]].u))}</span></div>`).join('')).join('');
   const locs=P.houses.filter(x=>x.items.some(y=>y[0]===n));
-  return header(h?`${esc(h.b)}${h.h!==''?' · '+num(h.h):''}`:esc(P.name),h?esc(P.name):'',h?link('p',i,'h',hk):link('p',i,'m'))
-    +`<section class="card"><div class="head"><div><div class="code">${esc(w.code||'—')}</div><div>${size(w)}</div></div><span class="badge">${h?`${esc(L('posShort'))} ${num(pos)}`:num('× '+w.q)}</span></div>
-      <div class="meta">${esc(V(w.type))}${w.hinge?' · '+esc(V(w.hinge)):''}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}${colors?'<br>'+esc(colors):''}</div></section>`
+  return headCard(w,h?`${esc(L('posShort'))} ${num(pos)}`:num('× '+w.q))
+    +`<div class="meta">${esc(V(w.type))}${w.hinge?' · '+esc(V(w.hinge)):''}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}${colors?'<br>'+esc(colors):''}</div></section>`
     +(own?`<p class="warn">${esc(L('houseEdited'))}</p>`:!h&&w.house?`<p class="warn">${esc(L('varTitle'))}</p>`:h&&w.house?`<p class="sub">${esc(t('std'))}</p>`:'')
     +(w.kor?.iz?`<p class="warn">🪨 ${esc(L('izestonNote'))}</p>`:'')
     +(w.kor&&(w.kor.w||w.kor.wo)?`<p class="sub">${esc(L('korWith'))}: ${num(w.kor.w)} · ${esc(L('korWithout'))}: ${num(w.kor.wo)}</p>`:'')
     +view(true)+view(false)
-    +(w.prep?`<section class="card"><h2>🧱 ${esc(t('prep'))}</h2>${w.prep.ok?`<p class="sub">✔ ${esc(t('prepOk'))} · ${num(String(w.prep.at||'').slice(0,10))}</p>${w.prep.fit?.[lang]?`<div class="view prepfit">${w.prep.fit[lang]}</div>`:''}`
-      +w.prep.parts.map(p=>`<div class="part"><div class="let prep">${esc(p.l)}</div><div><div class="pn"><bdi>${esc(p.p)}</bdi></div><span class="chip">${esc(p.m[lang]||'')}${p.z?' · ':''}<bdi>${esc(p.z)}</bdi></span>${side(p.s)?` <span class="chip">${esc(side(p.s))}</span>`:''}${p.note?`<div class="sub">${esc(p.note)}</div>`:''}</div>
-        <div class="end"><div class="len">${p.len!=null?num(p.len+' mm'):'—'}</div><b>${num('× '+half(p.n))}</b></div></div>`).join('')
-      :`<p class="warn">${esc(t('prepDraft'))}</p>`}</section>`:'')
+    +prepSec(P,w)
     +(mats?`<section class="card"><h2>${esc(L('kAccessories'))} <span class="sub">(${esc(L('perElement'))})</span></h2>${mats}</section>`:'')
     +(!h&&locs.length?`<section class="card"><h2>${esc(t('where'))}</h2>${uniq(locs.map(x=>String(x.b))).map(b=>`<h3>${esc(b)}</h3><div class="locs">${locs.filter(x=>String(x.b)===b).map(x=>{ const c=x.items.filter(y=>y[0]===n).length; return `<a href="${link('p',i,'e',w.id,hkey(x))}"${w.house?.[hkey(x)]?' class="diff"':''}>${num((x.h===''?'•':x.h)+(c>1?' ×'+c:''))}</a>`; }).join('')}</div>`).join('')}</section>`:'');
 }
-const cutList=P=>(P.cut.map(c=>`<details class="card"><summary><span><bdi>${esc(c.p)}</bdi><br><span class="sub">${esc(IX.shared.profiles[c.p]?.d[lang]||'')}</span></span><span class="end">${cnt('bars',c.bars)}<br><span class="sub">${esc(t('bar'))} ${num(c.bar+' mm')}</span></span></summary>
-    <p class="sub">${cnt('pcs',c.n)} · ${num(qty(c.m,'m')+' m')}</p>${c.long?`<p class="warn">${esc(t('tooLong'))} ${num(c.long)}</p>`:''}
-    ${c.saw.map(([len,n,m])=>`<div class="li"><span><b class="len">${num(len+' mm')}</b><br><span class="sub"><bdi>${esc(m.join(', '))}</bdi></span></span><span>${num('× '+n)}</span></div>`).join('')}</details>`).join('')||`<div class="card empty">${esc(t('noList'))}</div>`)
+// approved preparation sheet for the workers (prep pager)
+const prepSheet=(P,i,n)=>{ const w=P.wins[n]; return headCard(w,num('× '+w.q))+`<div class="meta">${esc(V(w.type))}${w.hinge?' · '+esc(V(w.hinge)):''}${w.facade||w.floor?' · '+esc([w.facade,w.floor].filter(Boolean).join(' · ')):''}</div></section>`
+  +`<section class="card"><h2>🧱 ${esc(t('prep'))}</h2>${prepBody(w)}</section><a class="card" style="text-align:center;font-weight:800;color:var(--glass)" href="${link('p',i,'e',w.id)}">🪟 ${esc(t('openEl'))}</a>`; };
+
+// ---------- pager: swipe between elements like photos (scroll-snap does the swiping; links stay id-based) ----------
+let PG=null, RET=null;
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pgList(P,ctx,n,h){
+  if(ctx==='h'){ const seen=new Set(), out=[]; for(const [x] of [...h.items].sort((a,b)=>natural(a[1],b[1]))) if(!seen.has(x)){ seen.add(x); out.push(x); } return out; }
+  if(ctx==='v'){ let l=prepShown(P).filter(([w])=>prepOk(w)).map(x=>x[1]); if(!l.includes(n)){ F.pv='all'; F.block=''; l=prepShown(P).filter(([w])=>prepOk(w)).map(x=>x[1]); } return l; }
+  let l=libList(P).ws.map(x=>x[1]);
+  if(!l.includes(n)){ Object.assign(F,{q:'',type:'',facade:'',floor:'',block:''}); l=P.wins.map((w,k)=>k); }   // deep link with other filters
+  return l;
+}
+function pager(P,i,ctx,n,h){
+  const list=pgList(P,ctx,n,h), at=Math.max(0,list.indexOf(n)), hk=h&&hkey(h);
+  const up=ctx==='h'?link('p',i,'h',hk):ctx==='v'?link('p',i,'v'):link('p',i,'m');
+  const title=ctx==='h'?`${esc(h.b)}${h.h!==''?' · '+num(h.h):''}`:ctx==='v'?`🧱 ${esc(t('tPrep'))}`:esc(P.name);
+  let hint=false; try{ hint=list.length>1&&!localStorage.getItem('wlw-swiped'); }catch(e){}
+  RET=null; scrollTo(0,0);
+  $('app').innerHTML=header(title,ctx==='m'?'':esc(P.name),up)
+    +`<div class="pager" role="region" aria-roledescription="carousel" aria-label="${esc(P.name)}"><div class="track" id="track" dir="${lang==='ar'?'rtl':'ltr'}">${list.map(x=>`<section class="slide" role="group" aria-roledescription="slide" data-n="${x}"></section>`).join('')}</div></div>`
+    +(hint?`<p class="hint" id="pghint">${esc(t('swipeHint'))}</p>`:'')
+    +`<nav class="pgbar" aria-label="${esc(t('pager'))}"><button type="button" class="pgbtn" data-pg="-1" aria-label="${esc(t('prev'))}"><span aria-hidden="true">‹</span></button><div class="pgmid"><b class="num" id="pgc" aria-live="polite"></b>`
+    +(list.length<=15?`<div class="dots" aria-hidden="true">${list.map(()=>'<i></i>').join('')}</div>`:'<div class="prog" aria-hidden="true"><i></i></div>')
+    +`</div><button type="button" class="pgbtn" data-pg="1" aria-label="${esc(t('next'))}"><span aria-hidden="true">›</span></button></nav>`;
+  document.body.classList.add('paging');
+  PG={P,i,ctx,h,hk,list,at:-1,up,tm:0,io:null};
+  pgSize(); pgGo(at,true);
+  const tr=$('track'), sl=[...tr.children];
+  sl[at]?.scrollIntoView({block:'nearest',inline:'start'});
+  const pg=PG;
+  pg.io=new IntersectionObserver(es=>{ if(PG!==pg) return; for(const e of es) if(e.isIntersecting&&e.intersectionRatio>=.6){ const k=sl.indexOf(e.target); clearTimeout(pg.tm); pg.tm=setTimeout(()=>{ if(PG===pg&&k!==pg.at) pgGo(k); },120); } },{root:tr,threshold:[.6]});
+  sl.forEach(s=>pg.io.observe(s));
+}
+function pgSize(){ // one slide = the screen between the top bar and the pager bar
+  const tr=$('track'), bar=document.querySelector('.pgbar'); if(!PG||!tr||!bar) return;
+  tr.style.setProperty('--slh',Math.max(240,Math.floor(innerHeight-tr.getBoundingClientRect().top-bar.offsetHeight-($('pghint')?.offsetHeight||0)-(($('pghint')&&6)||0)))+'px');
+}
+const pgLink=w=>PG.ctx==='h'?link('p',PG.i,'e',w.id,PG.hk):PG.ctx==='v'?link('p',PG.i,'v',w.id):link('p',PG.i,'e',w.id);
+function pgGo(k,init){
+  if(!PG||k<0||k>=PG.list.length) return;
+  const sl=[...$('track').children], N=PG.list.length, moved=PG.at!==-1&&k!==PG.at; PG.at=k;
+  sl.forEach((s,j)=>{ const d=Math.abs(j-k), x=PG.list[j];
+    if(d<=1&&!s.firstChild) s.innerHTML=PG.ctx==='v'?prepSheet(PG.P,PG.i,x):elBody(PG.P,PG.i,x,PG.h);
+    else if(d>3&&s.firstChild) s.innerHTML='';                       // pictures are big: keep only the slides near the current one
+    s.inert=j!==k; s.setAttribute('aria-label',`${j+1} / ${N} · ${PG.P.wins[x].code||''}`); });
+  const w=PG.P.wins[PG.list[k]];
+  $('pgc').textContent=`${k+1} / ${N}`;
+  document.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k));
+  const pr=document.querySelector('.prog:not(.big)>i'); if(pr) pr.style.width=(N>1?(k/(N-1))*100:100).toFixed(1)+'%';
+  const [b0,b1]=document.querySelectorAll('.pgbtn'); b0.disabled=k===0; b1.disabled=k===N-1;
+  document.title=`${w.code||''} · LANDSLAKE Window Library`;
+  if(!init){ history.replaceState(null,'',pgLink(w)); here=location.hash; }   // swiping never piles up behind the back button
+  if(moved&&$('pghint')){ $('pghint').remove(); try{ localStorage.setItem('wlw-swiped','1'); }catch(e){} pgSize(); }
+}
+function pgTo(k){
+  if(!PG) return; k=Math.max(0,Math.min(PG.list.length-1,k)); if(k===PG.at) return;
+  const s=$('track').children[k]; pgGo(k);
+  s.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'nearest',inline:'start'});
+}
+function pgStop(){
+  if(!PG) return;
+  PG.io?.disconnect(); clearTimeout(PG.tm); RET=PG.P.wins[PG.list[PG.at]]?.id||null; PG=null;
+  document.body.classList.remove('paging'); document.title='LANDSLAKE Window Library';
+}
+// one profile / one prep material: bars, metres and the saw lengths with their merks
+const sawCard=(name,sub,c,metres)=>`<details class="card"><summary><span><bdi>${esc(name)}</bdi><br><span class="sub">${esc(sub)}</span></span><span class="end">${cnt('bars',c.bars)}<br><span class="sub">${esc(t('bar'))} ${num(c.bar+' mm')}</span></span></summary>
+    <p class="sub">${cnt('pcs',c.n)} · ${num(qty(metres,'m')+' m')}</p>${c.long?`<p class="warn">${esc(t('tooLong'))} ${num(c.long)}</p>`:''}
+    ${c.saw.map(([len,n,m])=>`<div class="li"><span><b class="len">${num(len+' mm')}</b><br><span class="sub"><bdi>${esc(m.join(', '))}</bdi></span></span><span>${num('× '+n)}</span></div>`).join('')}</details>`;
+// saw list of the preparation pieces (from the program; it also holds merks that are not approved yet -> warning)
+function prepSaw(P){
+  if(!prepOn(P)||!P.prepCut?.length) return '';
+  const s=P.prepSum, part=s&&s.ok<s.total;
+  return `<section class="card"><h2>✂ 🧱 ${esc(t('prepCutT'))}</h2>${part?`<p class="warn">${esc(t('prepCutW'))}</p>`:''}${P.prepMissing?`<p class="warn">${tf('prepMiss',{n:P.prepMissing})}</p>`:''}</section>`
+    +P.prepCut.map(c=>sawCard(c.p,[tx(c.m),c.z].filter(Boolean).join(' · '),c,c.mm)).join('');
+}
+const cutList=P=>(P.cut.map(c=>sawCard(c.p,tx(IX.shared.profiles[c.p]?.d),c,c.m)).join('')||`<div class="card empty">${esc(t('noList'))}</div>`)
   +(P.vents.length?`<section class="card"><h2>🌬 ${esc(t('vents'))}</h2>${P.vents.map(v=>`<div class="li"><span>${esc(v.t)}${v.len?' · '+num(v.len+' mm'):''}<br><span class="sub"><bdi>${esc(v.merks.join(', '))}</bdi></span></span><span>${num('× '+v.n)}</span></div>`).join('')}</section>`:'');
 function matList(P){
   if(!P.list.length) return `<div class="card empty">${esc(t('noList'))}</div>`;
   const gs=[...new Set(P.list.map(x=>x.g))], title=g=>g==='extra'?L('collectManual'):g==='nl'?L('collectNl'):V(g);
-  return gs.map(g=>`<section class="card"><h2>${esc(title(g))}</h2>${P.list.filter(x=>x.g===g).map(x=>`<div class="li"><span>${esc(x.n[lang])}${x.code?` <span class="sub">${num(x.code)}</span>`:''}${x.scope?`<br><span class="sub">${esc(x.scope)}</span>`:''}</span><span>${num(qty(x.q,x.u))} ${esc(unit(x.u))}${x.packs!=null?`<br><span class="sub">= ${num(x.packs)} ${esc(pack(x.pu))}</span>`:''}</span></div>`).join('')}</section>`).join('');
+  return gs.map(g=>`<section class="card"><h2>${esc(title(g))}</h2>${P.list.filter(x=>x.g===g).map(x=>`<div class="li"><span>${esc(tx(x.n))}${x.code?` <span class="sub">${num(x.code)}</span>`:''}${x.scope?`<br><span class="sub">${esc(x.scope)}</span>`:''}</span><span>${num(qty(x.q,x.u))} ${esc(unit(x.u))}${x.packs!=null?`<br><span class="sub">= ${num(x.packs)} ${esc(pack(x.pu))}</span>`:''}</span></div>`).join('')}</section>`).join('');
 }
 // ---------- stickers: merk names + letters, on Avery 3653 (A4, 2 x 7, 105 x 42.3 mm) ----------
 const LB={copy:'one',lets:true,start:1};
@@ -398,15 +641,34 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-l]'); if(b){ lang=b.dataset.l; try{ localStorage.setItem('wlw-lang',lang); }catch(x){} render(); return; }
   if(e.target.closest('#lock')){ lock(); return; }
   const pb=e.target.closest('[data-print]'); if(pb){ const P=openP(); if(P) avPrint(P,pb.dataset.print==='test'); return; }
-  const tab=e.target.closest('[data-tab]'); if(tab){ e.preventDefault(); history.replaceState(null,'',tab.getAttribute('href')); here=location.hash; render(); } // tabs do not pile up behind the back button
+  if(e.target.classList?.contains('tabw')){ const tb=e.target.firstElementChild, r=e.target.getBoundingClientRect(); tb.scrollBy({left:(e.clientX>r.left+r.width/2?1:-1)*tb.clientWidth*.6,behavior:'smooth'}); return; }
+  const tab=e.target.closest('[data-tab]'); if(tab){ e.preventDefault(); history.replaceState(null,'',tab.getAttribute('href')); here=location.hash; render(); return; } // tabs do not pile up behind the back button
+  const pv=e.target.closest('[data-pv]'); if(pv){ F.pv=pv.dataset.pv; render(); return; }
+  const pg=e.target.closest('[data-pg]'); if(pg&&PG){ pgTo(PG.at+(+pg.dataset.pg)); return; }
 });
+// pager keys: arrows follow the reading direction (Arabic mirrored), Home/End, Escape = back to the list
+document.addEventListener('keydown',e=>{
+  if(!PG||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName||'')) return;
+  const rtl=lang==='ar', k=e.key; let to=null;
+  if(k==='ArrowRight') to=PG.at+(rtl?-1:1); else if(k==='ArrowLeft') to=PG.at+(rtl?1:-1);
+  else if(k==='Home') to=0; else if(k==='End') to=PG.list.length-1;
+  else if(k==='Escape'){ e.preventDefault(); location.hash=PG.up; return; }
+  else return;
+  e.preventDefault(); pgTo(to);
+});
+addEventListener('resize',()=>{ if(PG) pgSize(); tabMore(); });
 document.addEventListener('change',e=>{ const k=e.target.dataset?.lb; if(!k) return; LB[k]=k==='lets'?e.target.checked:k==='start'?Math.min(14,Math.max(1,+e.target.value||1)):e.target.value;
   try{ localStorage.setItem('wlw-lbl',JSON.stringify(LB)); }catch(x){} render(); });
-const onFilter=e=>{ if(e.target.dataset?.f&&route()[2]==='k'){ if(e.type==='input') return; F[e.target.dataset.f]=e.target.value; render(); return; } const k=e.target.dataset?.f; if(!k||!IX) return; F[k]=e.target.value; const r=route(), P=PRJ.get(IX.projects.find(p=>p.id===r[1])?.f); if(P&&$('list')) fillList(P,r[1],r[2]==='h'?'h':'m'); };
+const onFilter=e=>{ if(e.target.dataset?.f&&(route()[2]==='k'||route()[2]==='v')){ if(e.type==='input') return; F[e.target.dataset.f]=e.target.value; render(); return; } const k=e.target.dataset?.f; if(!k||!IX) return; F[k]=e.target.value; const r=route(), P=PRJ.get(IX.projects.find(p=>p.id===r[1])?.f); if(P&&$('list')) fillList(P,r[1],r[2]==='h'?'h':'m'); };
 document.addEventListener('input',onFilter); document.addEventListener('change',onFilter);
 const scrolls=new Map(); let here=location.hash;
 addEventListener('scroll',()=>{ scrolls.set(here,scrollY); },{passive:true});
-addEventListener('hashchange',async()=>{ const y=scrolls.get(location.hash)||0, h=location.hash; here=null; await render(); if(location.hash===h){ here=h; scrollTo(0,h.split('/').length<5?y:0); } });
+addEventListener('hashchange',async()=>{ const y=scrolls.get(location.hash)||0, h=location.hash; here=null; await render();
+  if(location.hash===h){ here=h; scrollTo(0,h.split('/').length<5?y:0);
+    // back from the pager: show the card of the element you were looking at
+    const c=RET&&document.getElementById('w-'+RET);
+    if(c){ c.scrollIntoView({block:'center'}); c.focus({preventScroll:true}); if(!reduced()){ c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),1500); } } }
+  if(!PG) RET=null; });
 addEventListener('online',refresh);
 addEventListener('offline',()=>{ offline=true; foot(); });
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') refresh(); });
